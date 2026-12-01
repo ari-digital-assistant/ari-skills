@@ -1,37 +1,37 @@
 ---
-name: claude
+name: chatgpt
 license: MIT
 description: >
-  Use Anthropic's Claude to answer general questions.
-  Requires an API key from console.anthropic.com.
-  Your questions are sent to Anthropic's servers.
+  Use OpenAI's ChatGPT to answer general questions.
+  Requires an API key from platform.openai.com.
+  Your questions are sent to OpenAI's servers.
 metadata:
   ari:
-    id: dev.heyari.assistant.claude
-    version: "0.5.0"
+    id: dev.heyari.assistant.chatgpt
+    version: "0.6.0"
     type: assistant
     author: Ari Project
     homepage: https://github.com/ari-digital-assistant/ari
     engine: ">=0.1"
-    # Anthropic's Claude family is reliably multilingual for the locales
-    # Ari ships against. The engine appends a per-request "Please reply
-    # in <Language>." hint to the system prompt for any non-English
-    # locale we don't ship a translated `system_prompt` for, so adding a
-    # language here costs nothing on the skill side.
+    # GPT-5.4 family (and OpenAI's predecessors) are reliably multilingual
+    # for the locales Ari ships against. The engine appends a per-request
+    # "Please reply in <Language>." hint to the system prompt for any
+    # non-English locale we don't ship a translated `system_prompt` for,
+    # so adding a language here costs nothing on the skill side.
     languages: [en, it]
     examples:
-      - text: "ask claude why the sky is blue"
-      - text: "ask claude what the capital of France is"
-      - text: "tell claude to write me a poem"
-      - text: "use claude to summarise this"
-      - text: "ask anthropic how photosynthesis works"
-      - text: "claude what's the weather like on Mars"
-      - text: "hey ask claude something for me"
-      - text: "can you ask claude to explain quantum computing"
-      - text: "get claude to help me with this"
-      - text: "ask claude for a joke"
-      - text: "use claude to draft an email"
-      - text: "ask claude what the time is in Tokyo"
+      - text: "ask chatgpt why the sky is blue"
+      - text: "ask chat gpt what the capital of France is"
+      - text: "tell chatgpt to write me a poem"
+      - text: "use chatgpt to summarise this"
+      - text: "ask openai how photosynthesis works"
+      - text: "chatgpt what's the weather like on Mars"
+      - text: "hey ask chatgpt something for me"
+      - text: "can you ask chatgpt to explain quantum computing"
+      - text: "get chatgpt to help me with this"
+      - text: "ask gpt what time zone Tokyo is in"
+      - text: "use gpt to write a haiku"
+      - text: "ask chat gpt for a joke"
     settings:
       - key: api_key
         label: API Key
@@ -51,28 +51,27 @@ metadata:
     assistant:
       provider: api
       privacy: cloud
-      aliases: [claude, anthropic]
+      aliases: [chatgpt, chat gpt, gpt, openai]
       api:
-        endpoint: https://api.anthropic.com/v1/messages
-        auth: header
-        auth_header: x-api-key
+        endpoint: https://api.openai.com/v1/chat/completions
+        auth: bearer
         auth_config_key: api_key
-        model_provider: anthropic
+        model_provider: openai
         tier_config_key: tier
         default_models:
-          fast: claude-haiku-4-5
-          balanced: claude-sonnet-5
-          smartest: claude-opus-5
+          fast: gpt-5.6-luna
+          balanced: gpt-5.6-terra
+          smartest: gpt-5.6-sol
         # Only read by engines predating `tier_config_key`; those send
         # `temperature` unconditionally, so this must be a model that
         # accepts it. Tier-aware engines use `default_models` above.
-        default_model: claude-sonnet-4-6
-        request_format: anthropic
-        api_version: "2023-06-01"
-        api_version_header: anthropic-version
+        default_model: gpt-4.1-mini
+        # How long an answer runs is the engine's call: it adds whether the
+        # answer will be spoken or read on screen. "Briefly" fits both, and
+        # keeps spoken answers short on engines from before that.
         system_prompt: >
           You are Ari, a helpful voice assistant. Answer the user's
-          question in one short sentence. You have no access to live
+          question briefly. You have no access to live
           data (weather, news, prices), device or smart-home control,
           the user's location, or reminders, alarms, and timers —
           separately installed Ari skills handle those. If the user
@@ -83,24 +82,22 @@ metadata:
           clarify what the user wants is fine. When a message contains
           structured instructions from an Ari skill, follow those
           instructions exactly.
-        response_path: "content[0].text"
-        # Adaptive thinking is on by default on every model this skill can
-        # resolve to, and max_tokens caps thinking and answer together — the
-        # engine's 256 default leaves nothing for the answer once the model
-        # reasons at all, and replies arrive truncated mid-sentence.
+        response_path: "choices[0].message.content"
+        # Reasoning counts against max_tokens, and after a search the
+        # engine's 256 default can run out before the answer starts.
         max_tokens: 2048
-        # The basic search tool works on every model the tiers resolve to,
-        # Haiku 4.5 included. A few searches answer a spoken question and
-        # keep the turn inside one request. Engines from before
-        # `web_search` ignore this block.
+        # Chat Completions can't search the web with these models; the
+        # Responses API can. Engines from before `web_search` ignore this
+        # block and keep using the fields above.
         web_search:
+          endpoint: https://api.openai.com/v1/responses
+          request_format: openai_responses
+          response_path: output_text
           tool:
-            type: web_search_20250305
-            name: web_search
-            max_uses: 3
+            type: web_search
           system_prompt: >
             You are Ari, a helpful voice assistant. Answer the user's
-            question in one short sentence. When the question needs
+            question briefly. When the question needs
             current information, such as weather, news, prices, scores
             or recent events, search the web and answer from what you
             find; never guess at a live figure. Don't read out links or
@@ -114,7 +111,7 @@ metadata:
             When a message contains structured instructions from an Ari
             skill, follow those instructions exactly.
 ---
-Uses Anthropic's Claude API to answer general knowledge questions.
+Uses OpenAI's ChatGPT API to answer general knowledge questions.
 
-You need an API key — get one at https://console.anthropic.com/settings/keys.
-Queries are sent to Anthropic's servers; see their privacy policy for details.
+You need an API key — get one at https://platform.openai.com/api-keys.
+Queries are sent to OpenAI's servers; see their privacy policy for details.

@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-11-30T15:40:42Z",
+  "generated_at": "2026-12-01T11:31:55Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -273,7 +273,7 @@
     },
     {
       "id": "dev.heyari.assistant.chatgpt",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "name": "chatgpt",
       "description": "Use OpenAI's ChatGPT to answer general questions. Requires an API key from platform.openai.com. Your questions are sent to OpenAI's servers.\n",
       "type": "assistant",
@@ -285,10 +285,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.5.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.chatgpt-0.5.0.tar.gz.sig",
-      "sha256": "f32e76f691f3359153e97531a4ad30a81194126a46685ed9a26ad6f2fb271f8c",
-      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.5.0.md",
+      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz.sig",
+      "sha256": "cf347870d875af8e4b8a07e00b6d72f176e9b967008c8590c68f6f13d01f978e",
+      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.6.0.md",
       "localizations": {
         "it": {
           "name": "chatgpt",
@@ -298,9 +298,9 @@
       "suggest": {},
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.assistant.chatgpt-0.5.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.5.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.5.0/android/03-settings.webp"
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/03-settings.webp"
         ]
       }
     },
@@ -409,7 +409,7 @@
     },
     {
       "id": "dev.heyari.assistant.gemini",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "name": "gemini",
       "description": "Use Google's Gemini to answer general questions. Requires an API key from aistudio.google.com. Your questions are sent to Google's servers.\n",
       "type": "assistant",
@@ -421,10 +421,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.assistant.gemini-0.5.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.gemini-0.5.0.tar.gz.sig",
-      "sha256": "11a0cf3defe50ef08ab42b07e42c907a7a4a3e528fd984260616fd3903ddb6e8",
-      "manifest": "manifests/dev.heyari.assistant.gemini-0.5.0.md",
+      "bundle": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz.sig",
+      "sha256": "ec3048bd8526998e6f9ad12b5308c4cb984e48410f398e9c75c46b595f005113",
+      "manifest": "manifests/dev.heyari.assistant.gemini-0.6.0.md",
       "localizations": {
         "it": {
           "name": "gemini",
@@ -434,9 +434,9 @@
       "suggest": {},
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.assistant.gemini-0.5.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.5.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.5.0/android/03-settings.webp"
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/03-settings.webp"
         ]
       }
     },
@@ -641,7 +641,7 @@
     },
     {
       "id": "dev.heyari.assistant.claude",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "name": "claude",
       "description": "Use Anthropic's Claude to answer general questions. Requires an API key from console.anthropic.com. Your questions are sent to Anthropic's servers.\n",
       "type": "assistant",
@@ -653,10 +653,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.assistant.claude-0.5.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.claude-0.5.0.tar.gz.sig",
-      "sha256": "1fa2db881f81813e9109e4cb62f754fae73fdc27fbb721a21447892080e9ed0c",
-      "manifest": "manifests/dev.heyari.assistant.claude-0.5.0.md",
+      "bundle": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz.sig",
+      "sha256": "9f372afb754504b96d4de37ba06c5798a9e27eeb9b43670930672a832887c95a",
+      "manifest": "manifests/dev.heyari.assistant.claude-0.6.0.md",
       "localizations": {
         "it": {
           "name": "claude",
@@ -666,9 +666,9 @@
       "suggest": {},
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.assistant.claude-0.5.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.claude-0.5.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.claude-0.5.0/android/03-settings.webp"
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/03-settings.webp"
         ]
       }
     },
