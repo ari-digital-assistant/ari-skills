@@ -27,6 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in the user's account.
 - SDK: `Navigate::saved_home()`, which sets the navigate action's new `place: "home"`.
 
+### Changed
+
+- chatgpt 0.6.0, claude 0.6.0 and gemini 0.6.0 answer briefly rather than in one short
+  sentence, and leave the length to the engine, which now tells them whether an answer
+  will be spoken or read on screen. A spoken answer is still one sentence; a typed one
+  can run longer and use Markdown lists and bold text. Older engines tell them neither,
+  and their answers stay brief.
+
 ### Fixed
 
 - reminder 0.5.2: its cards' styles are lowercase, as the envelope format has them, so

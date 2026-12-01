@@ -6,7 +6,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.assistant.gemini
-    version: "0.5.0"
+    version: "0.6.0"
     type: assistant
     author: Ari Project
     homepage: https://github.com/ari-digital-assistant/ari
@@ -56,9 +56,12 @@ metadata:
           balanced: gemini-3.6-flash
           smartest: gemini-3.1-pro-preview
         default_model: gemini-3.6-flash
+        # How long an answer runs is the engine's call: it adds whether the
+        # answer will be spoken or read on screen. "Briefly" fits both, and
+        # keeps spoken answers short on engines from before that.
         system_prompt: >
-          Sei Ari, un assistente vocale utile. Rispondi alla domanda
-          dell'utente con una frase breve. Non hai accesso a dati in
+          Sei Ari, un assistente vocale utile. Rispondi brevemente alla
+          domanda dell'utente. Non hai accesso a dati in
           tempo reale (meteo, notizie, prezzi), al controllo di
           dispositivi o della smart home, alla posizione dell'utente,
           né a promemoria, sveglie e timer — se ne occupano skill di
@@ -86,8 +89,8 @@ metadata:
           tool:
             google_search: {}
           system_prompt: >
-            Sei Ari, un assistente vocale utile. Rispondi alla domanda
-            dell'utente con una frase breve. Quando la domanda richiede
+            Sei Ari, un assistente vocale utile. Rispondi brevemente alla
+            domanda dell'utente. Quando la domanda richiede
             informazioni aggiornate, come meteo, notizie, prezzi,
             risultati sportivi o fatti recenti, cerca sul web e rispondi
             in base a ciò che trovi; non tirare mai a indovinare un dato
