@@ -26,6 +26,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   there in any maps app; left blank, turn-by-turn asks Google Maps for the home saved
   in the user's account.
 - SDK: `Navigate::saved_home()`, which sets the navigate action's new `place: "home"`.
+- timer 0.2.5: a timer set on a computer that moves to the user's paired phone becomes
+  the phone's own timer, so "cancel the pasta timer" and the rest work on it there. Its
+  card carries `adopt`, `aritimeradopt <ends> <created> <id> <name>`, which the phone's
+  engine runs through the timer skill alone; the skill keeps the timer under the same id
+  and answers with its card and notification, saying nothing. Engines without paired
+  devices never send it.
+- SDK: `Card::adopt(utterance)`, the card's new `adopt` field: the words that recreate
+  the card in the same skill on another device.
 
 ### Changed
 
