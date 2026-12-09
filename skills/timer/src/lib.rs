@@ -111,6 +111,12 @@ fn dispatch(input: &str, now_ms: i64, state: &mut State) -> String {
         Intent::Cancel(name) => handle_cancel(name, &ringing, state, envelope),
         Intent::CancelAll => handle_cancel_all(&ringing, state, envelope),
         Intent::CancelById(id) => handle_cancel_by_id(&id, &ringing, state, envelope),
+        Intent::Adopt { id, name, end_ts_ms, created_ts_ms } => handle_adopt(
+            Timer { id, name, end_ts_ms, created_ts_ms },
+            now_ms,
+            state,
+            envelope,
+        ),
         Intent::List => handle_list(now_ms, state, envelope),
         Intent::Unintelligible => envelope
             .speak(
@@ -310,6 +316,23 @@ fn handle_cancel_by_id(id: &str, ringing: &[Timer], state: &mut State, envelope:
     envelope.speak(speak).to_json()
 }
 
+/// A timer moved here from another device, as its card's `adopt` says: kept
+/// under the same id, so its card's Cancel works here, and so does all that's
+/// said about timers. Answered with its card and notification and nothing
+/// spoken: the device tells the user it moved. One already due gets no card,
+/// and the device rings the one it was given.
+fn handle_adopt(timer: Timer, now_ms: i64, state: &mut State, envelope: p::Envelope) -> String {
+    if timer.end_ts_ms <= now_ms {
+        return envelope.to_json();
+    }
+    state.remove_by_id(&timer.id);
+    let envelope = envelope
+        .card(build_card(&timer.id, &timer.name, timer.end_ts_ms, timer.created_ts_ms))
+        .notification(build_notification(&timer.id, &timer.name, timer.end_ts_ms));
+    state.timers.push(timer);
+    envelope.to_json()
+}
+
 fn handle_cancel_all(ringing: &[Timer], state: &mut State, mut envelope: p::Envelope) -> String {
     if state.timers.is_empty() {
         let speak = if ringing.is_empty() {
@@ -381,6 +404,7 @@ fn build_card(timer_id: &str, name: &Option<String>, end_ts_ms: i64, started_ts_
         .icon(p::Asset::new("timer_icon.png"))
         .countdown_to(end_ts_ms)
         .started_at(started_ts_ms)
+        .adopt(adopt_utterance(timer_id, name, end_ts_ms, started_ts_ms))
         .action(
             p::Action::new(
                 "cancel",
@@ -470,6 +494,16 @@ fn build_notification(timer_id: &str, name: &Option<String>, end_ts_ms: i64) -> 
 /// even with other timers running.
 fn cancel_utterance(timer_id: &str) -> String {
     format!("{} {timer_id}", parse::CANCEL_BY_ID)
+}
+
+/// What takes this timer over on another device: [`handle_adopt`] there.
+fn adopt_utterance(timer_id: &str, name: &Option<String>, end_ts_ms: i64, created_ts_ms: i64) -> String {
+    let mut utterance = format!("{} {end_ts_ms} {created_ts_ms} {timer_id}", parse::ADOPT);
+    if let Some(n) = name {
+        utterance.push(' ');
+        utterance.push_str(n);
+    }
+    utterance
 }
 
 fn card_id_for(timer_id: &str) -> String {
@@ -767,6 +801,49 @@ mod tests {
         assert_eq!(env["dismiss"]["cards"], serde_json::json!([format!("card_{}", ids[1])]));
         assert_eq!(env["dismiss"]["notifications"], serde_json::json!([format!("notif_{}", ids[1])]));
         assert_eq!(timer_ids(&s3), [ids[0].clone()]);
+    }
+
+    /// The engine's normalising, as far as an adopt command meets it.
+    fn normalised(utterance: &str) -> String {
+        utterance.replace('_', " ")
+    }
+
+    #[test]
+    fn a_card_s_adopt_recreates_its_timer_on_another_device() {
+        let (env, computer) = handle_once("set a pasta timer for 8 minutes", 1_000, "");
+        let card = &env["cards"][0];
+        let adopt = card["adopt"].as_str().unwrap();
+
+        let (moved, phone) = handle_once(&normalised(adopt), 60_000, "");
+        assert!(moved.get("speak").is_none(), "the device says it moved");
+        assert_eq!(moved["cards"][0]["id"], card["id"]);
+        assert_eq!(moved["cards"][0]["countdown_to_ts_ms"], 481_000);
+        assert_eq!(moved["cards"][0]["started_at_ts_ms"], 1_000);
+        assert_eq!(moved["cards"][0]["adopt"], adopt);
+        assert_eq!(moved["notifications"][0]["id"], env["notifications"][0]["id"]);
+        assert_eq!(timer_ids(&phone), timer_ids(&computer));
+
+        let (env, phone) = handle_once("cancel the pasta timer", 61_000, &phone);
+        assert_eq!(env["dismiss"]["cards"], serde_json::json!([card["id"]]));
+        assert!(timer_ids(&phone).is_empty());
+    }
+
+    #[test]
+    fn adopting_a_timer_twice_keeps_one() {
+        let (env, _) = handle_once("set a timer for 8 minutes", 0, "");
+        let adopt = normalised(env["cards"][0]["adopt"].as_str().unwrap());
+        let (_, once) = handle_once(&adopt, 1_000, "");
+        let (_, twice) = handle_once(&adopt, 2_000, &once);
+        assert_eq!(timer_ids(&twice), timer_ids(&once));
+    }
+
+    #[test]
+    fn a_timer_already_due_is_not_adopted() {
+        let (env, _) = handle_once("set a timer for 1 minute", 0, "");
+        let adopt = normalised(env["cards"][0]["adopt"].as_str().unwrap());
+        let (moved, phone) = handle_once(&adopt, 60_000, "");
+        assert!(moved.get("cards").is_none());
+        assert!(timer_ids(&phone).is_empty());
     }
 
     #[test]

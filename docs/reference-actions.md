@@ -111,6 +111,7 @@ no "kind" enum.
 | `on_cancel` | A whole envelope, re-dispatched when the user taps Cancel. |
 | `stat` | The [stat layout](#stat-cards). |
 | `list` | The [list layout](#list-cards). |
+| `adopt` | An utterance that recreates the card in your skill on another device. When a computer's timer moves to the user's phone, the phone's engine runs it through your skill alone (never the router): store what the card stands for under the same id and answer with the same card, without `speak`. Left off, the phone shows the card as it was, with Cancel only dismissing it. |
 
 **Use a stable `id`.** A random one per utterance stacks a new card up the
 screen every time instead of updating the one that's there.

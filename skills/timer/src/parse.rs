@@ -31,6 +31,14 @@ pub enum Intent {
     /// Cancel the timer with this id: what a timer's own Cancel button sends,
     /// so it never has to say which timer it means.
     CancelById(String),
+    /// A timer moved here from another device, to keep under its own id:
+    /// what its card's `adopt` says.
+    Adopt {
+        id: String,
+        name: Option<String>,
+        end_ts_ms: i64,
+        created_ts_ms: i64,
+    },
     /// List every active timer.
     List,
     /// Couldn't parse a usable request from the utterance.
@@ -72,6 +80,35 @@ const IT_CANCEL_VERBS: &[&str] = &[
 /// One run of letters, so normalising input leaves it whole.
 pub const CANCEL_BY_ID: &str = "aricanceltimer";
 
+/// The internal command that takes a timer over from another device:
+/// `aritimeradopt <ends> <created> <id> <name…>`. The engine runs it
+/// through this skill alone, never the router, so no pattern matches it.
+pub const ADOPT: &str = "aritimeradopt";
+
+/// `<ends> <created> <id> <name…>`, after [`ADOPT`]. The engine's
+/// normalising turns the id's underscore into a space, so `t_00ab` comes as
+/// `t 00ab`.
+fn adopt(rest: &str) -> Intent {
+    let tokens: Vec<&str> = rest.split_whitespace().collect();
+    let (Some(end_ts_ms), Some(created_ts_ms)) = (
+        tokens.first().and_then(|t| t.parse().ok()),
+        tokens.get(1).and_then(|t| t.parse().ok()),
+    ) else {
+        return Intent::Unintelligible;
+    };
+    let (id, name) = match &tokens[2..] {
+        ["t", hex, name @ ..] => (format!("t_{hex}"), name),
+        [id, name @ ..] => (id.to_string(), name),
+        [] => return Intent::Unintelligible,
+    };
+    Intent::Adopt {
+        id,
+        name: (!name.is_empty()).then(|| name.join(" ")),
+        end_ts_ms,
+        created_ts_ms,
+    }
+}
+
 /// Words that unambiguously signal "cancel every timer" when combined with
 /// a cancel verb. `all`, `every`, `all of` → cancel_all.
 fn is_cancel_all_qualifier(tok: &str) -> bool {
@@ -79,6 +116,12 @@ fn is_cancel_all_qualifier(tok: &str) -> bool {
 }
 
 pub fn classify(input: &str) -> Intent {
+    // Before the idioms, which could change words of the name.
+    if let Some(rest) = input.trim().strip_prefix(ADOPT) {
+        if rest.is_empty() || rest.starts_with(' ') {
+            return adopt(rest);
+        }
+    }
     let input = expand_italian_idioms(input.trim());
     let input = input.as_str();
 
@@ -728,6 +771,32 @@ mod tests {
         assert_eq!(classify("aricanceltimer t_00ab12cd34ef5678"), id);
         assert_eq!(classify("aricanceltimer t 00ab12cd34ef5678"), id);
         assert_eq!(classify("aricanceltimer"), Intent::Unintelligible);
+    }
+
+    #[test]
+    fn an_adopt_command_reads_back_the_timer_however_its_id_arrives() {
+        let pasta = Intent::Adopt {
+            id: String::from("t_00ab12cd34ef5678"),
+            name: Some(String::from("pasta bake")),
+            end_ts_ms: 2_000,
+            created_ts_ms: 1_000,
+        };
+        assert_eq!(classify("aritimeradopt 2000 1000 t_00ab12cd34ef5678 pasta bake"), pasta);
+        assert_eq!(classify("aritimeradopt 2000 1000 t 00ab12cd34ef5678 pasta bake"), pasta);
+        let unnamed = Intent::Adopt {
+            id: String::from("t_00ab12cd34ef5678"),
+            name: None,
+            end_ts_ms: 2_000,
+            created_ts_ms: 1_000,
+        };
+        assert_eq!(classify("aritimeradopt 2000 1000 t 00ab12cd34ef5678"), unnamed);
+        // An idiom in the name stays as it was named.
+        assert!(matches!(
+            classify("aritimeradopt 2000 1000 t 1 mezz ora"),
+            Intent::Adopt { name: Some(n), .. } if n == "mezz ora"
+        ));
+        assert_eq!(classify("aritimeradopt 2000 1000"), Intent::Unintelligible);
+        assert_eq!(classify("aritimeradopt soon"), Intent::Unintelligible);
     }
 
     #[test]

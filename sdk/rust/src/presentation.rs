@@ -495,6 +495,8 @@ pub struct Card {
     stat: Option<Stat>,
     #[serde(skip_serializing_if = "Option::is_none")]
     list: Option<ListCard>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    adopt: Option<String>,
 }
 
 impl Card {
@@ -513,6 +515,7 @@ impl Card {
             on_complete: None,
             stat: None,
             list: None,
+            adopt: None,
         }
     }
 
@@ -573,6 +576,17 @@ impl Card {
 
     pub fn list(mut self, list: ListCard) -> Self {
         self.list = Some(list);
+        self
+    }
+
+    /// An utterance that recreates this card in your skill on another
+    /// device: when a computer's timer moves to the user's phone, the
+    /// phone's engine runs it through your skill alone, which should store
+    /// what the card stands for under the same id and answer with the card,
+    /// without speaking. Leave it off and the phone shows the card as it
+    /// was, which your skill there can't change or cancel.
+    pub fn adopt(mut self, utterance: impl Into<String>) -> Self {
+        self.adopt = Some(utterance.into());
         self
     }
 }
@@ -1108,8 +1122,17 @@ mod tests {
         assert_eq!(alert["max_cycles"], 12);
         assert_eq!(alert["full_takeover"], true);
         assert_eq!(alert["actions"][0]["id"], "stop_alert");
+        assert!(card.get("adopt").is_none());
         assert_eq!(alert["actions"][0]["style"], "primary");
         assert_eq!(card["on_complete"]["dismiss_card"], true);
+    }
+
+    #[test]
+    fn a_card_carries_the_words_that_adopt_it() {
+        let env = Envelope::new().card(
+            Card::new("card_t_1").title("Timer").adopt("aritimeradopt 2 1 t_1"),
+        );
+        assert_eq!(value(&env)["cards"][0]["adopt"], "aritimeradopt 2 1 t_1");
     }
 
     #[test]
