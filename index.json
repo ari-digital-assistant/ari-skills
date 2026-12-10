@@ -1,12 +1,371 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-09T11:09:26Z",
+  "generated_at": "2026-12-10T19:54:49Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
-    "sha256": "eefd868603a555605107e23a73d32c9100643b6d691986f0b93bf132fbac81e3"
+    "sha256": "5ea6f76a76b64802fadc1b16bc5a6f1fa868196a9fe2b1d3e50132eb86d4c328"
   },
   "skills": [
+    {
+      "id": "dev.heyari.assistant.claude",
+      "version": "0.6.0",
+      "name": "claude",
+      "description": "Use Anthropic's Claude to answer general questions. Requires an API key from console.anthropic.com. Your questions are sent to Anthropic's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz.sig",
+      "sha256": "9f372afb754504b96d4de37ba06c5798a9e27eeb9b43670930672a832887c95a",
+      "manifest": "manifests/dev.heyari.assistant.claude-0.6.0.md",
+      "localizations": {
+        "it": {
+          "name": "claude",
+          "description": "Usa Claude di Anthropic per rispondere a domande generali. Richiede una chiave API da console.anthropic.com. Le tue domande vengono inviate ai server di Anthropic.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.0/android/03-settings.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.githubzen",
+      "version": "0.1.2",
+      "name": "github-zen",
+      "description": "Fetches a one-line piece of zen wisdom from the GitHub API. Use to test the WASM http_fetch host import end-to-end. Requires internet access.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "http"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.githubzen-0.1.2.tar.gz",
+      "signature": "bundles/dev.heyari.githubzen-0.1.2.tar.gz.sig",
+      "sha256": "009efb062280874d10aeffc5991e94eb32fa85583c9fe76ea870863ddaa8494c",
+      "manifest": "manifests/dev.heyari.githubzen-0.1.2.md",
+      "localizations": {
+        "it": {
+          "name": "github-zen",
+          "description": "Recupera una frase di saggezza zen dall'API di GitHub. Usato per testare l'import host http_fetch end-to-end. Richiede accesso a internet."
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.githubzen-0.1.2/android/01-response.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.wasmecho",
+      "version": "0.1.0",
+      "name": "wasm-echo",
+      "description": "Tiny WASM smoke-test skill. Returns a fixed greeting from inside its sandboxed module. Use only for testing the WASM loader.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": null,
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.wasmecho-0.1.0.tar.gz",
+      "signature": "bundles/dev.heyari.wasmecho-0.1.0.tar.gz.sig",
+      "sha256": "68b0c8484f0b2e8d485092bfc0a0ecb04c0e835b82cf51e106a2f5941841b031",
+      "manifest": "manifests/dev.heyari.wasmecho-0.1.0.md",
+      "localizations": {
+        "it": {
+          "name": "wasm-echo",
+          "description": "Minuscola skill WASM di test. Restituisce un saluto fisso dall'interno del suo modulo sandboxed. Usare solo per testare il loader WASM."
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.wasmecho-0.1.0/android/01-test.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.assistant.chatgpt",
+      "version": "0.6.0",
+      "name": "chatgpt",
+      "description": "Use OpenAI's ChatGPT to answer general questions. Requires an API key from platform.openai.com. Your questions are sent to OpenAI's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz.sig",
+      "sha256": "cf347870d875af8e4b8a07e00b6d72f176e9b967008c8590c68f6f13d01f978e",
+      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.6.0.md",
+      "localizations": {
+        "it": {
+          "name": "chatgpt",
+          "description": "Usa ChatGPT di OpenAI per rispondere a domande generali. Richiede una chiave API da platform.openai.com. Le tue domande vengono inviate ai server di OpenAI.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/03-settings.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.coinflip",
+      "version": "0.1.1",
+      "name": "coin-flip",
+      "description": "Flips a virtual coin and returns heads or tails. Use when the user asks to flip a coin, toss a coin, or make a random binary choice.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.coinflip-0.1.1.tar.gz",
+      "signature": "bundles/dev.heyari.coinflip-0.1.1.tar.gz.sig",
+      "sha256": "170f91d862b444bf8860159c9b111c735141c034e4623bea0715186430fef994",
+      "manifest": "manifests/dev.heyari.coinflip-0.1.1.md",
+      "localizations": {
+        "it": {
+          "name": "coin-flip",
+          "description": "Lancia una moneta virtuale e restituisce testa o croce. Usalo quando l'utente chiede di lanciare una moneta, tirare una moneta o fare una scelta binaria casuale."
+        }
+      },
+      "suggest": {
+        "en": [
+          "flip a coin",
+          "toss a coin",
+          "flip a coin for me",
+          "heads or tails"
+        ],
+        "it": [
+          "lancia una moneta",
+          "lancia una monetina",
+          "tira una moneta",
+          "testa o croce"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.coinflip-0.1.1/android/01-flip.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.counter",
+      "version": "0.1.1",
+      "name": "counter",
+      "description": "Counts how many times you've asked it to count, persisting across calls. Single-digit ASCII counter that wraps from 9 back to 1. Reference WASM skill for the storage_kv host imports.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "storage_kv"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.counter-0.1.1.tar.gz",
+      "signature": "bundles/dev.heyari.counter-0.1.1.tar.gz.sig",
+      "sha256": "5f59c1d7a7666439d54b44a7ccc23c9392d05b64bf169f6b67b155efbfed9dcc",
+      "manifest": "manifests/dev.heyari.counter-0.1.1.md",
+      "localizations": {
+        "it": {
+          "name": "counter",
+          "description": "Conta quante volte gli hai chiesto di contare, mantenendo il valore tra una chiamata e l'altra. Contatore ASCII a una cifra che torna da 9 a 1. Skill WASM di riferimento per gli import host storage_kv."
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.counter-0.1.1/android/01-count.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.assistant.gemini",
+      "version": "0.6.0",
+      "name": "gemini",
+      "description": "Use Google's Gemini to answer general questions. Requires an API key from aistudio.google.com. Your questions are sent to Google's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz.sig",
+      "sha256": "ec3048bd8526998e6f9ad12b5308c4cb984e48410f398e9c75c46b595f005113",
+      "manifest": "manifests/dev.heyari.assistant.gemini-0.6.0.md",
+      "localizations": {
+        "it": {
+          "name": "gemini",
+          "description": "Usa Gemini di Google per rispondere a domande generali. Richiede una chiave API da aistudio.google.com. Le tue domande vengono inviate ai server di Google.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/03-settings.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.weather",
+      "version": "0.2.3",
+      "name": "weather",
+      "description": "Current weather, forecasts, and conditions like rain chance, wind, humidity, and UV — for your current location or any place you name.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "http",
+        "location",
+        "storage_kv"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.weather-0.2.3.tar.gz",
+      "signature": "bundles/dev.heyari.weather-0.2.3.tar.gz.sig",
+      "sha256": "14dfe4b3cb85a4aadb65096099ee17535384d5a0582befc0382d8427da013a66",
+      "manifest": "manifests/dev.heyari.weather-0.2.3.md",
+      "localizations": {
+        "it": {
+          "name": "weather",
+          "description": "Meteo attuale, previsioni e condizioni come probabilità di pioggia, vento, umidità e UV — per la tua posizione attuale o per qualsiasi luogo tu indichi."
+        }
+      },
+      "suggest": {
+        "en": [
+          "what is the weather",
+          "what is the weather like",
+          "what is the weather in {location}",
+          "what is the weather like in {location}",
+          "what is the weather {when}",
+          "how is the weather",
+          "what is the forecast",
+          "what is the forecast for {when}",
+          "weather forecast",
+          "will it rain",
+          "will it rain {when}",
+          "is it going to rain",
+          "is it going to rain {when}"
+        ],
+        "it": [
+          "che tempo fa",
+          "che tempo fa a {location}",
+          "che tempo farà {when}",
+          "che tempo c'è",
+          "com'è il tempo",
+          "previsioni del tempo",
+          "previsioni meteo",
+          "pioverà",
+          "pioverà {when}",
+          "il meteo di {when}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.weather-0.2.3/android/01-current.webp",
+          "screenshots/dev.heyari.weather-0.2.3/android/02-forecast.webp",
+          "screenshots/dev.heyari.weather-0.2.3/android/03-settings.webp"
+        ]
+      }
+    },
+    {
+      "id": "dev.heyari.navigation",
+      "version": "0.1.3",
+      "name": "navigation",
+      "description": "Starts navigation to a place by handing off to your maps app. Understands destinations (\"take me to McDonald's\", \"navigate to Asda\", \"how do I get to the station\") and \"take me home\". A setting chooses between your default maps app and turn-by-turn navigation.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "navigation"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.navigation-0.1.3.tar.gz",
+      "signature": "bundles/dev.heyari.navigation-0.1.3.tar.gz.sig",
+      "sha256": "e2b1e195bbe052a1d743815aad9a7add8c014a7165d01b06f2cbdded46806f6c",
+      "manifest": "manifests/dev.heyari.navigation-0.1.3.md",
+      "localizations": {
+        "it": {
+          "name": "navigation",
+          "description": "Avvia la navigazione verso un luogo passando all'app mappe. Capisce le destinazioni (\"portami a Asda\", \"come arrivo alla stazione\", \"indicazioni per il museo\") e \"portami a casa\". Un'impostazione sceglie tra l'app mappe predefinita e la navigazione passo-passo."
+        }
+      },
+      "suggest": {
+        "en": [
+          "take me home",
+          "navigate home",
+          "navigate to {destination}",
+          "take me to {destination}",
+          "directions to {destination}",
+          "give me directions to {destination}",
+          "start navigation to {destination}"
+        ],
+        "it": [
+          "portami a casa",
+          "portami a {destination}",
+          "naviga verso {destination}",
+          "indicazioni per {destination}",
+          "avvia la navigazione verso {destination}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.navigation-0.1.3/android/01-london-query.webp",
+          "screenshots/dev.heyari.navigation-0.1.3/android/02-london-response.webp",
+          "screenshots/dev.heyari.navigation-0.1.3/android/03-mcdonalds-query.webp",
+          "screenshots/dev.heyari.navigation-0.1.3/android/04-mcdonalds-response.webp",
+          "screenshots/dev.heyari.navigation-0.1.3/android/05-settings.webp"
+        ]
+      }
+    },
     {
       "id": "dev.heyari.message",
       "version": "0.2.5",
@@ -117,413 +476,54 @@
       }
     },
     {
-      "id": "dev.heyari.weather",
-      "version": "0.2.3",
-      "name": "weather",
-      "description": "Current weather, forecasts, and conditions like rain chance, wind, humidity, and UV — for your current location or any place you name.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "http",
-        "location",
-        "storage_kv"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.weather-0.2.3.tar.gz",
-      "signature": "bundles/dev.heyari.weather-0.2.3.tar.gz.sig",
-      "sha256": "14dfe4b3cb85a4aadb65096099ee17535384d5a0582befc0382d8427da013a66",
-      "manifest": "manifests/dev.heyari.weather-0.2.3.md",
-      "localizations": {
-        "it": {
-          "name": "weather",
-          "description": "Meteo attuale, previsioni e condizioni come probabilità di pioggia, vento, umidità e UV — per la tua posizione attuale o per qualsiasi luogo tu indichi."
-        }
-      },
-      "suggest": {
-        "en": [
-          "what is the weather",
-          "what is the weather like",
-          "what is the weather in {location}",
-          "what is the weather like in {location}",
-          "what is the weather {when}",
-          "how is the weather",
-          "what is the forecast",
-          "what is the forecast for {when}",
-          "weather forecast",
-          "will it rain",
-          "will it rain {when}",
-          "is it going to rain",
-          "is it going to rain {when}"
-        ],
-        "it": [
-          "che tempo fa",
-          "che tempo fa a {location}",
-          "che tempo farà {when}",
-          "che tempo c'è",
-          "com'è il tempo",
-          "previsioni del tempo",
-          "previsioni meteo",
-          "pioverà",
-          "pioverà {when}",
-          "il meteo di {when}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.weather-0.2.3/android/01-current.webp",
-          "screenshots/dev.heyari.weather-0.2.3/android/02-forecast.webp",
-          "screenshots/dev.heyari.weather-0.2.3/android/03-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.wasmecho",
-      "version": "0.1.0",
-      "name": "wasm-echo",
-      "description": "Tiny WASM smoke-test skill. Returns a fixed greeting from inside its sandboxed module. Use only for testing the WASM loader.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": null,
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.wasmecho-0.1.0.tar.gz",
-      "signature": "bundles/dev.heyari.wasmecho-0.1.0.tar.gz.sig",
-      "sha256": "68b0c8484f0b2e8d485092bfc0a0ecb04c0e835b82cf51e106a2f5941841b031",
-      "manifest": "manifests/dev.heyari.wasmecho-0.1.0.md",
-      "localizations": {
-        "it": {
-          "name": "wasm-echo",
-          "description": "Minuscola skill WASM di test. Restituisce un saluto fisso dall'interno del suo modulo sandboxed. Usare solo per testare il loader WASM."
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.wasmecho-0.1.0/android/01-test.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.music",
-      "version": "0.2.2",
-      "name": "music",
-      "description": "Plays music by name in a music app, optionally on a named service.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": null,
-      "capabilities": [
-        "media_control",
-        "media_services",
-        "storage_kv",
-        "http",
-        "authorize"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.music-0.2.2.tar.gz",
-      "signature": "bundles/dev.heyari.music-0.2.2.tar.gz.sig",
-      "sha256": "f022ec6126ada13d8f0eecc2f96afe6c4f8e94bb8def9ac0830e94190adb4147",
-      "manifest": "manifests/dev.heyari.music-0.2.2.md",
-      "localizations": {
-        "it": {
-          "name": "music",
-          "description": "Riproduce musica per nome in un'app musicale, facoltativamente su un servizio specificato."
-        }
-      },
-      "suggest": {
-        "en": [
-          "play some music",
-          "play music",
-          "put on some music",
-          "play some {artist}",
-          "play {song} by {artist}",
-          "play {song} on {service}",
-          "play the song {song}",
-          "play the album {album}"
-        ],
-        "it": [
-          "metti un po' di musica",
-          "metti della musica",
-          "fai partire la musica",
-          "riproduci {song}",
-          "metti su {artist}",
-          "voglio ascoltare {artist}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.music-0.2.2/android/01-song-request.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/02-transport-control.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/03-playing-result.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/04-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.assistant.chatgpt",
-      "version": "0.6.0",
-      "name": "chatgpt",
-      "description": "Use OpenAI's ChatGPT to answer general questions. Requires an API key from platform.openai.com. Your questions are sent to OpenAI's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.chatgpt-0.6.0.tar.gz.sig",
-      "sha256": "cf347870d875af8e4b8a07e00b6d72f176e9b967008c8590c68f6f13d01f978e",
-      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.6.0.md",
-      "localizations": {
-        "it": {
-          "name": "chatgpt",
-          "description": "Usa ChatGPT di OpenAI per rispondere a domande generali. Richiede una chiave API da platform.openai.com. Le tue domande vengono inviate ai server di OpenAI.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.0/android/03-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.coinflip",
-      "version": "0.1.1",
-      "name": "coin-flip",
-      "description": "Flips a virtual coin and returns heads or tails. Use when the user asks to flip a coin, toss a coin, or make a random binary choice.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.coinflip-0.1.1.tar.gz",
-      "signature": "bundles/dev.heyari.coinflip-0.1.1.tar.gz.sig",
-      "sha256": "170f91d862b444bf8860159c9b111c735141c034e4623bea0715186430fef994",
-      "manifest": "manifests/dev.heyari.coinflip-0.1.1.md",
-      "localizations": {
-        "it": {
-          "name": "coin-flip",
-          "description": "Lancia una moneta virtuale e restituisce testa o croce. Usalo quando l'utente chiede di lanciare una moneta, tirare una moneta o fare una scelta binaria casuale."
-        }
-      },
-      "suggest": {
-        "en": [
-          "flip a coin",
-          "toss a coin",
-          "flip a coin for me",
-          "heads or tails"
-        ],
-        "it": [
-          "lancia una moneta",
-          "lancia una monetina",
-          "tira una moneta",
-          "testa o croce"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.coinflip-0.1.1/android/01-flip.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.homeassistant",
-      "version": "0.3.3",
-      "name": "home-assistant",
-      "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "http",
-        "authorize",
-        "storage_kv"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz",
-      "signature": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz.sig",
-      "sha256": "82b1de9592802541ad7d85bb031c26828c819fdfc84a299f896a85ace5999507",
-      "manifest": "manifests/dev.heyari.homeassistant-0.3.3.md",
-      "localizations": {
-        "it": {
-          "name": "home-assistant",
-          "description": "Controlla la tua casa intelligente con Home Assistant — accendi e spegni i dispositivi, imposta luminosità o temperatura, avvia le scene, controlla lo stato e chiedi dove si trovano le persone. Usa questa skill per qualsiasi richiesta di domotica o casa intelligente."
-        }
-      },
-      "suggest": {
-        "en": [
-          "turn on the lights",
-          "turn off the lights",
-          "turn on the {room} lights",
-          "turn off the {room} lights",
-          "dim the {room} lights",
-          "open the garage door",
-          "close the garage door",
-          "run the {scene} scene"
-        ],
-        "it": [
-          "accendi le luci",
-          "spegni le luci",
-          "accendi la luce",
-          "spegni la luce",
-          "accendi le luci in {room}",
-          "spegni le luci in {room}",
-          "apri il garage",
-          "avvia la scena {scene}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/01-light-on.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/02-brightness-control.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/04-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.assistant.gemini",
-      "version": "0.6.0",
-      "name": "gemini",
-      "description": "Use Google's Gemini to answer general questions. Requires an API key from aistudio.google.com. Your questions are sent to Google's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.gemini-0.6.0.tar.gz.sig",
-      "sha256": "ec3048bd8526998e6f9ad12b5308c4cb984e48410f398e9c75c46b595f005113",
-      "manifest": "manifests/dev.heyari.assistant.gemini-0.6.0.md",
-      "localizations": {
-        "it": {
-          "name": "gemini",
-          "description": "Usa Gemini di Google per rispondere a domande generali. Richiede una chiave API da aistudio.google.com. Le tue domande vengono inviate ai server di Google.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.6.0/android/03-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.navigation",
+      "id": "dev.heyari.alarm",
       "version": "0.1.3",
-      "name": "navigation",
-      "description": "Starts navigation to a place by handing off to your maps app. Understands destinations (\"take me to McDonald's\", \"navigate to Asda\", \"how do I get to the station\") and \"take me home\". A setting chooses between your default maps app and turn-by-turn navigation.",
+      "name": "alarm",
+      "description": "Sets device alarms by handing off to your Clock app. Understands times (\"set an alarm for 7am\"), labels (\"gym alarm at half past five\") and recurrence (\"wake me up at 6:30 every weekday\"). Opens the Clock app for changing or listing alarms.",
       "type": "skill",
       "license": "MIT",
       "author": "Ari core team",
       "homepage": "https://github.com/ari-digital-assistant/ari-skills",
       "capabilities": [
-        "navigation"
+        "alarm"
       ],
       "languages": [
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.navigation-0.1.3.tar.gz",
-      "signature": "bundles/dev.heyari.navigation-0.1.3.tar.gz.sig",
-      "sha256": "e2b1e195bbe052a1d743815aad9a7add8c014a7165d01b06f2cbdded46806f6c",
-      "manifest": "manifests/dev.heyari.navigation-0.1.3.md",
+      "bundle": "bundles/dev.heyari.alarm-0.1.3.tar.gz",
+      "signature": "bundles/dev.heyari.alarm-0.1.3.tar.gz.sig",
+      "sha256": "be51c80376a594a45ce87915b3a7d1438918df22306358ae0b665a75fbe215bd",
+      "manifest": "manifests/dev.heyari.alarm-0.1.3.md",
       "localizations": {
         "it": {
-          "name": "navigation",
-          "description": "Avvia la navigazione verso un luogo passando all'app mappe. Capisce le destinazioni (\"portami a Asda\", \"come arrivo alla stazione\", \"indicazioni per il museo\") e \"portami a casa\". Un'impostazione sceglie tra l'app mappe predefinita e la navigazione passo-passo."
+          "name": "alarm",
+          "description": "Imposta le sveglie del dispositivo passandole alla tua app Orologio. Capisce gli orari (\"imposta una sveglia per le 7\"), le etichette (\"sveglia palestra alle 5 e mezza\") e la ricorrenza (\"svegliami alle 6:30 ogni giorno feriale\"). Apre l'app Orologio per modificare o elencare le sveglie."
         }
       },
       "suggest": {
         "en": [
-          "take me home",
-          "navigate home",
-          "navigate to {destination}",
-          "take me to {destination}",
-          "directions to {destination}",
-          "give me directions to {destination}",
-          "start navigation to {destination}"
+          "set an alarm",
+          "set an alarm for {time}",
+          "set an alarm for {time} tomorrow",
+          "wake me up at {time}",
+          "wake me at {time}",
+          "wake me up tomorrow at {time}"
         ],
         "it": [
-          "portami a casa",
-          "portami a {destination}",
-          "naviga verso {destination}",
-          "indicazioni per {destination}",
-          "avvia la navigazione verso {destination}"
+          "imposta una sveglia",
+          "imposta una sveglia per le {time}",
+          "metti la sveglia alle {time}",
+          "metti una sveglia alle {time}",
+          "svegliami alle {time}",
+          "svegliami domani alle {time}"
         ]
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.navigation-0.1.3/android/01-london-query.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/02-london-response.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/03-mcdonalds-query.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/04-mcdonalds-response.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/05-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.counter",
-      "version": "0.1.1",
-      "name": "counter",
-      "description": "Counts how many times you've asked it to count, persisting across calls. Single-digit ASCII counter that wraps from 9 back to 1. Reference WASM skill for the storage_kv host imports.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "storage_kv"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.counter-0.1.1.tar.gz",
-      "signature": "bundles/dev.heyari.counter-0.1.1.tar.gz.sig",
-      "sha256": "5f59c1d7a7666439d54b44a7ccc23c9392d05b64bf169f6b67b155efbfed9dcc",
-      "manifest": "manifests/dev.heyari.counter-0.1.1.md",
-      "localizations": {
-        "it": {
-          "name": "counter",
-          "description": "Conta quante volte gli hai chiesto di contare, mantenendo il valore tra una chiamata e l'altra. Contatore ASCII a una cifra che torna da 9 a 1. Skill WASM di riferimento per gli import host storage_kv."
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.counter-0.1.1/android/01-count.webp"
+          "screenshots/dev.heyari.alarm-0.1.3/android/01-set-alarm.webp",
+          "screenshots/dev.heyari.alarm-0.1.3/android/02-named-alarm.webp",
+          "screenshots/dev.heyari.alarm-0.1.3/android/03-repeating-alarm.webp"
         ]
       }
     },
@@ -588,120 +588,120 @@
       }
     },
     {
-      "id": "dev.heyari.alarm",
-      "version": "0.1.3",
-      "name": "alarm",
-      "description": "Sets device alarms by handing off to your Clock app. Understands times (\"set an alarm for 7am\"), labels (\"gym alarm at half past five\") and recurrence (\"wake me up at 6:30 every weekday\"). Opens the Clock app for changing or listing alarms.",
+      "id": "dev.heyari.music",
+      "version": "0.2.2",
+      "name": "music",
+      "description": "Plays music by name in a music app, optionally on a named service.",
       "type": "skill",
       "license": "MIT",
       "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "homepage": null,
       "capabilities": [
-        "alarm"
+        "media_control",
+        "media_services",
+        "storage_kv",
+        "http",
+        "authorize"
       ],
       "languages": [
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.alarm-0.1.3.tar.gz",
-      "signature": "bundles/dev.heyari.alarm-0.1.3.tar.gz.sig",
-      "sha256": "be51c80376a594a45ce87915b3a7d1438918df22306358ae0b665a75fbe215bd",
-      "manifest": "manifests/dev.heyari.alarm-0.1.3.md",
+      "bundle": "bundles/dev.heyari.music-0.2.2.tar.gz",
+      "signature": "bundles/dev.heyari.music-0.2.2.tar.gz.sig",
+      "sha256": "f022ec6126ada13d8f0eecc2f96afe6c4f8e94bb8def9ac0830e94190adb4147",
+      "manifest": "manifests/dev.heyari.music-0.2.2.md",
       "localizations": {
         "it": {
-          "name": "alarm",
-          "description": "Imposta le sveglie del dispositivo passandole alla tua app Orologio. Capisce gli orari (\"imposta una sveglia per le 7\"), le etichette (\"sveglia palestra alle 5 e mezza\") e la ricorrenza (\"svegliami alle 6:30 ogni giorno feriale\"). Apre l'app Orologio per modificare o elencare le sveglie."
+          "name": "music",
+          "description": "Riproduce musica per nome in un'app musicale, facoltativamente su un servizio specificato."
         }
       },
       "suggest": {
         "en": [
-          "set an alarm",
-          "set an alarm for {time}",
-          "set an alarm for {time} tomorrow",
-          "wake me up at {time}",
-          "wake me at {time}",
-          "wake me up tomorrow at {time}"
+          "play some music",
+          "play music",
+          "put on some music",
+          "play some {artist}",
+          "play {song} by {artist}",
+          "play {song} on {service}",
+          "play the song {song}",
+          "play the album {album}"
         ],
         "it": [
-          "imposta una sveglia",
-          "imposta una sveglia per le {time}",
-          "metti la sveglia alle {time}",
-          "metti una sveglia alle {time}",
-          "svegliami alle {time}",
-          "svegliami domani alle {time}"
+          "metti un po' di musica",
+          "metti della musica",
+          "fai partire la musica",
+          "riproduci {song}",
+          "metti su {artist}",
+          "voglio ascoltare {artist}"
         ]
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.alarm-0.1.3/android/01-set-alarm.webp",
-          "screenshots/dev.heyari.alarm-0.1.3/android/02-named-alarm.webp",
-          "screenshots/dev.heyari.alarm-0.1.3/android/03-repeating-alarm.webp"
+          "screenshots/dev.heyari.music-0.2.2/android/01-song-request.webp",
+          "screenshots/dev.heyari.music-0.2.2/android/02-transport-control.webp",
+          "screenshots/dev.heyari.music-0.2.2/android/03-playing-result.webp",
+          "screenshots/dev.heyari.music-0.2.2/android/04-settings.webp"
         ]
       }
     },
     {
-      "id": "dev.heyari.assistant.claude",
-      "version": "0.6.0",
-      "name": "claude",
-      "description": "Use Anthropic's Claude to answer general questions. Requires an API key from console.anthropic.com. Your questions are sent to Anthropic's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.claude-0.6.0.tar.gz.sig",
-      "sha256": "9f372afb754504b96d4de37ba06c5798a9e27eeb9b43670930672a832887c95a",
-      "manifest": "manifests/dev.heyari.assistant.claude-0.6.0.md",
-      "localizations": {
-        "it": {
-          "name": "claude",
-          "description": "Usa Claude di Anthropic per rispondere a domande generali. Richiede una chiave API da console.anthropic.com. Le tue domande vengono inviate ai server di Anthropic.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.claude-0.6.0/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.claude-0.6.0/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.claude-0.6.0/android/03-settings.webp"
-        ]
-      }
-    },
-    {
-      "id": "dev.heyari.githubzen",
-      "version": "0.1.2",
-      "name": "github-zen",
-      "description": "Fetches a one-line piece of zen wisdom from the GitHub API. Use to test the WASM http_fetch host import end-to-end. Requires internet access.",
+      "id": "dev.heyari.homeassistant",
+      "version": "0.3.3",
+      "name": "home-assistant",
+      "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
       "type": "skill",
       "license": "MIT",
       "author": "Ari core team",
       "homepage": "https://github.com/ari-digital-assistant/ari-skills",
       "capabilities": [
-        "http"
+        "http",
+        "authorize",
+        "storage_kv"
       ],
       "languages": [
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.githubzen-0.1.2.tar.gz",
-      "signature": "bundles/dev.heyari.githubzen-0.1.2.tar.gz.sig",
-      "sha256": "009efb062280874d10aeffc5991e94eb32fa85583c9fe76ea870863ddaa8494c",
-      "manifest": "manifests/dev.heyari.githubzen-0.1.2.md",
+      "bundle": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz",
+      "signature": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz.sig",
+      "sha256": "82b1de9592802541ad7d85bb031c26828c819fdfc84a299f896a85ace5999507",
+      "manifest": "manifests/dev.heyari.homeassistant-0.3.3.md",
       "localizations": {
         "it": {
-          "name": "github-zen",
-          "description": "Recupera una frase di saggezza zen dall'API di GitHub. Usato per testare l'import host http_fetch end-to-end. Richiede accesso a internet."
+          "name": "home-assistant",
+          "description": "Controlla la tua casa intelligente con Home Assistant — accendi e spegni i dispositivi, imposta luminosità o temperatura, avvia le scene, controlla lo stato e chiedi dove si trovano le persone. Usa questa skill per qualsiasi richiesta di domotica o casa intelligente."
         }
       },
-      "suggest": {},
+      "suggest": {
+        "en": [
+          "turn on the lights",
+          "turn off the lights",
+          "turn on the {room} lights",
+          "turn off the {room} lights",
+          "dim the {room} lights",
+          "open the garage door",
+          "close the garage door",
+          "run the {scene} scene"
+        ],
+        "it": [
+          "accendi le luci",
+          "spegni le luci",
+          "accendi la luce",
+          "spegni la luce",
+          "accendi le luci in {room}",
+          "spegni le luci in {room}",
+          "apri il garage",
+          "avvia la scena {scene}"
+        ]
+      },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.githubzen-0.1.2/android/01-response.webp"
+          "screenshots/dev.heyari.homeassistant-0.3.3/android/01-light-on.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.3/android/02-brightness-control.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.3/android/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.3/android/04-settings.webp"
         ]
       }
     }
