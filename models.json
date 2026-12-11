@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T19:45:23Z",
+  "generated_at": "2026-12-11T20:57:27Z",
   "source": "https://models.dev/api.json",
   "include_preview": true,
   "providers": {
@@ -46,8 +46,8 @@
         "confidence": "high"
       },
       "smartest": {
-        "id": "gpt-6.2-sol-healthcare",
-        "name": "GPT-6.2 Sol Healthcare",
+        "id": "gpt-6.1-sol-healthcare",
+        "name": "GPT-6.1 Sol Healthcare",
         "family": "gpt-sol",
         "release_date": "2026-11-24",
         "last_updated": "2026-11-24",
@@ -162,8 +162,8 @@
         "confidence": "high"
       },
       "smartest": {
-        "id": "gemini-3.1-pro-preview-customtools",
-        "name": "Gemini 3.1 Pro Preview Custom Tools",
+        "id": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro Preview",
         "family": "gemini-pro",
         "release_date": "2026-02-19",
         "last_updated": "2026-02-19",
