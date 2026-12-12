@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T20:57:27Z",
+  "generated_at": "2026-12-12T19:42:47Z",
   "source": "https://models.dev/api.json",
   "include_preview": true,
   "providers": {
     "openai": {
       "fast": {
-        "id": "gpt-6-luna",
-        "name": "GPT-6 Luna",
+        "id": "gpt-6-luna-healthcare",
+        "name": "GPT-6 Luna Healthcare",
         "family": "gpt-luna",
-        "release_date": "2026-09-22",
-        "last_updated": "2026-09-22",
+        "release_date": "2026-12-11",
+        "last_updated": "2026-12-11",
         "preview": false,
         "omit_params": [
           "temperature",
@@ -26,11 +26,11 @@
         "confidence": "high"
       },
       "balanced": {
-        "id": "gpt-6.1-terra",
-        "name": "GPT-6.1 Terra",
+        "id": "gpt-6.1-terra-healthcare",
+        "name": "GPT-6.1 Terra Healthcare",
         "family": "gpt-terra",
-        "release_date": "2026-10-26",
-        "last_updated": "2026-10-26",
+        "release_date": "2026-12-11",
+        "last_updated": "2026-12-11",
         "preview": false,
         "omit_params": [
           "temperature",
