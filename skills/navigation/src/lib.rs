@@ -61,9 +61,8 @@ pub extern "C" fn score(_ptr: i32, _len: i32) -> f32 {
 #[no_mangle]
 pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
     let input = unsafe { ari::input(ptr, len) };
-    // Read the user's navigation-style preference; default to the neutral
-    // default-maps-app behaviour when unset.
-    let mode = ari::setting_get("navigation_mode").unwrap_or("default_app");
+    // The user's navigation style; a route from where they are when unset.
+    let mode = ari::setting_get("navigation_mode").unwrap_or("turn_by_turn");
     let home_address = ari::setting_get("home_address").unwrap_or("");
     ari::respond_action(&handle(input, mode, home_address))
 }

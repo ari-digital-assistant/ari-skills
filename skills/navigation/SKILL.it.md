@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.navigation
-    version: "0.1.3"
+    version: "0.2.0"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.3"
@@ -304,8 +304,8 @@ metadata:
       - key: navigation_mode
         label: Stile di navigazione
         type: select
-        default: default_app
-        help_text: "La navigazione passo-passo usa Google Maps su Android; l'app predefinita apre il luogo nell'app mappe che hai impostato."
+        default: turn_by_turn
+        help_text: "La navigazione passo-passo calcola un percorso da dove ti trovi (su Android, in Google Maps). L'app mappe predefinita mostra il luogo nell'app mappe che hai scelto."
         options:
           - value: default_app
             label: Apri nella mia app mappe predefinita
@@ -314,7 +314,7 @@ metadata:
       - key: home_address
         label: Indirizzo di casa
         type: text
-        help_text: "Dove ti porta «portami a casa», con qualsiasi app mappe. Se lo lasci vuoto, la navigazione passo-passo usa la casa salvata in Google Maps; l'app mappe predefinita cerca «casa»."
+        help_text: "Dove ti porta «portami a casa», con qualsiasi app mappe. Se lo lasci vuoto, la navigazione passo-passo su Android usa la casa salvata in Google Maps; altrove Ari cerca «casa»."
     wasm:
       module: skill.wasm
       memory_limit_mb: 2
