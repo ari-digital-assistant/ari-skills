@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.3"
+    version: "0.3.4"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.4"
@@ -174,10 +174,11 @@ metadata:
         type: action
         depends_on: [base_url]
       - key: agent_id
-        label: "Conversation agent entity (blank = HA default/local)"
+        label: "Conversation agent"
         type: dynamic_select
         required: false
         depends_on: [base_url]
+        help_text: "The Home Assistant agent that answers. With none chosen, Home Assistant's default agent does."
       - key: token
         label: "Long-lived access token"
         type: secret

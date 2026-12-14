@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-14T11:56:26Z",
+  "generated_at": "2026-12-14T13:24:40Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -350,7 +350,7 @@
     },
     {
       "id": "dev.heyari.homeassistant",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "name": "home-assistant",
       "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
       "type": "skill",
@@ -366,10 +366,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz",
-      "signature": "bundles/dev.heyari.homeassistant-0.3.3.tar.gz.sig",
-      "sha256": "82b1de9592802541ad7d85bb031c26828c819fdfc84a299f896a85ace5999507",
-      "manifest": "manifests/dev.heyari.homeassistant-0.3.3.md",
+      "bundle": "bundles/dev.heyari.homeassistant-0.3.4.tar.gz",
+      "signature": "bundles/dev.heyari.homeassistant-0.3.4.tar.gz.sig",
+      "sha256": "a987e1a08860cfc355dc580dae796c03cb0984869d7585634009c4cbcf23a3b8",
+      "manifest": "manifests/dev.heyari.homeassistant-0.3.4.md",
       "localizations": {
         "it": {
           "name": "home-assistant",
@@ -400,10 +400,10 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/01-light-on.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/02-brightness-control.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.3/android/04-settings.webp"
+          "screenshots/dev.heyari.homeassistant-0.3.4/android/01-light-on.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.4/android/02-brightness-control.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.4/android/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.4/android/04-settings.webp"
         ]
       }
     },
