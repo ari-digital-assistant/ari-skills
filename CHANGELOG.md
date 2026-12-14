@@ -42,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   will be spoken or read on screen. A spoken answer is still one sentence; a typed one
   can run longer and use Markdown lists and bold text. Older engines tell them neither,
   and their answers stay brief.
+- navigation 0.2.0: Navigation style starts as turn-by-turn, a route from where you
+  are, instead of opening the default maps app. On Android, turn-by-turn uses Google
+  Maps and falls back to the default maps app without it, as before. The help texts
+  no longer describe only Android.
 
 ### Fixed
 
