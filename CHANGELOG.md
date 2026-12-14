@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are, instead of opening the default maps app. On Android, turn-by-turn uses Google
   Maps and falls back to the default maps app without it, as before. The help texts
   no longer describe only Android.
+- home-assistant 0.3.4: the conversation agent setting is labelled "Conversation agent",
+  with what choosing none does as its help text rather than in the label.
 
 ### Fixed
 
