@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-13T19:16:25Z",
+  "generated_at": "2026-12-14T11:56:26Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -442,7 +442,7 @@
     },
     {
       "id": "dev.heyari.navigation",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "name": "navigation",
       "description": "Starts navigation to a place by handing off to your maps app. Understands destinations (\"take me to McDonald's\", \"navigate to Asda\", \"how do I get to the station\") and \"take me home\". A setting chooses between your default maps app and turn-by-turn navigation.",
       "type": "skill",
@@ -456,10 +456,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.navigation-0.1.3.tar.gz",
-      "signature": "bundles/dev.heyari.navigation-0.1.3.tar.gz.sig",
-      "sha256": "e2b1e195bbe052a1d743815aad9a7add8c014a7165d01b06f2cbdded46806f6c",
-      "manifest": "manifests/dev.heyari.navigation-0.1.3.md",
+      "bundle": "bundles/dev.heyari.navigation-0.2.0.tar.gz",
+      "signature": "bundles/dev.heyari.navigation-0.2.0.tar.gz.sig",
+      "sha256": "409eb72778f25853880b74b877ea610e2cf49b69770e32d8fb9bc6b3b44b6dfc",
+      "manifest": "manifests/dev.heyari.navigation-0.2.0.md",
       "localizations": {
         "it": {
           "name": "navigation",
@@ -486,11 +486,11 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.navigation-0.1.3/android/01-london-query.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/02-london-response.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/03-mcdonalds-query.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/04-mcdonalds-response.webp",
-          "screenshots/dev.heyari.navigation-0.1.3/android/05-settings.webp"
+          "screenshots/dev.heyari.navigation-0.2.0/android/01-london-query.webp",
+          "screenshots/dev.heyari.navigation-0.2.0/android/02-london-response.webp",
+          "screenshots/dev.heyari.navigation-0.2.0/android/03-mcdonalds-query.webp",
+          "screenshots/dev.heyari.navigation-0.2.0/android/04-mcdonalds-response.webp",
+          "screenshots/dev.heyari.navigation-0.2.0/android/05-settings.webp"
         ]
       }
     },

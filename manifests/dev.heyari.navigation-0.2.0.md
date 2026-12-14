@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.navigation
-    version: "0.1.3"
+    version: "0.2.0"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.3"
@@ -308,8 +308,8 @@ metadata:
       - key: navigation_mode
         label: Navigation style
         type: select
-        default: default_app
-        help_text: "Turn-by-turn uses Google Maps on Android; default maps opens the place in whatever maps app you've set."
+        default: turn_by_turn
+        help_text: "Turn-by-turn plans a route from where you are (on Android, in Google Maps). The default maps app shows the place, in whichever maps app you've chosen."
         options:
           - value: default_app
             label: Open in my default maps app
@@ -318,7 +318,7 @@ metadata:
       - key: home_address
         label: Home address
         type: text
-        help_text: "Where “take me home” goes, in any maps app. Leave it blank and turn-by-turn uses the home saved in Google Maps; your default maps app searches for “home”."
+        help_text: "Where “take me home” goes, in any maps app. Leave it blank and turn-by-turn on Android uses the home saved in Google Maps; anywhere else, Ari searches for “home”."
     wasm:
       module: skill.wasm
       memory_limit_mb: 2
