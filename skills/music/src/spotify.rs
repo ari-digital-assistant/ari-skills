@@ -80,9 +80,13 @@ pub fn refresh_body(refresh_token: &str, client_id: &str) -> String {
     )
 }
 
+// Spotify ranks a one-result search differently from a longer one, and
+// others report the same on its developer forum: "hotel california" at
+// limit=1 gave a Spanish-mix cover. Ask for its default page of five and
+// keep the first.
 pub fn search_url(query: &str) -> String {
     format!(
-        "https://api.spotify.com/v1/search?type=track&limit=1&q={}",
+        "https://api.spotify.com/v1/search?type=track&limit=5&q={}",
         percent_encode(query)
     )
 }
@@ -220,7 +224,7 @@ mod tests {
     fn search_url_percent_encodes_the_query() {
         assert_eq!(
             search_url("guns n' roses & friends"),
-            "https://api.spotify.com/v1/search?type=track&limit=1&q=guns%20n%27%20roses%20%26%20friends"
+            "https://api.spotify.com/v1/search?type=track&limit=5&q=guns%20n%27%20roses%20%26%20friends"
         );
     }
 
@@ -228,7 +232,7 @@ mod tests {
     fn search_url_encodes_non_ascii_as_utf8_bytes() {
         assert_eq!(
             search_url("björk"),
-            "https://api.spotify.com/v1/search?type=track&limit=1&q=bj%C3%B6rk"
+            "https://api.spotify.com/v1/search?type=track&limit=5&q=bj%C3%B6rk"
         );
     }
 
