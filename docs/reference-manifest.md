@@ -345,6 +345,7 @@ Each entry declares one field on the skill's settings screen.
 | `default` | — | Pre-filled value. |
 | `options` | `[]` | For `select`: `{value, label, download_url?, download_bytes?}`. |
 | `show_when` | — | `{key, equals}` — show only when a sibling field has one of these values. `equals` accepts a string or a list. **The key must name a real sibling** or the manifest fails to parse. |
+| `media_service` | — | A music service id, such as `spotify`: show the field only while the device can play that service, in an app or the browser. For a service's own sign-in or key. An older engine ignores it and always shows the field. |
 | `validate` | `false` | Show an inline ✓/✗ by asking the skill. WASM only. |
 | `depends_on` | `[]` | Sibling keys whose values a query needs. |
 | `help_text` | — | Explanatory line under the field. |
@@ -394,6 +395,9 @@ Declare the field and what it depends on:
         required: false
         depends_on: [base_url, token]
 ```
+
+One with no `depends_on` is asked for as soon as the settings open: the Music
+skill fills its default service list from the services the device can play.
 
 Export `settings_query` alongside `score`/`execute`:
 

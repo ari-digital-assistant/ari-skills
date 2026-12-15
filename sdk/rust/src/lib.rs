@@ -1472,10 +1472,45 @@ mod media_impl {
     extern "C" {
         #[link_name = "media_services"]
         fn host_media_services() -> i64;
+
+        #[link_name = "media_service_details"]
+        fn host_media_service_details() -> i64;
     }
 
     pub(crate) fn parse_ids_json(json: &str) -> Vec<String> {
         serde_json::from_str::<Vec<String>>(json).unwrap_or_default()
+    }
+
+    /// A music service the host can play. `web` is true when it has no app
+    /// for it and plays it in the browser instead, as Ari for Linux does for
+    /// Tidal; the skill then opens the service's web player itself.
+    #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+    pub struct MediaService {
+        pub id: String,
+        #[serde(default)]
+        pub web: bool,
+    }
+
+    pub(crate) fn parse_details_json(json: &str) -> Vec<MediaService> {
+        serde_json::from_str::<Vec<MediaService>>(json).unwrap_or_default()
+    }
+
+    /// Every music service the host can play: the installed apps, then the
+    /// ones it plays in the browser. Needs an engine with the
+    /// `media_service_details` import; on an older one the skill won't load.
+    pub fn media_service_details() -> Vec<MediaService> {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let packed = unsafe { host_media_service_details() };
+            match unsafe { super::unpack(packed) } {
+                Some(json) => parse_details_json(json),
+                None => Vec::new(),
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            Vec::new()
+        }
     }
 
     /// Canonical ids of the installed music services the host recognises.
@@ -1497,7 +1532,7 @@ mod media_impl {
 }
 
 #[cfg(feature = "media")]
-pub use media_impl::media_services;
+pub use media_impl::{media_service_details, media_services, MediaService};
 
 #[cfg(feature = "contacts")]
 mod contacts_impl {
@@ -2186,6 +2221,19 @@ mod media_tests {
     #[test]
     fn parses_empty_array() {
         assert!(super::media_impl::parse_ids_json("[]").is_empty());
+    }
+    #[test]
+    fn parses_service_details() {
+        use super::media_impl::{parse_details_json, MediaService};
+        let services = parse_details_json(r#"[{"id":"spotify","web":false},{"id":"tidal","web":true}]"#);
+        assert_eq!(
+            services,
+            vec![
+                MediaService { id: "spotify".into(), web: false },
+                MediaService { id: "tidal".into(), web: true },
+            ]
+        );
+        assert!(parse_details_json("not json").is_empty());
     }
 }
 

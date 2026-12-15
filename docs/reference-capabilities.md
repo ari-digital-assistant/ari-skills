@@ -176,12 +176,27 @@ worked example: [reference-manifest.md](reference-manifest.md#oauth-sign-in).
 Returns the canonical ids of music services installed on the device, so you
 can pick a sensible target instead of guessing.
 
-- **Import:** `media_services`
+- **Imports:** `media_services`, `media_service_details`
 - **SDK:** `features = ["media"]`
 
 ```rust
 let installed: Vec<String> = ari::media_services();
 ```
+
+`media_services` lists the apps alone. A device can also play a service with
+no app for it in the browser: Ari for Linux does that for Tidal, Deezer and
+Amazon Music once the user switches them on. `media_service_details` lists
+everything the device can play and says which are web ones, so the skill can
+open their web player itself:
+
+```rust
+for service in ari::media_service_details() {
+    // service.id: "tidal", service.web: true
+}
+```
+
+`media_service_details` needs an engine that has it. On an older one the skill
+won't load, so only call it from a skill that needs the web services.
 
 Distinct from [`media_control`](#media_control), which is permission to *emit*
 a playback action. A skill that asks "which app?" needs both.

@@ -24,7 +24,7 @@ ari-skill-sdk = { path = "../../sdk/rust", features = ["http"] }
 | `crypto` | | `sha256`, `base64url_nopad` (PKCE) | — |
 | `tasks` | | `tasks_*` | `tasks` |
 | `calendar` | | `calendar_*` | `calendar` |
-| `media` | | `media_services` | `media_services` |
+| `media` | | `media_services`, `media_service_details` | `media_services` |
 | `clock` | | `local_now_components`, `local_timezone_id` | — |
 
 Two rules that catch everyone:
@@ -184,7 +184,7 @@ keep current:
 [`storage_get` / `storage_set`](reference-capabilities.md#storage_kv) ·
 [`location` / `location_with`](reference-capabilities.md#location) ·
 [`authorize` / `oauth_redirect_uri`](reference-capabilities.md#authorize) ·
-[`media_services`](reference-capabilities.md#media_services) ·
+[`media_services` / `media_service_details`](reference-capabilities.md#media_services) ·
 [`tasks_*`](reference-capabilities.md#tasks) ·
 [`calendar_*`](reference-capabilities.md#calendar)
 
@@ -314,7 +314,7 @@ Capability-gated:
 | `storage_get`, `storage_set` | `storage_kv` |
 | `location_current` | `location` |
 | `authorize` | `authorize` |
-| `media_services` | `media_services` |
+| `media_services`, `media_service_details` | `media_services` |
 | `tasks_provider_installed`, `tasks_list_lists`, `tasks_insert`, `tasks_delete`, `tasks_query_in_range` | `tasks` |
 | `calendar_has_write_permission`, `calendar_list_calendars`, `calendar_insert`, `calendar_delete`, `calendar_query_in_range` | `calendar` |
 
