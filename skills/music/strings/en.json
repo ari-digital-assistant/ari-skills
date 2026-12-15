@@ -19,5 +19,11 @@
   "spotify_sign_in_no_browser": "I couldn't open a browser to sign in.",
   "spotify_sign_in_incomplete": "Sign-in didn't complete. Check your Client ID, and that your Spotify app lists {redirect} as a Redirect URI.",
   "spotify_sign_in_unverified": "Spotify sign-in couldn't be verified. Please try again.",
-  "spotify_signed_in": "Signed in to Spotify."
+  "spotify_signed_in": "Signed in to Spotify.",
+  "default_last_used": "Last used",
+  "default_ask": "Ask each time",
+  "service_app": "{service} (app)",
+  "service_web": "{service} (web)",
+  "web_searching": "Searching {service} for {query} in your browser.",
+  "spotify_opening_web": "Opening {title} by {artist} on Spotify in your browser."
 }

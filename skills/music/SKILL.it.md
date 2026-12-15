@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.music
-    version: "0.2.2"
+    version: "0.3.0"
     author: Ari core team
     engine: ">=0.3"
     capabilities: [media_control, media_services, storage_kv, http, authorize]
@@ -301,31 +301,18 @@ metadata:
     settings:
       - key: default_service
         label: Servizio musicale predefinito
-        type: select
+        type: dynamic_select
         default: last_used
-        help_text: "Quale servizio usare quando non ne specifichi uno. 'Ultimo usato' ricorda la tua scelta precedente."
-        options:
-          - value: last_used
-            label: Ultimo usato
-          - value: ask
-            label: Chiedi ogni volta
-          - value: spotify
-            label: Spotify
-          - value: apple_music
-            label: Apple Music
-          - value: tidal
-            label: Tidal
-          - value: deezer
-            label: Deezer
-          - value: amazon_music
-            label: Amazon Music
+        help_text: "Quale servizio usare quando non ne specifichi uno. 'Ultimo usato' ricorda la tua scelta precedente. (app) riproduce in un'app su questo dispositivo, (web) apre il servizio nel browser."
       - key: spotify_client_id
         label: Client ID di Spotify
         type: text
+        media_service: spotify
         help_text: "Serve per riprodurre brani su Spotify. Crea un'app su developer.spotify.com/dashboard con il Redirect URI https://heyari.dev/oauth/callback e la Web API selezionata, incolla qui il suo Client ID, poi accedi."
       - key: spotify_sign_in
         label: "Accedi con Spotify"
         type: action
+        media_service: spotify
         depends_on: [spotify_client_id]
     wasm:
       module: skill.wasm
