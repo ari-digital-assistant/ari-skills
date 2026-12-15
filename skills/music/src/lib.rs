@@ -6,6 +6,8 @@ mod action;
 mod resolve;
 mod transport;
 mod spotify;
+mod web;
+mod choices;
 
 use ari_skill_sdk as ari;
 
@@ -152,7 +154,7 @@ pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
     // handle it directly — it must NOT be re-parsed as a fresh "play" request.
     if let Some(reply) = ari::parse_reply(input) {
         return match resolve_reply(&reply.context, &reply.text) {
-            ReplyOutcome::Play { query, service } => play(&query, &service),
+            ReplyOutcome::Play { query, service } => play(&query, &service, &ari::media_service_details()),
             ReplyOutcome::Unrecognized => {
                 ari::respond_text(
                     ari::t("reply_unrecognized", &[])
@@ -177,10 +179,12 @@ pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
 
     let default_setting = ari::setting_get("default_service").unwrap_or("last_used").to_string();
     let last_used = ari::storage_get("last_service").map(|s| s.to_string());
-    let installed = ari::media_services();
+    // Everything this device can play, in an app or the browser.
+    let available = ari::media_service_details();
+    let installed: Vec<String> = available.iter().map(|service| service.id.clone()).collect();
 
     match resolve::decide(parsed, &default_setting, last_used, &installed) {
-        resolve::Decision::Play { query, service } => play(&query, &service),
+        resolve::Decision::Play { query, service } => play(&query, &service, &available),
         resolve::Decision::Ask { query, installed } => {
             ari::respond_action(&build_picker(&query, &installed))
         }
@@ -194,31 +198,64 @@ pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
 }
 
 #[cfg(target_arch = "wasm32")]
-fn play(query: &str, service: &str) -> i64 {
+fn play(query: &str, service: &str, available: &[ari::MediaService]) -> i64 {
     let _ = ari::storage_set("last_service", service);
+    let in_browser = available.iter().any(|s| s.id == service && s.web);
     if service == "spotify" {
-        return play_on_spotify(query);
+        return play_on_spotify(query, in_browser);
+    }
+    if in_browser {
+        return search_in_browser(query, service);
     }
     ari::respond_action(&action::play_action_json(query, service))
 }
 
+/// Open the service's web search for `query`, for a device with no app for
+/// it. The user presses play: browsers won't start a song by themselves.
 #[cfg(target_arch = "wasm32")]
-fn play_on_spotify(query: &str) -> i64 {
+fn search_in_browser(query: &str, service: &str) -> i64 {
+    use alloc::format;
+    use ari_skill_sdk::presentation as p;
+    let Some(url) = web::search_url(service, query) else {
+        return ari::respond_action(&action::play_action_json(query, service));
+    };
+    let key = format!("service_{service}");
+    let name = ari::t(&key, &[]).unwrap_or(service);
+    let speak = ari::t("web_searching", &[("service", name), ("query", query)])
+        .unwrap_or("Opening it in your browser.");
+    ari::respond_action(&p::Envelope::new().speak(speak).open_url(url).to_json())
+}
+
+#[cfg(target_arch = "wasm32")]
+fn play_on_spotify(query: &str, in_browser: bool) -> i64 {
     use ari_skill_sdk::presentation as p;
     use spotify::LookupError;
 
     let client_id = ari::setting_get("spotify_client_id").map(str::trim).unwrap_or("");
     if client_id.is_empty() {
+        // The web player can search without Ari signing in; the app can't.
+        if in_browser {
+            return search_in_browser(query, "spotify");
+        }
         return ari::respond_text(ari::t("spotify_needs_key", &[]).unwrap_or(
             "To play songs on Spotify I need your Spotify Client ID. Add it in the Music skill's settings, then sign in.",
         ));
     }
     match spotify::find_track(client_id, query) {
+        Ok(track) if in_browser => match web::spotify_track_url(&track.uri) {
+            Some(url) => {
+                let speak = ari::t("spotify_opening_web", &[("title", &track.name), ("artist", &track.artist)])
+                    .unwrap_or("Opening it on Spotify in your browser.");
+                ari::respond_action(&p::Envelope::new().speak(speak).open_url(url).to_json())
+            }
+            None => search_in_browser(query, "spotify"),
+        },
         Ok(track) => {
             let speak = ari::t("spotify_playing", &[("title", &track.name), ("artist", &track.artist)])
                 .unwrap_or("Playing it on Spotify.");
             ari::respond_action(&p::Envelope::new().speak(speak).open_url(track.uri).to_json())
         }
+        Err(LookupError::NotSignedIn) if in_browser => search_in_browser(query, "spotify"),
         Err(LookupError::NotSignedIn) => ari::respond_text(ari::t("spotify_not_signed_in", &[]).unwrap_or(
             "Sign in to Spotify in the Music skill's settings first.",
         )),
@@ -235,6 +272,23 @@ fn play_on_spotify(query: &str) -> i64 {
             ari::t("spotify_unavailable", &[]).unwrap_or("Spotify isn't answering right now. Try again in a minute."),
         ),
     }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn settings_query(ptr: i32, len: i32) -> i64 {
+    use ari::settings::{parse_query_input, SettingsResult};
+    use alloc::string::ToString;
+    let input = unsafe { ari::input(ptr, len) };
+    let result = match parse_query_input(input) {
+        Some(q) if q.field == "default_service" => {
+            let t = |key: &str, args: &[(&str, &str)]| ari::t(key, args).unwrap_or(key).to_string();
+            SettingsResult::options(choices::options(&ari::media_service_details(), t))
+        }
+        Some(_) => SettingsResult::error("unknown field"),
+        None => SettingsResult::error("bad query input"),
+    };
+    ari::respond_action(&result.to_json())
 }
 
 #[cfg(target_arch = "wasm32")]
