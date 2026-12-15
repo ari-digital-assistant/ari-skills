@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-14T13:24:40Z",
+  "generated_at": "2026-12-15T12:28:59Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -214,7 +214,7 @@
     },
     {
       "id": "dev.heyari.music",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "name": "music",
       "description": "Plays music by name in a music app, optionally on a named service.",
       "type": "skill",
@@ -232,10 +232,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.music-0.2.2.tar.gz",
-      "signature": "bundles/dev.heyari.music-0.2.2.tar.gz.sig",
-      "sha256": "f022ec6126ada13d8f0eecc2f96afe6c4f8e94bb8def9ac0830e94190adb4147",
-      "manifest": "manifests/dev.heyari.music-0.2.2.md",
+      "bundle": "bundles/dev.heyari.music-0.3.0.tar.gz",
+      "signature": "bundles/dev.heyari.music-0.3.0.tar.gz.sig",
+      "sha256": "df765abc0e7e8cfe83a3ac7c30d68e9c9dfa34893078b65e5b25019c45d004fb",
+      "manifest": "manifests/dev.heyari.music-0.3.0.md",
       "localizations": {
         "it": {
           "name": "music",
@@ -264,10 +264,10 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.music-0.2.2/android/01-song-request.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/02-transport-control.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/03-playing-result.webp",
-          "screenshots/dev.heyari.music-0.2.2/android/04-settings.webp"
+          "screenshots/dev.heyari.music-0.3.0/android/01-song-request.webp",
+          "screenshots/dev.heyari.music-0.3.0/android/02-transport-control.webp",
+          "screenshots/dev.heyari.music-0.3.0/android/03-playing-result.webp",
+          "screenshots/dev.heyari.music-0.3.0/android/04-settings.webp"
         ]
       }
     },
