@@ -430,6 +430,14 @@ pub fn error_envelope(speak: &str) -> String {
     serde_json::json!({ "v": 1, "speak": speak }).to_string()
 }
 
+/// Home Assistant couldn't be asked, or its reply couldn't be read: out of
+/// reach, signed out or not set up.
+/// `_ari_unavailable` lets the engine pass a question Ari only handed over
+/// as a fallback on to the assistant, saying this only if nothing answers.
+pub fn unavailable_envelope(speak: &str) -> String {
+    serde_json::json!({ "v": 1, "speak": speak, "_ari_unavailable": true }).to_string()
+}
+
 #[cfg(test)]
 mod envelope_tests {
     use super::*;
@@ -462,6 +470,21 @@ mod envelope_tests {
         assert_eq!(v["_ari_no_match"], true);
         assert_eq!(v["speak"], "Sorry");
         assert!(v.get("cards").is_none());
+    }
+
+    #[test]
+    fn unavailable_speaks_and_is_marked() {
+        let v: serde_json::Value =
+            serde_json::from_str(&unavailable_envelope("I couldn't reach Home Assistant.")).unwrap();
+        assert_eq!(v["speak"], "I couldn't reach Home Assistant.");
+        assert_eq!(v["_ari_unavailable"], true);
+        assert!(v.get("_ari_no_match").is_none());
+    }
+
+    #[test]
+    fn an_error_is_an_answer() {
+        let v: serde_json::Value = serde_json::from_str(&error_envelope("I don't know who that is.")).unwrap();
+        assert!(v.get("_ari_unavailable").is_none());
     }
 }
 
