@@ -51,6 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- home-assistant 0.3.5: when it can't reach your server, isn't signed in or can't read
+  the reply, it marks its answer `_ari_unavailable`. A question no skill claimed then
+  goes on to the assistant instead of getting "I couldn't reach Home Assistant." A
+  smart-home command still says it couldn't. Needs an engine that knows the mark; older
+  ones answer as before.
 - reminder 0.5.2: its cards' styles are lowercase, as the envelope format has them, so
   the "Is this right?" card's Yes is the primary button, the partial card's Cancel is
   destructive and a low-confidence card is a warning. Written in capitals, they all fell

@@ -322,6 +322,23 @@ than filing the sentence as a task.
 Decline, don't apologise. A spoken "sorry, I can't do that" ends the turn and
 robs every skill behind you of its chance.
 
+### When you couldn't answer
+
+Sometimes the request is yours but you can't carry it out: your server is out
+of reach, or the user's sign-in has lapsed. Say so, and mark the reply with
+`_ari_unavailable`:
+
+```json
+{ "v": 1, "speak": "I couldn't reach Home Assistant.", "_ari_unavailable": true }
+```
+
+When your patterns matched, the reply stands: the user asked for you, and
+nothing else can do it. When the engine handed you the utterance as a
+[`fallback`](#metadataari), only because nothing else claimed it, the question
+goes on to the next fallback and the assistant, and your reply is said only if
+none of them answers. Without the mark, an offline smart home answers "what's
+the capital of Italy" with its error. Older engines say the reply either way.
+
 ## `settings`
 
 Each entry declares one field on the skill's settings screen.
