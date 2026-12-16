@@ -372,13 +372,13 @@ fn dispatch_wasm(input: &str) -> String {
     // 1. Settings.
     let base_url = match ari::setting_get("base_url") {
         Some(s) if !s.trim().is_empty() => s.to_string(),
-        _ => return logic::error_envelope(&t_or("not_configured", &[], "Home Assistant isn't set up yet.")),
+        _ => return logic::unavailable_envelope(&t_or("not_configured", &[], "Home Assistant isn't set up yet.")),
     };
     migrate_refresh_token();
     let token = match resolve_bearer(&base_url) {
         Bearer::Token(t) => t,
         Bearer::Reauth => {
-            return logic::error_envelope(&t_or(
+            return logic::unavailable_envelope(&t_or(
                 "needs_reauth",
                 &[],
                 "I've lost my connection to Home Assistant — please sign in again in settings.",
@@ -404,14 +404,14 @@ fn forward_flow(base_url: &str, token: &str, input: &str, language: &str, agent_
     let req = logic::build_conversation_request(base_url, token, input, language, agent_id);
     let resp = send_with_retry(base_url, &req);
     if let Some(kind) = logic::http_error_kind(resp.status, private) {
-        return logic::error_envelope(&render_error(kind));
+        return logic::unavailable_envelope(&render_error(kind));
     }
     match resp.body.as_deref().and_then(logic::parse_conversation_response) {
         Some(result) => {
             let title = t_or("card.done", &[], "Done");
             logic::build_conversation_envelope(&result, &title)
         }
-        None => logic::error_envelope(&t_or("no_match", &[], "I couldn't find that in Home Assistant.")),
+        None => logic::unavailable_envelope(&t_or("no_match", &[], "I couldn't find that in Home Assistant.")),
     }
 }
 
@@ -420,7 +420,7 @@ fn person_flow(base_url: &str, token: &str, name: &str, private: bool) -> String
     let req = logic::build_person_template_request(base_url, token);
     let resp = send_with_retry(base_url, &req);
     if let Some(kind) = logic::http_error_kind(resp.status, private) {
-        return logic::error_envelope(&render_error(kind));
+        return logic::unavailable_envelope(&render_error(kind));
     }
     let people = resp.body.as_deref().map(logic::parse_people).unwrap_or_default();
     match logic::match_person(&people, name) {
