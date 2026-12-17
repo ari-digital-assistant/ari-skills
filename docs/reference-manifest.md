@@ -37,6 +37,8 @@ reserved as input for future routing models. Keep it short and factual.
 | `capabilities` | No | `[]` | See [reference-capabilities.md](reference-capabilities.md). |
 | `platforms` | No | all | Allowlist, e.g. `[android]`. An escape hatch — capabilities are the real contract. |
 | `languages` | No | `[]` | Source languages you actually wrote. Never machine-translated. |
+| `display_name` | No | `name` | The name people see, such as `Home Assistant` where `name` is `home-assistant`. Translate it in each `SKILL.{locale}.md`. |
+| `starter` | No | first example without slots | The phrase an empty conversation offers to try, sent as written when tapped, such as `set a timer for 5 minutes`. Use real values: `{slots}` are refused. Pick something harmless, as tapping it runs it. Translate it in each `SKILL.{locale}.md`. |
 | `type` | No | `skill` | `skill` or `assistant`. See [assistant-skills.md](assistant-skills.md). |
 | `specificity` | No | `medium` | `low` / `medium` / `high`. Feeds the ranking rounds. |
 | `matching` | **Yes** for `type: skill` | — | Keyword and regex patterns. |

@@ -238,7 +238,7 @@ echo "$SKILL_JSON" | jq -c '.[]' | while read -r SKILL_ROW; do
       localizations: (.localizations // {}),
       suggest: (.suggest // {}),
       screenshots: ((.screenshots // {}) | map_values(map(sub("^screenshots/"; $shots_prefix))))
-    }' \
+    } + (if .display_name then {display_name: .display_name} else {} end)' \
     >>"$INDEX_TMP"
 done
 

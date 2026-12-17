@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `index.json` carries each skill's `display_name`, and each locale's under
+  `localizations`, when its manifest has one. `reference-manifest.md` documents
+  `display_name` and `starter`.
 - chatgpt 0.5.0, claude 0.5.0 and gemini 0.5.0 search the web for answers that need
   current information (weather, news, prices, scores) on engines that support
   `web_search`: ChatGPT through OpenAI's Responses API, Claude with Anthropic's web
