@@ -5,7 +5,9 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.counter
-    version: "0.1.1"
+    version: "0.1.2"
+    display_name: "Counter"
+    starter: "count"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.1"

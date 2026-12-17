@@ -5,7 +5,9 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.alarm
-    version: "0.1.3"
+    version: "0.1.4"
+    display_name: "Alarms"
+    starter: "what alarms do i have"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.3"

@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Proper names and starter phrases: every skill names itself for people
+  (`display_name`: "Home Assistant", "Coin Flip", "ChatGPT"; "Testa o croce" in
+  Italian), and all but the three assistants offer an empty conversation a phrase worth
+  trying (`starter`: "set a timer for 5 minutes", "imposta un timer di 5 minuti").
+  Patch bumps: alarm 0.1.4, chatgpt 0.6.1, claude 0.6.1, coin-flip 0.1.2, counter
+  0.1.2, gemini 0.6.1, github-zen 0.1.3, home-assistant 0.3.6, message 0.2.6, music
+  0.3.2, navigation 0.2.1, reminder 0.5.3, timer 0.2.6, wasm-echo 0.1.1, weather 0.2.4.
+  Older apps ignore both fields.
 - `index.json` carries each skill's `display_name`, and each locale's under
   `localizations`, when its manifest has one. `reference-manifest.md` documents
   `display_name` and `starter`.

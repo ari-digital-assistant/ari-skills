@@ -5,7 +5,9 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.reminder
-    version: "0.5.2"
+    version: "0.5.3"
+    display_name: "Reminders"
+    starter: "remind me to drink some water in an hour"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.5"
