@@ -5,7 +5,9 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.coinflip
-    version: "0.1.1"
+    version: "0.1.2"
+    display_name: "Coin Flip"
+    starter: "flip a coin"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.1"

@@ -6,7 +6,8 @@ description: >
 metadata:
   ari:
     id: dev.heyari.assistant.chatgpt
-    version: "0.6.0"
+    version: "0.6.1"
+    display_name: "ChatGPT"
     type: assistant
     author: Ari Project
     homepage: https://github.com/ari-digital-assistant/ari

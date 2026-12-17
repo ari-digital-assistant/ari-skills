@@ -9,7 +9,9 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.reminder
-    version: "0.5.2"
+    version: "0.5.3"
+    display_name: "Promemoria"
+    starter: "ricordami di bere un po' d'acqua tra un'ora"
     author: Ari core team
     homepage: https://github.com/ari-digital-assistant/ari-skills
     engine: ">=0.5"
