@@ -7,7 +7,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.6"
+    version: "0.2.7"
     display_name: "Messages"
     starter: "send a message to mum"
     type: skill

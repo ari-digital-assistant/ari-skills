@@ -82,6 +82,13 @@ pub fn ask_json(speak: &str, context: &str) -> String {
     .to_string()
 }
 
+/// Not a message after all: "tell me a joke" reaches the skill through its
+/// "tell {recipient} {body}" phrase. The engine passes it on to whatever
+/// answers next. Where it can't, it says `speak`.
+pub fn decline_json(speak: &str) -> String {
+    serde_json::json!({ "v": 1, "speak": speak, "_ari_no_match": true }).to_string()
+}
+
 /// Nothing happened and there's nothing to hand off — just say why.
 pub fn say_json(speak: &str) -> String {
     serde_json::json!({ "v": 1, "speak": speak }).to_string()
@@ -136,6 +143,13 @@ mod tests {
             "the frontend phrases compose — it knows whether it targeted the app or had to \
              open the chooser, and the skill does not",
         );
+    }
+
+    #[test]
+    fn a_decline_passes_the_question_on_and_says_why_where_it_cannot() {
+        let v: serde_json::Value = serde_json::from_str(&decline_json("I didn't catch who to message.")).unwrap();
+        assert_eq!(v["_ari_no_match"], true);
+        assert_eq!(v["speak"], "I didn't catch who to message.");
     }
 
     #[test]
