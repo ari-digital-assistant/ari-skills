@@ -533,6 +533,27 @@ fn end_of_words(raw: &str, phrase: &str) -> Option<usize> {
     None
 }
 
+/// Whether `name`, as the user said it, names the contact `display_name`
+/// word for word: each of its words is a whole word of the contact's name.
+///
+/// The address book's own search is looser than this, and has to be: it
+/// finds "Abigail" for "gail". Deciding where a name ends needs the strict
+/// reading. Android's filter matches word prefixes, so "me a" finds anyone
+/// with a word starting "me" and another starting "a", and "tell me a joke"
+/// went to a list of five people instead of to the assistant.
+pub fn names_contact(name: &str, display_name: &str) -> bool {
+    let words = |s: &str| -> Vec<String> {
+        s.to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_string)
+            .collect()
+    };
+    let contact = words(display_name);
+    let said = words(name);
+    !said.is_empty() && said.iter().all(|w| contact.contains(w))
+}
+
 fn spans_whole_words(candidate: &str, raw: &str) -> bool {
     end_of_words(raw, candidate).is_some()
 }
@@ -741,6 +762,29 @@ mod tests {
         .unwrap();
         assert_eq!(r.recipient, "Gail Marie");
         assert_eq!(r.body.as_deref(), Some("hello"));
+    }
+
+    #[test]
+    fn a_contact_is_named_only_by_whole_words_of_its_name() {
+        assert!(names_contact("gail marie", "Gail Marie Vassallo"));
+        assert!(names_contact("gail vassallo", "Gail Marie Vassallo"));
+        assert!(names_contact("o brien", "Sean O'Brien"));
+        // The phone's search finds these for "me a"; neither is named by it.
+        assert!(!names_contact("me a", "Neal Azzopardi"));
+        assert!(!names_contact("me a", "Annalise Mercieca"));
+        assert!(!names_contact("gail", "Abigail Mifsud"));
+        assert!(!names_contact("", "Gail"));
+    }
+
+    #[test]
+    fn a_loose_address_book_does_not_turn_a_joke_into_a_message() {
+        // What the phone did: "me a" came back with five people, so it was
+        // taken as a two-word name and the pronoun guard never saw "me".
+        let book = ["Neal Azzopardi", "Mark Bonnici", "Annalise Mercieca"];
+        let r = parse_with("tell me a joke", "Tell me a joke", |name| {
+            book.iter().any(|contact| names_contact(name, contact))
+        });
+        assert!(r.is_none(), "{r:?}");
     }
 
     #[test]
