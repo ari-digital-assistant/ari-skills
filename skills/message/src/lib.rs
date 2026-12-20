@@ -100,7 +100,7 @@ fn dispatch(input: &str) -> String {
     // person. `score()` deliberately does none of this.
     let Some(req) = parse::parse_with(input, raw, |name| !ari::contacts_lookup(name).is_empty())
     else {
-        return action::say_json(&t("error.not_understood"));
+        return action::decline_json(&t("error.not_understood"));
     };
 
     // Whether the user *named* a service matters: "text mario" must go by SMS
