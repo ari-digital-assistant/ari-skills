@@ -12,7 +12,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.7"
+    version: "0.2.8"
     display_name: "Messaggi"
     starter: "scrivi alla mamma che arrivo"
     type: skill

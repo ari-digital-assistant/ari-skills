@@ -98,8 +98,13 @@ fn dispatch(input: &str) -> String {
     // The address book decides where the name ends: "tell gail marie i'll be
     // late" can only be split by something that knows Gail Marie is one
     // person. `score()` deliberately does none of this.
-    let Some(req) = parse::parse_with(input, raw, |name| !ari::contacts_lookup(name).is_empty())
-    else {
+    // The host's search is loose (it finds "Abigail" for "gail"), so a name
+    // only counts here when it is a contact's name word for word.
+    let Some(req) = parse::parse_with(input, raw, |name| {
+        ari::contacts_lookup(name)
+            .iter()
+            .any(|contact| parse::names_contact(name, &contact.display_name))
+    }) else {
         return action::decline_json(&t("error.not_understood"));
     };
 
