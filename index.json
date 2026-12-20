@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-20T14:50:06Z",
+  "generated_at": "2026-12-20T15:35:11Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -229,7 +229,7 @@
     },
     {
       "id": "dev.heyari.message",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "name": "message",
       "description": "Send a message to someone through SMS, WhatsApp, Telegram, Signal, Messenger, Slack, Matrix or email. Say who and what, and Ari either sends it or opens the app with your message ready to go.\n",
       "type": "skill",
@@ -246,10 +246,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.message-0.2.6.tar.gz",
-      "signature": "bundles/dev.heyari.message-0.2.6.tar.gz.sig",
-      "sha256": "3deead1d5323d2cea19e8311839c6048ba3b60fe40b04cdad471df79f91dba28",
-      "manifest": "manifests/dev.heyari.message-0.2.6.md",
+      "bundle": "bundles/dev.heyari.message-0.2.7.tar.gz",
+      "signature": "bundles/dev.heyari.message-0.2.7.tar.gz.sig",
+      "sha256": "8dd6ed9e14075b8837dd6bc8fe734de0451db9294ea99a69b858207544604918",
+      "manifest": "manifests/dev.heyari.message-0.2.7.md",
       "localizations": {
         "it": {
           "name": "message",
@@ -279,9 +279,9 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.message-0.2.6/android/01-query.webp",
-          "screenshots/dev.heyari.message-0.2.6/android/02-reply.webp",
-          "screenshots/dev.heyari.message-0.2.6/android/03-settings.webp"
+          "screenshots/dev.heyari.message-0.2.7/android/01-query.webp",
+          "screenshots/dev.heyari.message-0.2.7/android/02-reply.webp",
+          "screenshots/dev.heyari.message-0.2.7/android/03-settings.webp"
         ]
       },
       "display_name": "Messages"
