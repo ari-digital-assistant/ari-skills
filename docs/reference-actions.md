@@ -61,6 +61,12 @@ Rules:
   handful of lines where the two genuinely differ: a card says "Tap Cancel",
   but there is nothing to tap when Ari is only talking, so the spoken line
   says "say cancel" instead.
+- `"speak_format": "markdown"` says `speak` is Markdown, usually because a
+  language model behind your skill wrote it. The engine speaks the plain
+  text (list dashes become bullets, `**` and backticks go) and the bubble
+  shows the formatting (or your `display`, when there is one). Leave it off
+  for text you wrote yourself. Engines older than December 2026 ignore it
+  and show `speak` as it is.
 - Single-value slots (`launch_app`, `search`, `open_url`, `clipboard`,
   `alarm`, `navigate`, `media`, `message`, `reply`) take at most one value
   per envelope.
