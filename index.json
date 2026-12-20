@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-19T10:15:33Z",
+  "generated_at": "2026-12-20T09:56:29Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -576,7 +576,7 @@
     },
     {
       "id": "dev.heyari.homeassistant",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "name": "home-assistant",
       "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
       "type": "skill",
@@ -592,10 +592,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.homeassistant-0.3.6.tar.gz",
-      "signature": "bundles/dev.heyari.homeassistant-0.3.6.tar.gz.sig",
-      "sha256": "f61fecd2c08bcae77069e4fca9b3ca8f0e2a9d37ca4d4269d8230d8f8edc35dc",
-      "manifest": "manifests/dev.heyari.homeassistant-0.3.6.md",
+      "bundle": "bundles/dev.heyari.homeassistant-0.3.7.tar.gz",
+      "signature": "bundles/dev.heyari.homeassistant-0.3.7.tar.gz.sig",
+      "sha256": "b3931cc42d2c9455fe097b6535612ba61c4fe73a50eb8423cc92561355df24c6",
+      "manifest": "manifests/dev.heyari.homeassistant-0.3.7.md",
       "localizations": {
         "it": {
           "name": "home-assistant",
@@ -627,10 +627,10 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.homeassistant-0.3.6/android/01-light-on.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.6/android/02-brightness-control.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.6/android/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.6/android/04-settings.webp"
+          "screenshots/dev.heyari.homeassistant-0.3.7/android/01-light-on.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.7/android/02-brightness-control.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.7/android/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.7/android/04-settings.webp"
         ]
       },
       "display_name": "Home Assistant"

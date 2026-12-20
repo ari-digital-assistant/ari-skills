@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.6"
+    version: "0.3.7"
     display_name: "Home Assistant"
     starter: "is anyone home"
     author: Ari core team
