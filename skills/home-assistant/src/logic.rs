@@ -11,15 +11,27 @@ pub enum Intent {
     Forward,
 }
 
-/// A small stop-list of nouns that, after "where is/are", indicate a
-/// non-person locator question HA's conversation API should handle instead.
+/// What, after "where is/are", names something Home Assistant may track (a
+/// phone, keys, a pet) or the whole household rather than one person. Those
+/// go to its conversation agent. Any other name is looked up as a person,
+/// and the skill passes on a name Home Assistant doesn't know, so "where is
+/// Paris" reaches the assistant.
 const NON_PERSON_AFTER_WHERE: &[&str] = &[
-    "the nearest", "nearest", "my phone", "my keys", "the dog", "the cat",
+    "my phone", "my keys", "the dog", "the cat", "everyone", "everybody",
+    "il mio telefono", "il telefono", "le mie chiavi", "le chiavi", "il cane", "il gatto", "tutti",
+];
+
+/// "where is" in each language the skill speaks, as the engine normalises
+/// it: "dov'è" arrives as "dov è", and the accent is often missing.
+const WHERE_PREFIXES: &[&str] = &[
+    "where is ", "where are ",
+    "dove è ", "dove e ", "dov è ", "dov e ", "dove sta ", "dove si trova ", "dove sono ", "dove stanno ",
+    "dove si trovano ",
 ];
 
 pub fn classify(input: &str) -> Intent {
     let t = input.trim();
-    for prefix in ["where is ", "where are "] {
+    for prefix in WHERE_PREFIXES {
         if let Some(rest) = t.strip_prefix(prefix) {
             let name = rest.trim();
             if name.is_empty() {
@@ -149,8 +161,25 @@ mod classify_tests {
 
     #[test]
     fn where_is_a_thing_is_not_person_location() {
-        assert_eq!(classify("where is the nearest pizza"), Intent::Forward);
         assert_eq!(classify("where is my phone"), Intent::Forward);
+        assert_eq!(classify("where is everyone"), Intent::Forward);
+        assert_eq!(classify("dov è il mio telefono"), Intent::Forward);
+    }
+
+    /// Looked up as a person, so the skill can pass on it when nobody in
+    /// Home Assistant has that name.
+    #[test]
+    fn where_is_a_place_is_a_person_lookup() {
+        assert_eq!(classify("where is the nearest pizza"), Intent::PersonLocation { name: "the nearest pizza".into() });
+        assert_eq!(classify("where is paris"), Intent::PersonLocation { name: "paris".into() });
+    }
+
+    #[test]
+    fn italian_where_is_extracts_name() {
+        assert_eq!(classify("dov è keith"), Intent::PersonLocation { name: "keith".into() });
+        assert_eq!(classify("dove è keith"), Intent::PersonLocation { name: "keith".into() });
+        assert_eq!(classify("dove si trova sarah"), Intent::PersonLocation { name: "sarah".into() });
+        assert_eq!(classify("dove sono i bambini"), Intent::PersonLocation { name: "i bambini".into() });
     }
 }
 
@@ -440,6 +469,11 @@ pub fn error_envelope(speak: &str) -> String {
 /// as a fallback on to the assistant, saying this only if nothing answers.
 pub fn unavailable_envelope(speak: &str) -> String {
     serde_json::json!({ "v": 1, "speak": speak, "_ari_unavailable": true }).to_string()
+}
+
+/// Not this skill's to answer: the engine passes the question on.
+pub fn decline_envelope() -> String {
+    serde_json::json!({ "v": 1, "_ari_no_match": true }).to_string()
 }
 
 #[cfg(test)]

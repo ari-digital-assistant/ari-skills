@@ -4,7 +4,6 @@
   "unreachable_lan_hint": "Non riesco a raggiungere Home Assistant — sei collegato alla rete di casa?",
   "unauthorized": "Home Assistant ha rifiutato il token di accesso. Conviene rigenerarlo nel tuo profilo.",
   "no_match": "Non ho trovato corrispondenze in Home Assistant.",
-  "person_unknown": "Non so chi sia {name}.",
   "person_home": "{name} è a casa.",
   "person_away": "{name} non è a casa.",
   "person_at": "Posizione di {name}: {place}.",

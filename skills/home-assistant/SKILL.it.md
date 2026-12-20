@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.7"
+    version: "0.3.8"
     display_name: "Home Assistant"
     starter: "è tutto spento in casa"
     author: Ari core team
@@ -29,33 +29,41 @@ metadata:
       # i numeri scritti a lettere in cifre, quindi nessun pattern può
       # dipendere da `\d` ("imposta il soggiorno a ventuno gradi").
       patterns:
-        # Imperativo — la forma di gran lunga più comune a voce.
-        - regex: "\\b(accendi|spegni)\\b"
+        # Comandi, dall'inizio della frase: "come si accende il bluetooth"
+        # è una domanda per l'assistente, non un comando.
+        # Solo se nominano un dispositivo: "spegni la sveglia" è della skill
+        # Sveglia. Gli altri nomi li prendono gli esempi sotto.
+        - regex: "^(ehi |ok )?(ari )?(per favore |per piacere )?(mi )?((puoi|potresti|riesci a|riusciresti a|vuoi|vorresti) )?(per favore )?(accendi|spegni|accendere|spegnere|accendimi|spegnimi) (il |la |lo |l |i |le |gli |tutte le |tutti i |tutti gli )?(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|porta|porte|portone|portoncino|cancell[oi]|garage|basculante|finestr[ae]|tapparell[ae]|tend[ae]|persian[ae]|scuri|serratur[ae]|lucernario|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|tv|televisione|televisore|forno|piano cottura|bollitore|lavastoviglie|lavatrice|asciugatrice|ferro da stiro|macchina del caff(e|è)|irrigazione|irrigatori|prese?|aspirapolvere|purificatore|umidificatore|deumidificatore|cappa|proiettore|albero di natale|idromassaggio|pompa|tutto)\\b"
           weight: 0.9
-        # Infinito, per le richieste cortesi ("puoi accendere le luci").
-        - regex: "\\b(accendere|spegnere)\\b"
+        # Ancorato a luci e clima: da soli `abbassa`/`alza` sarebbero troppo
+        # generici (es. "alza il volume").
+        - regex: "^(ehi |ok )?(ari )?(per favore |per piacere )?(mi )?((puoi|potresti|riesci a|riusciresti a|vuoi|vorresti) )?(per favore )?(abbassa|alza|attenua|aumenta|riduci|abbassare|alzare|attenuare|aumentare|ridurre) (il |la |lo |l |i |le |gli )?(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|luminosit(a|à))\\b"
           weight: 0.9
-        # Ancorato a luci/luminosità: da soli `abbassa`/`alza` sarebbero
-        # troppo generici (es. "alza il volume").
-        - regex: "\\b(abbassa|alza|attenua|aumenta|riduci) (le |la |il |l )?(luc[ei]|luminosit(a|à))\\b"
-          weight: 0.85
         # `su` è escluso di proposito: "metti la musica su spotify" non è
         # una richiesta di domotica.
-        - regex: "\\b(imposta|regola|metti) (il |la |lo |l |i |le )?.+ (a|al|alla)\\b"
-          weight: 0.85
-        # Include i participi (`aperta`, `chiuse`) perché in italiano le
-        # domande sullo stato non riusano il verbo, a differenza
-        # dell'inglese "is the garage door open".
-        - regex: "\\b(apri|chiudi|blocca|sblocca|apert[oaie]|chius[oaie])\\b"
-          weight: 0.8
-        - regex: "\\b(attiva|avvia|esegui|lancia) (la |le )?scen[ae]\\b"
+        - regex: "^(ehi |ok )?(ari )?(per favore |per piacere )?(mi )?((puoi|potresti|riesci a|riusciresti a|vuoi|vorresti) )?(per favore )?(imposta|regola|metti|porta|impostare|regolare|mettere|portare) (il |la |lo |l |i |le |gli )?(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|soggiorno|salotto|cucina|camera|cameretta|bagno|studio|ufficio|corridoio|ingresso|taverna|cantina|mansarda|soffitta|garage|casa|appartamento|luminosit(a|à))( .+)? (a|al|alla|allo|ai|alle)\\b"
           weight: 0.9
-        - regex: "\\bdove? (e|è|sono|si trova|si trovano)\\b"
-          weight: 0.75
-        # Nota: le keyword sono in AND (devono esserci tutte), come
-        # nell'inglese `[thermostat, lights]`.
-        - keywords: [termostato, luci]
-          weight: 0.7
+        - regex: "^(ehi |ok )?(ari )?(per favore |per piacere )?(mi )?((puoi|potresti|riesci a|riusciresti a|vuoi|vorresti) )?(per favore )?(apri|chiudi|blocca|sblocca|alza|abbassa|aprire|chiudere|bloccare|sbloccare|alzare|abbassare) (il |la |lo |l |i |le |gli )?(.+ )?(porta|porte|portone|portoncino|cancell[oi]|garage|basculante|finestr[ae]|tapparell[ae]|tend[ae]|persian[ae]|scuri|serratur[ae]|lucernario)\\b"
+          weight: 0.95
+        - regex: "^(ehi |ok )?(ari )?(per favore |per piacere )?(mi )?((puoi|potresti|riesci a|riusciresti a|vuoi|vorresti) )?(per favore )?(attiva|avvia|esegui|lancia|imposta|metti|attivare|avviare|eseguire|lanciare) (la |le |una )?(.+ )?scen[ae]\\b"
+          weight: 0.95
+        # Domande sulla casa solo se nominano qualcosa che c'è: "la porta del
+        # garage è aperta", mai "il museo è aperto". In italiano lo stato è un
+        # participio, prima o dopo il nome.
+        - regex: "\\b(il |la |lo |l |i |le |gli )(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|porta|porte|portone|portoncino|cancell[oi]|garage|basculante|finestr[ae]|tapparell[ae]|tend[ae]|persian[ae]|scuri|serratur[ae]|lucernario|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|tv|televisione|televisore|forno|piano cottura|bollitore|lavastoviglie|lavatrice|asciugatrice|ferro da stiro|macchina del caff(e|è)|irrigazione|irrigatori|prese?|aspirapolvere|purificatore|umidificatore|deumidificatore|cappa|proiettore|albero di natale|idromassaggio|pompa)( .+)? (e|è|sono|sta|stanno) (ancora )?(apert[oaie]|chius[oaie]|acces[oaie]|spent[oaie]|bloccat[oaie]|sbloccat[oaie])\\b"
+          weight: 0.9
+        - regex: "^(e|è|sono) (ancora |rimast[oaie] )?(apert[oaie]|chius[oaie]|acces[oaie]|spent[oaie]|bloccat[oaie]|sbloccat[oaie]) (il |la |lo |l |i |le |gli )(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|porta|porte|portone|portoncino|cancell[oi]|garage|basculante|finestr[ae]|tapparell[ae]|tend[ae]|persian[ae]|scuri|serratur[ae]|lucernario|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|tv|televisione|televisore|forno|piano cottura|bollitore|lavastoviglie|lavatrice|asciugatrice|ferro da stiro|macchina del caff(e|è)|irrigazione|irrigatori|prese?|aspirapolvere|purificatore|umidificatore|deumidificatore|cappa|proiettore|albero di natale|idromassaggio|pompa)\\b"
+          weight: 0.9
+        - regex: "^(ho|abbiamo|hai|hanno|qualcuno ha) lasciato (il |la |lo |l |i |le |gli )(.+ )?(luc[ei]|lampad[ae]|lampadin[ae]|faretti|led|porta|porte|portone|portoncino|cancell[oi]|garage|basculante|finestr[ae]|tapparell[ae]|tend[ae]|persian[ae]|scuri|serratur[ae]|lucernario|riscaldamento|termosifon[ei]|caldaia|termostato|temperatura|aria condizionata|condizionatore|climatizzatore|ventilator[ei]|stufa|tv|televisione|televisore|forno|piano cottura|bollitore|lavastoviglie|lavatrice|asciugatrice|ferro da stiro|macchina del caff(e|è)|irrigazione|irrigatori|prese?|aspirapolvere|purificatore|umidificatore|deumidificatore|cappa|proiettore|albero di natale|idromassaggio|pompa)( .+)? (apert[oaie]|chius[oaie]|acces[oaie]|spent[oaie]|bloccat[oaie]|sbloccat[oaie])\\b"
+          weight: 0.9
+        - regex: "^(c (e|è) qualcuno|ci sono tutti|chi (c )?(e|è)) (a casa|in casa)\\b"
+          weight: 0.9
+        - regex: "^(e|è) tutto (spento|chiuso|a posto)( in casa)?\\b"
+          weight: 0.9
+        - regex: "\\b(temperatura|umidit(a|à)) (c (e|è) )?(in|nel|nella|nello|al|alla|a|dentro) (.+ )?(soggiorno|salotto|cucina|camera|cameretta|bagno|studio|ufficio|corridoio|ingresso|taverna|cantina|mansarda|soffitta|garage|casa|appartamento)\\b"
+          weight: 0.9
+        - regex: "\\bquanti gradi (ci sono|fa|fanno) (in|nel|nella|nello|al|alla|a|dentro) (.+ )?(soggiorno|salotto|cucina|camera|cameretta|bagno|studio|ufficio|corridoio|ingresso|taverna|cantina|mansarda|soffitta|garage|casa|appartamento)\\b"
+          weight: 0.9
     # Phrases that clearly need this skill, so Ari can suggest it to someone
     # who hasn't installed it. Opt-in and deliberately narrow: an uninstalled
     # skill can't turn down a request, so these must not catch anything else.
@@ -163,6 +171,10 @@ metadata:
         weight: 0.95
       - text: "mi dici dov'è {person}"
         weight: 0.95
+      - text: "dove si trova {person}"
+        weight: 0.95
+      - text: "dove sono {person}"
+        weight: 0.95
       - text: "accendi {entity} per favore"
         weight: 0.95
       - text: "spegni tutto"
@@ -211,8 +223,6 @@ metadata:
         depends_on: [base_url, token]
         collapsed_group: "Usa invece l'autenticazione con token"
         help_text: "Crea un token di accesso a lunga durata nel tuo profilo di Home Assistant (in fondo alla pagina) e incollalo qui."
-    fallback:
-      requires_setting: base_url
     wasm:
       module: skill.wasm
       memory_limit_mb: 2
@@ -227,6 +237,11 @@ aree e risponde nella tua lingua. "Dov'è <persona>?" viene gestita leggendo
 lo stato dell'entità `person.*` corrispondente. La posizione delle persone
 viene letta direttamente, quindi funziona a prescindere da quali entità sono
 esposte agli assistenti vocali.
+
+A Home Assistant arrivano solo i comandi e le domande sulla casa. Tutto il
+resto, domande generiche comprese, va al tuo assistente, anche quando
+l'agente di conversazione di Home Assistant è un modello linguistico che
+risponderebbe.
 
 **Configurazione:** inserisci l'URL del tuo server (ad es.
 `http://homeassistant.local:8123` oppure il tuo indirizzo Nabu Casa) e un

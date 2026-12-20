@@ -369,14 +369,21 @@ fn migrate_refresh_token() {
 
 #[cfg(target_arch = "wasm32")]
 fn dispatch_wasm(input: &str) -> String {
+    // "where is <name>" may be any place or thing, so the person lookup only
+    // answers for someone Home Assistant knows. When it can't ask, it passes
+    // the question on rather than saying why.
+    let intent = logic::classify(input);
+    let lookup = matches!(intent, logic::Intent::PersonLocation { .. });
     // 1. Settings.
     let base_url = match ari::setting_get("base_url") {
         Some(s) if !s.trim().is_empty() => s.to_string(),
+        _ if lookup => return logic::decline_envelope(),
         _ => return logic::unavailable_envelope(&t_or("not_configured", &[], "Home Assistant isn't set up yet.")),
     };
     migrate_refresh_token();
     let token = match resolve_bearer(&base_url) {
         Bearer::Token(t) => t,
+        Bearer::Reauth if lookup => return logic::decline_envelope(),
         Bearer::Reauth => {
             return logic::unavailable_envelope(&t_or(
                 "needs_reauth",
@@ -393,8 +400,8 @@ fn dispatch_wasm(input: &str) -> String {
         .map(|s| s.trim())
         .filter(|s| !s.is_empty());
 
-    match logic::classify(input) {
-        logic::Intent::PersonLocation { name } => person_flow(&base_url, &token, &name, private),
+    match intent {
+        logic::Intent::PersonLocation { name } => person_flow(&base_url, &token, &name),
         logic::Intent::Forward => forward_flow(&base_url, &token, input, &language, agent_id, private),
     }
 }
@@ -416,11 +423,11 @@ fn forward_flow(base_url: &str, token: &str, input: &str, language: &str, agent_
 }
 
 #[cfg(target_arch = "wasm32")]
-fn person_flow(base_url: &str, token: &str, name: &str, private: bool) -> String {
+fn person_flow(base_url: &str, token: &str, name: &str) -> String {
     let req = logic::build_person_template_request(base_url, token);
     let resp = send_with_retry(base_url, &req);
-    if let Some(kind) = logic::http_error_kind(resp.status, private) {
-        return logic::unavailable_envelope(&render_error(kind));
+    if resp.status < 200 || resp.status >= 300 {
+        return logic::decline_envelope();
     }
     let people = resp.body.as_deref().map(logic::parse_people).unwrap_or_default();
     match logic::match_person(&people, name) {
@@ -433,7 +440,7 @@ fn person_flow(base_url: &str, token: &str, name: &str, private: bool) -> String
             &t_or("card.person.home", &[], "Home"),
             &t_or("card.person.away", &[], "Away"),
         ),
-        None => logic::error_envelope(&t_or("person_unknown", &[("name", name)], "I don't know who that is.")),
+        None => logic::decline_envelope(),
     }
 }
 
