@@ -404,7 +404,10 @@ mod parse_tests {
 /// Build the action envelope for a forwarded command. `card_title` is the
 /// localized title the host passes in (e.g. "Done"). On no-match we tag the
 /// envelope with `_ari_no_match` so the engine fallback tier can fall through
-/// to the assistant; no card is shown.
+/// to the assistant; no card is shown. Otherwise the speech is marked as
+/// markdown: the conversation agent may be a language model, which formats
+/// its answers, and an engine that knows the mark speaks the plain text and
+/// shows the formatting. Plain speech reads the same either way.
 pub fn build_conversation_envelope(result: &ConversationResult, card_title: &str) -> String {
     let speak = result.speech.clone().unwrap_or_default();
     let mut env = serde_json::json!({ "v": 1, "speak": speak });
@@ -412,6 +415,7 @@ pub fn build_conversation_envelope(result: &ConversationResult, card_title: &str
         env["_ari_no_match"] = serde_json::Value::Bool(true);
         return env.to_string();
     }
+    env["speak_format"] = serde_json::Value::String("markdown".into());
     if !result.success_names.is_empty() {
         let subtitle = result.success_names.join(", ");
         env["cards"] = serde_json::json!([{
@@ -470,6 +474,20 @@ mod envelope_tests {
         assert_eq!(v["_ari_no_match"], true);
         assert_eq!(v["speak"], "Sorry");
         assert!(v.get("cards").is_none());
+        assert!(v.get("speak_format").is_none());
+    }
+
+    #[test]
+    fn a_conversation_answer_is_marked_as_markdown() {
+        let r = ConversationResult {
+            speech: Some("Here you go:\n\n- **Paris**\n- Rome".into()),
+            success_names: vec![],
+            continue_conversation: false,
+            no_match: false,
+        };
+        let v: serde_json::Value = serde_json::from_str(&build_conversation_envelope(&r, "Done")).unwrap();
+        assert_eq!(v["speak_format"], "markdown");
+        assert_eq!(v["speak"], "Here you go:\n\n- **Paris**\n- Rome");
     }
 
     #[test]
