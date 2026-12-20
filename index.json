@@ -1,10 +1,10 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-20T09:56:29Z",
+  "generated_at": "2026-12-20T10:19:33Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
-    "sha256": "cd81eb858d7798cec20251ab69668ae566f382228b8e45d4910534156096ab44"
+    "sha256": "c131c65ea97776052b54c12eaae28065a2e1a7d10fa48fa3e15aead7fba9f2fb"
   },
   "skills": [
     {
