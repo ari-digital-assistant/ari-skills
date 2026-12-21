@@ -7,7 +7,7 @@ metadata:
     id: com.example.echoas
     version: "0.1.0"
     author: Your Name <you@example.com>
-    engine: ">=0.3,<0.4"
+    engine: ">=0.6"
     capabilities: []
     languages: [en]
     specificity: high

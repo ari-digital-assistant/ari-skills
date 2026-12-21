@@ -31,7 +31,7 @@ reserved as input for future routing models. Keep it short and factual.
 |---|---|---|---|
 | `id` | **Yes** | — | Reverse-DNS, unique across the registry. Keys storage, signing and updates. Never change it. |
 | `version` | **Yes** | — | Semver. Bump on every submission. |
-| `engine` | **Yes** | — | Semver range against the engine, e.g. `">=0.3,<0.4"`. |
+| `engine` | **Yes** | — | The skill API versions the skill runs on, e.g. `">=0.6"`. See [below](#choosing-engine). |
 | `author` | No | — | Free text. Include it anyway. |
 | `homepage` | No | — | URL. |
 | `capabilities` | No | `[]` | See [reference-capabilities.md](reference-capabilities.md). |
@@ -56,6 +56,26 @@ Several of these are commonly believed to be required and aren't:
 `capabilities`, `languages`, `specificity` and `author` all have defaults. Set
 them anyway — an empty `capabilities: []` says "I checked", an absent one says
 "I didn't think about it".
+
+### Choosing `engine`
+
+The skill API version covers everything a skill can use: host imports,
+capabilities and manifest fields. It is **0.6**. An Ari whose version isn't in
+your range doesn't offer the skill, as an update or in Browse, and refuses to
+install it, so an app that can't load your skill never downloads it.
+
+- Use `">=0.6"` for a new skill.
+- When your skill starts using something newer, raise the range to the version
+  that added it, in the same submission.
+- Don't add an upper bound. Ari keeps running older skills, so `<0.7` only hides
+  your skill from every newer Ari.
+
+The validator refuses a range that isn't one, such as a bare `"0.6"`, and one
+that leaves out the current version, since no Ari would install it.
+
+| Version | Added |
+|---|---|
+| 0.6 | `media_service_details`, and settings that belong to a music service (`media_service`). The first version Ari checks: an Ari from before it ignores the range. |
 
 ### Writing a `description` an assistant can use
 

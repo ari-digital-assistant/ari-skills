@@ -56,7 +56,7 @@ metadata:
     id: com.example.diceroll
     version: "0.1.0"
     author: Your Name <you@example.com>
-    engine: ">=0.3,<0.4"
+    engine: ">=0.6"
     capabilities: []
     languages: [en]
     specificity: high
@@ -179,8 +179,8 @@ them. See [reference-actions.md](reference-actions.md) for envelopes.
   you actually control. This is what storage and signing key off; it never
   changes.
 - `version` — semver. Bump it every time you submit a change.
-- `engine` — the range of Ari engine versions your skill works with.
-  `">=0.3,<0.4"` is the current convention.
+- `engine` — the skill API versions your skill runs on. `">=0.6"` is right for
+  a new skill; see [choosing `engine`](reference-manifest.md#choosing-engine).
 
 ## Step 4 — Validate
 

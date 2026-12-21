@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `index.json` carries each skill's `engine` range, so Ari can leave out a skill it
+  can't run without downloading it
+  ([ari-android#59](https://github.com/ari-digital-assistant/ari-android/issues/59)).
+  `reference-manifest.md` explains choosing `engine` against the skill API version,
+  0.6, and the templates and tutorial ask for `">=0.6"` rather than `">=0.3,<0.4"`,
+  which an Ari that checks the range would refuse.
 - Proper names and starter phrases: every skill names itself for people
   (`display_name`: "Home Assistant", "Coin Flip", "ChatGPT"; "Testa o croce" in
   Italian), and all but the three assistants offer an empty conversation a phrase worth

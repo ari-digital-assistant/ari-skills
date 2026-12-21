@@ -188,8 +188,8 @@ at 8 MiB.
 ## Updates
 
 On cold start — and daily via WorkManager on Android — the engine fetches
-`index.json` and diffs it against installed versions. Anything newer that
-satisfies the installed skill's engine semver range is downloaded, verified
+`index.json` and diffs it against installed versions. Anything newer whose
+`engine` range includes this engine's skill API version is downloaded, verified
 and swapped in silently. Failures log and are ignored.
 
 Auto-update is the deliberate default: a broken update on a voice assistant is

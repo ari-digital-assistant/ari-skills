@@ -8,7 +8,7 @@ metadata:
     version: "0.1.0"
     author: Your Name <you@example.com>
     homepage: https://example.com/tally
-    engine: ">=0.3,<0.4"
+    engine: ">=0.6"
     capabilities: [storage_kv]
     languages: [en]
     specificity: high

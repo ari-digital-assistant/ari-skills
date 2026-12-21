@@ -7,7 +7,7 @@ metadata:
     id: com.example.countdown
     version: "0.1.0"
     author: Your Name <you@example.com>
-    engine: ">=0.3,<0.4"
+    engine: ">=0.6"
     capabilities: [critical_alert]
     languages: [en]
     specificity: high

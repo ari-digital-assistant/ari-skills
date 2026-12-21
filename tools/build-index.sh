@@ -223,6 +223,7 @@ echo "$SKILL_JSON" | jq -c '.[]' | while read -r SKILL_ROW; do
     '{
       id: .id,
       version: .version,
+      engine: .engine,
       name: .name,
       description: .description,
       type: (.type // "skill"),
