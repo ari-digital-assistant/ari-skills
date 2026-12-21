@@ -68,6 +68,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- music 0.3.3 asks for engine `">=0.6"`, the first skill API with the
+  `media_service_details` import it calls, so an Ari without it no longer offers an
+  update that can only fail
+  ([ari-android#59](https://github.com/ari-digital-assistant/ari-android/issues/59)).
 - home-assistant 0.3.5: when it can't reach your server, isn't signed in or can't read
   the reply, it marks its answer `_ari_unavailable`. A question no skill claimed then
   goes on to the assistant instead of getting "I couldn't reach Home Assistant." A
