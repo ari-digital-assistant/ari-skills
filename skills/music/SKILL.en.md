@@ -5,11 +5,11 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.music
-    version: "0.3.2"
+    version: "0.3.3"
     display_name: "Music"
     starter: "play something relaxing"
     author: Ari core team
-    engine: ">=0.3"
+    engine: ">=0.6"
     capabilities: [media_control, media_services, storage_kv, http, authorize]
     languages: [en, it]
     specificity: medium
