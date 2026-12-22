@@ -1,201 +1,12 @@
 {
   "index_version": 1,
-  "generated_at": "2026-12-21T17:20:15Z",
+  "generated_at": "2026-12-22T11:48:19Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
-    "sha256": "e14ce44259a2d12ae452395dcb2a3d49f289fa376d2f7a7075b93ef90897b5cf"
+    "sha256": "de9b7951ba9a56e6b00c3093a8482ed4210758ca3384d7318e868910e5cdbe65"
   },
   "skills": [
-    {
-      "id": "dev.heyari.githubzen",
-      "version": "0.1.3",
-      "engine": ">=0.1",
-      "name": "github-zen",
-      "description": "Fetches a one-line piece of zen wisdom from the GitHub API. Use to test the WASM http_fetch host import end-to-end. Requires internet access.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "http"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.githubzen-0.1.3.tar.gz",
-      "signature": "bundles/dev.heyari.githubzen-0.1.3.tar.gz.sig",
-      "sha256": "7bf4feafc0ac4766639c67181fedbc415137f462b20de2c00132ea0e4758992e",
-      "manifest": "manifests/dev.heyari.githubzen-0.1.3.md",
-      "localizations": {
-        "it": {
-          "name": "github-zen",
-          "display_name": "GitHub Zen",
-          "description": "Recupera una frase di saggezza zen dall'API di GitHub. Usato per testare l'import host http_fetch end-to-end. Richiede accesso a internet."
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.githubzen-0.1.3/android/01-response.webp"
-        ]
-      },
-      "display_name": "GitHub Zen"
-    },
-    {
-      "id": "dev.heyari.music",
-      "version": "0.3.3",
-      "engine": ">=0.6",
-      "name": "music",
-      "description": "Plays music by name in a music app, optionally on a named service.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": null,
-      "capabilities": [
-        "media_control",
-        "media_services",
-        "storage_kv",
-        "http",
-        "authorize"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.music-0.3.3.tar.gz",
-      "signature": "bundles/dev.heyari.music-0.3.3.tar.gz.sig",
-      "sha256": "595f1354430cf48bf8e10c7b4ada612753cc59905fc9caae58a1dc957d7976c5",
-      "manifest": "manifests/dev.heyari.music-0.3.3.md",
-      "localizations": {
-        "it": {
-          "name": "music",
-          "display_name": "Musica",
-          "description": "Riproduce musica per nome in un'app musicale, facoltativamente su un servizio specificato."
-        }
-      },
-      "suggest": {
-        "en": [
-          "play some music",
-          "play music",
-          "put on some music",
-          "play some {artist}",
-          "play {song} by {artist}",
-          "play {song} on {service}",
-          "play the song {song}",
-          "play the album {album}"
-        ],
-        "it": [
-          "metti un po' di musica",
-          "metti della musica",
-          "fai partire la musica",
-          "riproduci {song}",
-          "metti su {artist}",
-          "voglio ascoltare {artist}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.music-0.3.3/android/01-song-request.webp",
-          "screenshots/dev.heyari.music-0.3.3/android/02-transport-control.webp",
-          "screenshots/dev.heyari.music-0.3.3/android/03-playing-result.webp",
-          "screenshots/dev.heyari.music-0.3.3/android/04-settings.webp"
-        ]
-      },
-      "display_name": "Music"
-    },
-    {
-      "id": "dev.heyari.timer",
-      "version": "0.2.6",
-      "engine": ">=0.3",
-      "name": "timer",
-      "description": "Sets, queries, and cancels named timers. Supports natural phrasing like \"set a pasta timer for 8 minutes\" or \"set a 4 minute pasta timer\". Handles multiple simultaneous timers.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "storage_kv",
-        "critical_alert"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.timer-0.2.6.tar.gz",
-      "signature": "bundles/dev.heyari.timer-0.2.6.tar.gz.sig",
-      "sha256": "fb302d6d158376d7b441db91e30582bf64487f4a987059f827e4b4d761872cdf",
-      "manifest": "manifests/dev.heyari.timer-0.2.6.md",
-      "localizations": {
-        "it": {
-          "name": "timer",
-          "display_name": "Timer",
-          "description": "Imposta, interroga e annulla timer con nome. Supporta frasi naturali come \"imposta un timer per la pasta di 8 minuti\". Gestisce più timer contemporaneamente."
-        }
-      },
-      "suggest": {
-        "en": [
-          "set a timer",
-          "set a timer for {duration}",
-          "set a {duration} timer",
-          "start a timer for {duration}",
-          "start a {duration} timer",
-          "timer for {duration}"
-        ],
-        "it": [
-          "imposta un timer",
-          "imposta un timer di {duration}",
-          "imposta un timer per {duration}",
-          "avvia un timer di {duration}",
-          "metti un timer di {duration}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.timer-0.2.6/android/01-timer.webp",
-          "screenshots/dev.heyari.timer-0.2.6/android/02-timer-ringing.webp",
-          "screenshots/dev.heyari.timer-0.2.6/android/03-multiple-timers.webp"
-        ]
-      },
-      "display_name": "Timers"
-    },
-    {
-      "id": "dev.heyari.assistant.chatgpt",
-      "version": "0.6.1",
-      "engine": ">=0.1",
-      "name": "chatgpt",
-      "description": "Use OpenAI's ChatGPT to answer general questions. Requires an API key from platform.openai.com. Your questions are sent to OpenAI's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.6.1.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.chatgpt-0.6.1.tar.gz.sig",
-      "sha256": "28efdc9f5f11d32e9db245203bef892c69fa0da79e93658779c20c04e5054127",
-      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.6.1.md",
-      "localizations": {
-        "it": {
-          "name": "chatgpt",
-          "display_name": "ChatGPT",
-          "description": "Usa ChatGPT di OpenAI per rispondere a domande generali. Richiede una chiave API da platform.openai.com. Le tue domande vengono inviate ai server di OpenAI.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/03-settings.webp"
-        ]
-      },
-      "display_name": "ChatGPT"
-    },
     {
       "id": "dev.heyari.weather",
       "version": "0.2.4",
@@ -265,175 +76,6 @@
       "display_name": "Weather"
     },
     {
-      "id": "dev.heyari.message",
-      "version": "0.2.8",
-      "engine": ">=0.3",
-      "name": "message",
-      "description": "Send a message to someone through SMS, WhatsApp, Telegram, Signal, Messenger, Slack, Matrix or email. Say who and what, and Ari either sends it or opens the app with your message ready to go.\n",
-      "type": "skill",
-      "license": null,
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "send_message",
-        "contacts",
-        "http",
-        "reply"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.message-0.2.8.tar.gz",
-      "signature": "bundles/dev.heyari.message-0.2.8.tar.gz.sig",
-      "sha256": "c5809573b4f029acfcefc52bbb3d2e0f6b9c2a65476980f77ef68a60e0d6a888",
-      "manifest": "manifests/dev.heyari.message-0.2.8.md",
-      "localizations": {
-        "it": {
-          "name": "message",
-          "display_name": "Messaggi",
-          "description": "Manda un messaggio a qualcuno via SMS, WhatsApp, Telegram, Signal, Messenger, Slack, Matrix o email. Dici a chi e cosa, e Ari lo invia oppure apre l'app con il messaggio già pronto.\n"
-        }
-      },
-      "suggest": {
-        "en": [
-          "send a message",
-          "send a message to {recipient}",
-          "send a message to {recipient} saying {body}",
-          "send {recipient} a message",
-          "send a text to {recipient}",
-          "text {recipient}",
-          "send a whatsapp to {recipient}",
-          "send a whatsapp message to {recipient}"
-        ],
-        "it": [
-          "manda un messaggio",
-          "manda un messaggio a {recipient}",
-          "invia un messaggio a {recipient}",
-          "scrivi un messaggio a {recipient}",
-          "manda un whatsapp a {recipient}",
-          "manda un sms a {recipient}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.message-0.2.8/android/01-query.webp",
-          "screenshots/dev.heyari.message-0.2.8/android/02-reply.webp",
-          "screenshots/dev.heyari.message-0.2.8/android/03-settings.webp"
-        ]
-      },
-      "display_name": "Messages"
-    },
-    {
-      "id": "dev.heyari.homeassistant",
-      "version": "0.3.8",
-      "engine": ">=0.4",
-      "name": "home-assistant",
-      "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [
-        "http",
-        "authorize",
-        "storage_kv"
-      ],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.homeassistant-0.3.8.tar.gz",
-      "signature": "bundles/dev.heyari.homeassistant-0.3.8.tar.gz.sig",
-      "sha256": "2ebdc45b3cb89fea529ecfb663c1dddd4101d5f2376468b6443394c9152000e8",
-      "manifest": "manifests/dev.heyari.homeassistant-0.3.8.md",
-      "localizations": {
-        "it": {
-          "name": "home-assistant",
-          "display_name": "Home Assistant",
-          "description": "Controlla la tua casa intelligente con Home Assistant — accendi e spegni i dispositivi, imposta luminosità o temperatura, avvia le scene, controlla lo stato e chiedi dove si trovano le persone. Usa questa skill per qualsiasi richiesta di domotica o casa intelligente."
-        }
-      },
-      "suggest": {
-        "en": [
-          "turn on the lights",
-          "turn off the lights",
-          "turn on the {room} lights",
-          "turn off the {room} lights",
-          "dim the {room} lights",
-          "open the garage door",
-          "close the garage door",
-          "run the {scene} scene"
-        ],
-        "it": [
-          "accendi le luci",
-          "spegni le luci",
-          "accendi la luce",
-          "spegni la luce",
-          "accendi le luci in {room}",
-          "spegni le luci in {room}",
-          "apri il garage",
-          "avvia la scena {scene}"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.homeassistant-0.3.8/android/01-light-on.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.8/android/02-brightness-control.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.8/android/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.8/android/04-settings.webp"
-        ]
-      },
-      "display_name": "Home Assistant"
-    },
-    {
-      "id": "dev.heyari.coinflip",
-      "version": "0.1.2",
-      "engine": ">=0.1",
-      "name": "coin-flip",
-      "description": "Flips a virtual coin and returns heads or tails. Use when the user asks to flip a coin, toss a coin, or make a random binary choice.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.coinflip-0.1.2.tar.gz",
-      "signature": "bundles/dev.heyari.coinflip-0.1.2.tar.gz.sig",
-      "sha256": "296f91e6bab8a84715f6c6340b5ab4d233c16a010ec81c5eaf8f840871897ff7",
-      "manifest": "manifests/dev.heyari.coinflip-0.1.2.md",
-      "localizations": {
-        "it": {
-          "name": "coin-flip",
-          "display_name": "Testa o croce",
-          "description": "Lancia una moneta virtuale e restituisce testa o croce. Usalo quando l'utente chiede di lanciare una moneta, tirare una moneta o fare una scelta binaria casuale."
-        }
-      },
-      "suggest": {
-        "en": [
-          "flip a coin",
-          "toss a coin",
-          "flip a coin for me",
-          "heads or tails"
-        ],
-        "it": [
-          "lancia una moneta",
-          "lancia una monetina",
-          "tira una moneta",
-          "testa o croce"
-        ]
-      },
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.coinflip-0.1.2/android/01-flip.webp"
-        ]
-      },
-      "display_name": "Coin Flip"
-    },
-    {
       "id": "dev.heyari.navigation",
       "version": "0.2.1",
       "engine": ">=0.3",
@@ -491,146 +133,40 @@
       "display_name": "Navigation"
     },
     {
-      "id": "dev.heyari.counter",
-      "version": "0.1.2",
+      "id": "dev.heyari.githubzen",
+      "version": "0.1.3",
       "engine": ">=0.1",
-      "name": "counter",
-      "description": "Counts how many times you've asked it to count, persisting across calls. Single-digit ASCII counter that wraps from 9 back to 1. Reference WASM skill for the storage_kv host imports.",
+      "name": "github-zen",
+      "description": "Fetches a one-line piece of zen wisdom from the GitHub API. Use to test the WASM http_fetch host import end-to-end. Requires internet access.",
       "type": "skill",
       "license": "MIT",
       "author": "Ari core team",
       "homepage": "https://github.com/ari-digital-assistant/ari-skills",
       "capabilities": [
-        "storage_kv"
+        "http"
       ],
       "languages": [
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.counter-0.1.2.tar.gz",
-      "signature": "bundles/dev.heyari.counter-0.1.2.tar.gz.sig",
-      "sha256": "e1fd0e9a5d3a0148b7fbcd4b1a49d0c8005c5f13861eee143e7185ecb7c399b7",
-      "manifest": "manifests/dev.heyari.counter-0.1.2.md",
+      "bundle": "bundles/dev.heyari.githubzen-0.1.3.tar.gz",
+      "signature": "bundles/dev.heyari.githubzen-0.1.3.tar.gz.sig",
+      "sha256": "7bf4feafc0ac4766639c67181fedbc415137f462b20de2c00132ea0e4758992e",
+      "manifest": "manifests/dev.heyari.githubzen-0.1.3.md",
       "localizations": {
         "it": {
-          "name": "counter",
-          "display_name": "Contatore",
-          "description": "Conta quante volte gli hai chiesto di contare, mantenendo il valore tra una chiamata e l'altra. Contatore ASCII a una cifra che torna da 9 a 1. Skill WASM di riferimento per gli import host storage_kv."
+          "name": "github-zen",
+          "display_name": "GitHub Zen",
+          "description": "Recupera una frase di saggezza zen dall'API di GitHub. Usato per testare l'import host http_fetch end-to-end. Richiede accesso a internet."
         }
       },
       "suggest": {},
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.counter-0.1.2/android/01-count.webp"
+          "screenshots/dev.heyari.githubzen-0.1.3/android/01-response.webp"
         ]
       },
-      "display_name": "Counter"
-    },
-    {
-      "id": "dev.heyari.wasmecho",
-      "version": "0.1.1",
-      "engine": ">=0.1",
-      "name": "wasm-echo",
-      "description": "Tiny WASM smoke-test skill. Returns a fixed greeting from inside its sandboxed module. Use only for testing the WASM loader.",
-      "type": "skill",
-      "license": "MIT",
-      "author": "Ari core team",
-      "homepage": null,
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.wasmecho-0.1.1.tar.gz",
-      "signature": "bundles/dev.heyari.wasmecho-0.1.1.tar.gz.sig",
-      "sha256": "0396362ead389edd9c8c11922ad276ea35413c04e5455cfe7a6f736b98695b89",
-      "manifest": "manifests/dev.heyari.wasmecho-0.1.1.md",
-      "localizations": {
-        "it": {
-          "name": "wasm-echo",
-          "display_name": "Eco WASM",
-          "description": "Minuscola skill WASM di test. Restituisce un saluto fisso dall'interno del suo modulo sandboxed. Usare solo per testare il loader WASM."
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.wasmecho-0.1.1/android/01-test.webp"
-        ]
-      },
-      "display_name": "WASM Echo"
-    },
-    {
-      "id": "dev.heyari.assistant.claude",
-      "version": "0.6.1",
-      "engine": ">=0.1",
-      "name": "claude",
-      "description": "Use Anthropic's Claude to answer general questions. Requires an API key from console.anthropic.com. Your questions are sent to Anthropic's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.claude-0.6.1.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.claude-0.6.1.tar.gz.sig",
-      "sha256": "e5af1bc5aff2ebf6736b2d759159925cc169839d0811e9054e0dee5b11a0796a",
-      "manifest": "manifests/dev.heyari.assistant.claude-0.6.1.md",
-      "localizations": {
-        "it": {
-          "name": "claude",
-          "display_name": "Claude",
-          "description": "Usa Claude di Anthropic per rispondere a domande generali. Richiede una chiave API da console.anthropic.com. Le tue domande vengono inviate ai server di Anthropic.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.claude-0.6.1/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.claude-0.6.1/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.claude-0.6.1/android/03-settings.webp"
-        ]
-      },
-      "display_name": "Claude"
-    },
-    {
-      "id": "dev.heyari.assistant.gemini",
-      "version": "0.6.1",
-      "engine": ">=0.1",
-      "name": "gemini",
-      "description": "Use Google's Gemini to answer general questions. Requires an API key from aistudio.google.com. Your questions are sent to Google's servers.\n",
-      "type": "assistant",
-      "license": "MIT",
-      "author": "Ari Project",
-      "homepage": "https://github.com/ari-digital-assistant/ari",
-      "capabilities": [],
-      "languages": [
-        "en",
-        "it"
-      ],
-      "bundle": "bundles/dev.heyari.assistant.gemini-0.6.1.tar.gz",
-      "signature": "bundles/dev.heyari.assistant.gemini-0.6.1.tar.gz.sig",
-      "sha256": "5e2bf696ee4cd2f180a219d5d8227f776b24bc02329170c1b939959f53ce11d2",
-      "manifest": "manifests/dev.heyari.assistant.gemini-0.6.1.md",
-      "localizations": {
-        "it": {
-          "name": "gemini",
-          "display_name": "Gemini",
-          "description": "Usa Gemini di Google per rispondere a domande generali. Richiede una chiave API da aistudio.google.com. Le tue domande vengono inviate ai server di Google.\n"
-        }
-      },
-      "suggest": {},
-      "screenshots": {
-        "android": [
-          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/01-query.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/02-follow-up.webp",
-          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/03-settings.webp"
-        ]
-      },
-      "display_name": "Gemini"
+      "display_name": "GitHub Zen"
     },
     {
       "id": "dev.heyari.reminder",
@@ -696,6 +232,208 @@
       "display_name": "Reminders"
     },
     {
+      "id": "dev.heyari.message",
+      "version": "0.2.8",
+      "engine": ">=0.3",
+      "name": "message",
+      "description": "Send a message to someone through SMS, WhatsApp, Telegram, Signal, Messenger, Slack, Matrix or email. Say who and what, and Ari either sends it or opens the app with your message ready to go.\n",
+      "type": "skill",
+      "license": null,
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "send_message",
+        "contacts",
+        "http",
+        "reply"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.message-0.2.8.tar.gz",
+      "signature": "bundles/dev.heyari.message-0.2.8.tar.gz.sig",
+      "sha256": "c5809573b4f029acfcefc52bbb3d2e0f6b9c2a65476980f77ef68a60e0d6a888",
+      "manifest": "manifests/dev.heyari.message-0.2.8.md",
+      "localizations": {
+        "it": {
+          "name": "message",
+          "display_name": "Messaggi",
+          "description": "Manda un messaggio a qualcuno via SMS, WhatsApp, Telegram, Signal, Messenger, Slack, Matrix o email. Dici a chi e cosa, e Ari lo invia oppure apre l'app con il messaggio già pronto.\n"
+        }
+      },
+      "suggest": {
+        "en": [
+          "send a message",
+          "send a message to {recipient}",
+          "send a message to {recipient} saying {body}",
+          "send {recipient} a message",
+          "send a text to {recipient}",
+          "text {recipient}",
+          "send a whatsapp to {recipient}",
+          "send a whatsapp message to {recipient}"
+        ],
+        "it": [
+          "manda un messaggio",
+          "manda un messaggio a {recipient}",
+          "invia un messaggio a {recipient}",
+          "scrivi un messaggio a {recipient}",
+          "manda un whatsapp a {recipient}",
+          "manda un sms a {recipient}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.message-0.2.8/android/01-query.webp",
+          "screenshots/dev.heyari.message-0.2.8/android/02-reply.webp",
+          "screenshots/dev.heyari.message-0.2.8/android/03-settings.webp"
+        ]
+      },
+      "display_name": "Messages"
+    },
+    {
+      "id": "dev.heyari.assistant.gemini",
+      "version": "0.6.1",
+      "engine": ">=0.1",
+      "name": "gemini",
+      "description": "Use Google's Gemini to answer general questions. Requires an API key from aistudio.google.com. Your questions are sent to Google's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.gemini-0.6.1.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.gemini-0.6.1.tar.gz.sig",
+      "sha256": "5e2bf696ee4cd2f180a219d5d8227f776b24bc02329170c1b939959f53ce11d2",
+      "manifest": "manifests/dev.heyari.assistant.gemini-0.6.1.md",
+      "localizations": {
+        "it": {
+          "name": "gemini",
+          "display_name": "Gemini",
+          "description": "Usa Gemini di Google per rispondere a domande generali. Richiede una chiave API da aistudio.google.com. Le tue domande vengono inviate ai server di Google.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.gemini-0.6.1/android/03-settings.webp"
+        ]
+      },
+      "display_name": "Gemini"
+    },
+    {
+      "id": "dev.heyari.assistant.claude",
+      "version": "0.6.1",
+      "engine": ">=0.1",
+      "name": "claude",
+      "description": "Use Anthropic's Claude to answer general questions. Requires an API key from console.anthropic.com. Your questions are sent to Anthropic's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.claude-0.6.1.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.claude-0.6.1.tar.gz.sig",
+      "sha256": "e5af1bc5aff2ebf6736b2d759159925cc169839d0811e9054e0dee5b11a0796a",
+      "manifest": "manifests/dev.heyari.assistant.claude-0.6.1.md",
+      "localizations": {
+        "it": {
+          "name": "claude",
+          "display_name": "Claude",
+          "description": "Usa Claude di Anthropic per rispondere a domande generali. Richiede una chiave API da console.anthropic.com. Le tue domande vengono inviate ai server di Anthropic.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.claude-0.6.1/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.1/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.claude-0.6.1/android/03-settings.webp"
+        ]
+      },
+      "display_name": "Claude"
+    },
+    {
+      "id": "dev.heyari.wasmecho",
+      "version": "0.1.1",
+      "engine": ">=0.1",
+      "name": "wasm-echo",
+      "description": "Tiny WASM smoke-test skill. Returns a fixed greeting from inside its sandboxed module. Use only for testing the WASM loader.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": null,
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.wasmecho-0.1.1.tar.gz",
+      "signature": "bundles/dev.heyari.wasmecho-0.1.1.tar.gz.sig",
+      "sha256": "0396362ead389edd9c8c11922ad276ea35413c04e5455cfe7a6f736b98695b89",
+      "manifest": "manifests/dev.heyari.wasmecho-0.1.1.md",
+      "localizations": {
+        "it": {
+          "name": "wasm-echo",
+          "display_name": "Eco WASM",
+          "description": "Minuscola skill WASM di test. Restituisce un saluto fisso dall'interno del suo modulo sandboxed. Usare solo per testare il loader WASM."
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.wasmecho-0.1.1/android/01-test.webp"
+        ]
+      },
+      "display_name": "WASM Echo"
+    },
+    {
+      "id": "dev.heyari.assistant.chatgpt",
+      "version": "0.6.1",
+      "engine": ">=0.1",
+      "name": "chatgpt",
+      "description": "Use OpenAI's ChatGPT to answer general questions. Requires an API key from platform.openai.com. Your questions are sent to OpenAI's servers.\n",
+      "type": "assistant",
+      "license": "MIT",
+      "author": "Ari Project",
+      "homepage": "https://github.com/ari-digital-assistant/ari",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.assistant.chatgpt-0.6.1.tar.gz",
+      "signature": "bundles/dev.heyari.assistant.chatgpt-0.6.1.tar.gz.sig",
+      "sha256": "28efdc9f5f11d32e9db245203bef892c69fa0da79e93658779c20c04e5054127",
+      "manifest": "manifests/dev.heyari.assistant.chatgpt-0.6.1.md",
+      "localizations": {
+        "it": {
+          "name": "chatgpt",
+          "display_name": "ChatGPT",
+          "description": "Usa ChatGPT di OpenAI per rispondere a domande generali. Richiede una chiave API da platform.openai.com. Le tue domande vengono inviate ai server di OpenAI.\n"
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/01-query.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/02-follow-up.webp",
+          "screenshots/dev.heyari.assistant.chatgpt-0.6.1/android/03-settings.webp"
+        ]
+      },
+      "display_name": "ChatGPT"
+    },
+    {
       "id": "dev.heyari.alarm",
       "version": "0.1.4",
       "engine": ">=0.3",
@@ -749,6 +487,268 @@
         ]
       },
       "display_name": "Alarms"
+    },
+    {
+      "id": "dev.heyari.counter",
+      "version": "0.1.2",
+      "engine": ">=0.1",
+      "name": "counter",
+      "description": "Counts how many times you've asked it to count, persisting across calls. Single-digit ASCII counter that wraps from 9 back to 1. Reference WASM skill for the storage_kv host imports.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "storage_kv"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.counter-0.1.2.tar.gz",
+      "signature": "bundles/dev.heyari.counter-0.1.2.tar.gz.sig",
+      "sha256": "e1fd0e9a5d3a0148b7fbcd4b1a49d0c8005c5f13861eee143e7185ecb7c399b7",
+      "manifest": "manifests/dev.heyari.counter-0.1.2.md",
+      "localizations": {
+        "it": {
+          "name": "counter",
+          "display_name": "Contatore",
+          "description": "Conta quante volte gli hai chiesto di contare, mantenendo il valore tra una chiamata e l'altra. Contatore ASCII a una cifra che torna da 9 a 1. Skill WASM di riferimento per gli import host storage_kv."
+        }
+      },
+      "suggest": {},
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.counter-0.1.2/android/01-count.webp"
+        ]
+      },
+      "display_name": "Counter"
+    },
+    {
+      "id": "dev.heyari.music",
+      "version": "0.3.3",
+      "engine": ">=0.6",
+      "name": "music",
+      "description": "Plays music by name in a music app, optionally on a named service.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": null,
+      "capabilities": [
+        "media_control",
+        "media_services",
+        "storage_kv",
+        "http",
+        "authorize"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.music-0.3.3.tar.gz",
+      "signature": "bundles/dev.heyari.music-0.3.3.tar.gz.sig",
+      "sha256": "595f1354430cf48bf8e10c7b4ada612753cc59905fc9caae58a1dc957d7976c5",
+      "manifest": "manifests/dev.heyari.music-0.3.3.md",
+      "localizations": {
+        "it": {
+          "name": "music",
+          "display_name": "Musica",
+          "description": "Riproduce musica per nome in un'app musicale, facoltativamente su un servizio specificato."
+        }
+      },
+      "suggest": {
+        "en": [
+          "play some music",
+          "play music",
+          "put on some music",
+          "play some {artist}",
+          "play {song} by {artist}",
+          "play {song} on {service}",
+          "play the song {song}",
+          "play the album {album}"
+        ],
+        "it": [
+          "metti un po' di musica",
+          "metti della musica",
+          "fai partire la musica",
+          "riproduci {song}",
+          "metti su {artist}",
+          "voglio ascoltare {artist}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.music-0.3.3/android/01-song-request.webp",
+          "screenshots/dev.heyari.music-0.3.3/android/02-transport-control.webp",
+          "screenshots/dev.heyari.music-0.3.3/android/03-playing-result.webp",
+          "screenshots/dev.heyari.music-0.3.3/android/04-settings.webp"
+        ]
+      },
+      "display_name": "Music"
+    },
+    {
+      "id": "dev.heyari.homeassistant",
+      "version": "0.3.8",
+      "engine": ">=0.4",
+      "name": "home-assistant",
+      "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "http",
+        "authorize",
+        "storage_kv"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.homeassistant-0.3.8.tar.gz",
+      "signature": "bundles/dev.heyari.homeassistant-0.3.8.tar.gz.sig",
+      "sha256": "2ebdc45b3cb89fea529ecfb663c1dddd4101d5f2376468b6443394c9152000e8",
+      "manifest": "manifests/dev.heyari.homeassistant-0.3.8.md",
+      "localizations": {
+        "it": {
+          "name": "home-assistant",
+          "display_name": "Home Assistant",
+          "description": "Controlla la tua casa intelligente con Home Assistant — accendi e spegni i dispositivi, imposta luminosità o temperatura, avvia le scene, controlla lo stato e chiedi dove si trovano le persone. Usa questa skill per qualsiasi richiesta di domotica o casa intelligente."
+        }
+      },
+      "suggest": {
+        "en": [
+          "turn on the lights",
+          "turn off the lights",
+          "turn on the {room} lights",
+          "turn off the {room} lights",
+          "dim the {room} lights",
+          "open the garage door",
+          "close the garage door",
+          "run the {scene} scene"
+        ],
+        "it": [
+          "accendi le luci",
+          "spegni le luci",
+          "accendi la luce",
+          "spegni la luce",
+          "accendi le luci in {room}",
+          "spegni le luci in {room}",
+          "apri il garage",
+          "avvia la scena {scene}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.homeassistant-0.3.8/android/01-light-on.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.8/android/02-brightness-control.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.8/android/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.8/android/04-settings.webp"
+        ]
+      },
+      "display_name": "Home Assistant"
+    },
+    {
+      "id": "dev.heyari.timer",
+      "version": "0.2.6",
+      "engine": ">=0.3",
+      "name": "timer",
+      "description": "Sets, queries, and cancels named timers. Supports natural phrasing like \"set a pasta timer for 8 minutes\" or \"set a 4 minute pasta timer\". Handles multiple simultaneous timers.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [
+        "storage_kv",
+        "critical_alert"
+      ],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.timer-0.2.6.tar.gz",
+      "signature": "bundles/dev.heyari.timer-0.2.6.tar.gz.sig",
+      "sha256": "fb302d6d158376d7b441db91e30582bf64487f4a987059f827e4b4d761872cdf",
+      "manifest": "manifests/dev.heyari.timer-0.2.6.md",
+      "localizations": {
+        "it": {
+          "name": "timer",
+          "display_name": "Timer",
+          "description": "Imposta, interroga e annulla timer con nome. Supporta frasi naturali come \"imposta un timer per la pasta di 8 minuti\". Gestisce più timer contemporaneamente."
+        }
+      },
+      "suggest": {
+        "en": [
+          "set a timer",
+          "set a timer for {duration}",
+          "set a {duration} timer",
+          "start a timer for {duration}",
+          "start a {duration} timer",
+          "timer for {duration}"
+        ],
+        "it": [
+          "imposta un timer",
+          "imposta un timer di {duration}",
+          "imposta un timer per {duration}",
+          "avvia un timer di {duration}",
+          "metti un timer di {duration}"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.timer-0.2.6/android/01-timer.webp",
+          "screenshots/dev.heyari.timer-0.2.6/android/02-timer-ringing.webp",
+          "screenshots/dev.heyari.timer-0.2.6/android/03-multiple-timers.webp"
+        ]
+      },
+      "display_name": "Timers"
+    },
+    {
+      "id": "dev.heyari.coinflip",
+      "version": "0.1.2",
+      "engine": ">=0.1",
+      "name": "coin-flip",
+      "description": "Flips a virtual coin and returns heads or tails. Use when the user asks to flip a coin, toss a coin, or make a random binary choice.",
+      "type": "skill",
+      "license": "MIT",
+      "author": "Ari core team",
+      "homepage": "https://github.com/ari-digital-assistant/ari-skills",
+      "capabilities": [],
+      "languages": [
+        "en",
+        "it"
+      ],
+      "bundle": "bundles/dev.heyari.coinflip-0.1.2.tar.gz",
+      "signature": "bundles/dev.heyari.coinflip-0.1.2.tar.gz.sig",
+      "sha256": "296f91e6bab8a84715f6c6340b5ab4d233c16a010ec81c5eaf8f840871897ff7",
+      "manifest": "manifests/dev.heyari.coinflip-0.1.2.md",
+      "localizations": {
+        "it": {
+          "name": "coin-flip",
+          "display_name": "Testa o croce",
+          "description": "Lancia una moneta virtuale e restituisce testa o croce. Usalo quando l'utente chiede di lanciare una moneta, tirare una moneta o fare una scelta binaria casuale."
+        }
+      },
+      "suggest": {
+        "en": [
+          "flip a coin",
+          "toss a coin",
+          "flip a coin for me",
+          "heads or tails"
+        ],
+        "it": [
+          "lancia una moneta",
+          "lancia una monetina",
+          "tira una moneta",
+          "testa o croce"
+        ]
+      },
+      "screenshots": {
+        "android": [
+          "screenshots/dev.heyari.coinflip-0.1.2/android/01-flip.webp"
+        ]
+      },
+      "display_name": "Coin Flip"
     }
   ]
 }
