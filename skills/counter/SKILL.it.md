@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.counter
-    version: "0.1.2"
+    version: "0.1.3"
     display_name: "Contatore"
     starter: "conta"
     author: Ari core team

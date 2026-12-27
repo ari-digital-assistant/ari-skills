@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.coinflip
-    version: "0.1.2"
+    version: "0.1.3"
     display_name: "Testa o croce"
     starter: "testa o croce"
     author: Ari core team

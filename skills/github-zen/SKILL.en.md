@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.githubzen
-    version: "0.1.3"
+    version: "0.1.4"
     display_name: "GitHub Zen"
     starter: "give me some github zen"
     author: Ari core team

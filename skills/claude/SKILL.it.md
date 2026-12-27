@@ -6,7 +6,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.assistant.claude
-    version: "0.6.1"
+    version: "0.6.2"
     display_name: "Claude"
     type: assistant
     author: Ari Project

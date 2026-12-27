@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.weather
-    version: "0.2.4"
+    version: "0.2.5"
     display_name: "Meteo"
     starter: "che tempo fa"
     author: Ari core team

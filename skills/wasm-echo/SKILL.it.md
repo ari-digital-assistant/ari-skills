@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.wasmecho
-    version: "0.1.1"
+    version: "0.1.2"
     display_name: "Eco WASM"
     starter: "prova wasm echo"
     author: Ari core team

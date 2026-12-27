@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.8"
+    version: "0.3.9"
     display_name: "Home Assistant"
     starter: "è tutto spento in casa"
     author: Ari core team
