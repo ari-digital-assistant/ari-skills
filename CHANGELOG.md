@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Linux screenshots for every skill that runs on Ari for Linux (all but message), under
+  `screenshots/linux/`, so it shows its own instead of the phone's. Patch bumps: alarm
+  0.1.5, chatgpt 0.6.2, claude 0.6.2, coin-flip 0.1.3, counter 0.1.3, gemini 0.6.2,
+  github-zen 0.1.4, home-assistant 0.3.9, music 0.3.4, navigation 0.2.2, reminder 0.5.4,
+  timer 0.2.7, wasm-echo 0.1.2, weather 0.2.5.
 - `index.json` carries each skill's `engine` range, so Ari can leave out a skill it
   can't run without downloading it
   ([ari-android#59](https://github.com/ari-digital-assistant/ari-android/issues/59)).
@@ -72,6 +77,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   chat. It counted on the homeserver refusing such a message, and Synapse stores it
   instead, so the skill now reads the room's encryption state before every send and
   says the chat is encrypted when it is.
+- alarm 0.1.5: each "Alarm set" card keeps its own time. They all had the same id, and a
+  card whose id is already on screen replaces the one there, so setting a second alarm
+  changed the first one's card. The alarms themselves were always right.
+- weather 0.2.5: each place's cards stay its own. Asking about London and then Paris
+  turned London's card into Paris. Asking about the same place again still updates its
+  card.
+- home-assistant 0.3.9: the conversation agent list loads when the skill is set up with a
+  long-lived access token. The list's query brings no token, so the skill answered
+  "isn't set up yet"; it now uses the saved one.
 - music 0.3.3 asks for engine `">=0.6"`, the first skill API with the
   `media_service_details` import it calls, so an Ari without it no longer offers an
   update that can only fail
