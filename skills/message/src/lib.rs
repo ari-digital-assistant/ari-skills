@@ -148,9 +148,10 @@ fn dispatch(input: &str) -> String {
         .unwrap_or_else(|| setting("default_service", DEFAULT_SERVICE));
 
     let Some(body) = req.body else {
-        return action::ask_json(
+        return ask_to_send(
             &t("ask.body"),
             &action::pack_context("body", &req.recipient, "", &service, ""),
+            &service,
         );
     };
 
@@ -404,7 +405,7 @@ fn act(recipient: &str, recipient_id: Option<&str>, service: &str, body: &str) -
                 action::send_json(recipient, recipient_id, service, body)
             }
         }
-        Plan::Confirm => action::ask_json(
+        Plan::Confirm => ask_to_send(
             &t_args("send.confirm", &[("recipient", recipient), ("body", body)]),
             &action::pack_context(
                 "confirm",
@@ -413,7 +414,19 @@ fn act(recipient: &str, recipient_id: Option<&str>, service: &str, body: &str) -
                 service,
                 body,
             ),
+            service,
         ),
+    }
+}
+
+/// Ask on the way to sending by `service`. What the skill sends itself goes
+/// from any device, so there's nothing to check first.
+#[cfg(target_arch = "wasm32")]
+fn ask_to_send(speak: &str, context: &str, service: &str) -> String {
+    if transport::is_self_sent(service) {
+        action::ask_json(speak, context)
+    } else {
+        action::ask_to_send_json(speak, context, service)
     }
 }
 

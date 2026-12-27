@@ -434,6 +434,16 @@ pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
 whatever state you need in it. This is the whole multi-turn mechanism; there
 is no session object.
 
+If the answer leads to sending a message, name its service in `sends_by`:
+
+```json
+"await_reply": { "context": "…", "sends_by": "sms" }
+```
+
+On a computer with no phone paired, Ari then says the message needs one instead
+of asking. Leave it out for a message your skill sends itself. Engines that
+don't know the field ignore it.
+
 On a voice frontend the microphone re-arms automatically after the question,
 so the user can just answer. Make sure you `speak` the question — a silent
 `await_reply` leaves the user staring at a live mic with no idea why.

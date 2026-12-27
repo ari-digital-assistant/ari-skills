@@ -82,6 +82,17 @@ pub fn ask_json(speak: &str, context: &str) -> String {
     .to_string()
 }
 
+/// Ask a question that ends in a message by `service`. On a device that can't
+/// send by it, a computer with no phone paired, Ari says so and doesn't ask.
+pub fn ask_to_send_json(speak: &str, context: &str, service: &str) -> String {
+    serde_json::json!({
+        "v": 1,
+        "speak": speak,
+        "await_reply": { "context": context, "sends_by": service },
+    })
+    .to_string()
+}
+
 /// Not a message after all: "tell me a joke" reaches the skill through its
 /// "tell {recipient} {body}" phrase. The engine passes it on to whatever
 /// answers next. Where it can't, it says `speak`.
@@ -199,6 +210,20 @@ mod tests {
         assert!(
             v.get("message").is_none(),
             "a question must not also hand off a half-formed message",
+        );
+    }
+
+    #[test]
+    fn a_question_before_sending_names_the_service() {
+        let v: serde_json::Value =
+            serde_json::from_str(&ask_to_send_json("Want me to send it?", "ctx", "sms")).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({
+                "v": 1,
+                "speak": "Want me to send it?",
+                "await_reply": { "context": "ctx", "sends_by": "sms" },
+            })
         );
     }
 
