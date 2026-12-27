@@ -73,6 +73,15 @@ fn hourly_window(f: &Forecast, when: When) -> Option<(&str, u8)> {
     Some((&f.daily[idx].date, from))
 }
 
+/// The id of the `kind` of card for `place`. A card with an id already on
+/// screen replaces the one there, so each place gets its own.
+fn card_id(kind: &str, place: &Option<String>) -> String {
+    match place {
+        Some(place) => alloc::format!("{kind}:{place}"),
+        None => kind.into(),
+    }
+}
+
 /// Current-conditions stat card: current temp leads, condition as caption,
 /// feels-like pill, wind/humidity metrics, condition background, attribution.
 fn current_card(f: &Forecast, place: &Option<String>, sys: System, l: &dyn L10n) -> p::Card {
@@ -97,7 +106,7 @@ fn current_card(f: &Forecast, place: &Option<String>, sys: System, l: &dyn L10n)
         stat = stat.metric(p::IconText::new(l.t("card.metric_humidity", &[("pct", &l.num(h))]))
             .icon(p::Asset::new("ui/droplet.webp")));
     }
-    p::Card::new("weather_current").title(title).icon(p::Asset::new("ui/pin.webp")).stat(stat)
+    p::Card::new(card_id("weather_current", place)).title(title).icon(p::Asset::new("ui/pin.webp")).stat(stat)
 }
 
 /// Multi-day list card: summary chip (week hi/lo + dominant condition) + one
@@ -128,7 +137,7 @@ fn forecast_card(f: &Forecast, place: &Option<String>, sys: System, l: &dyn L10n
         list = list.row(row);
     }
     list = list.footer(p::IconText::new(ATTRIBUTION).icon(p::Asset::new("ui/shield.webp")));
-    p::Card::new("weather_forecast").title(title).subtitle(subtitle).list(list)
+    p::Card::new(card_id("weather_forecast", place)).title(title).subtitle(subtitle).list(list)
 }
 
 /// "Today's high is 18, with a low of 9." Omitted when the provider sent no
@@ -462,6 +471,20 @@ mod tests {
             spoken(&env),
             spoken(&build(&with_daily(), When::Now, Facet::None, System::Metric, "en", &Fakes)),
         );
+    }
+
+    #[test]
+    fn each_place_has_cards_of_its_own() {
+        let id = |place: Option<&str>, when: When| {
+            let mut f = with_daily();
+            f.place_label = place.map(String::from);
+            let env = build(&f, when, Facet::None, System::Metric, "en", &Fakes);
+            let env: serde_json::Value = serde_json::from_str(&env).unwrap();
+            env["cards"][0]["id"].as_str().unwrap().to_string()
+        };
+        assert_eq!(id(Some("Paris, France"), When::Now), "weather_current:Paris, France");
+        assert_eq!(id(Some("Paris, France"), When::ThisWeek), "weather_forecast:Paris, France");
+        assert_eq!(id(None, When::Now), "weather_current");
     }
 
     #[test]
