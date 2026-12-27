@@ -1,6 +1,10 @@
 {
   "ask.body": "Cosa vuoi dire?",
   "ask.which": "Ho trovato più di un {recipient}: {names}. Quale?",
+  "ask.address": "Non ho un indirizzo email per {recipient}. Qual è?",
+  "ask.address_again": "Non sembra un indirizzo email. Qual è quello di {recipient}?",
+  "addresses.forgotten": "Indirizzi dimenticati.",
+  "addresses.not_forgotten": "Non sono riuscito a dimenticarli. Riprova.",
   "send.confirm": "Il messaggio per {recipient} dice: {body}. Lo mando?",
   "send.done": "Messaggio inviato a {recipient}.",
   "send.cancelled": "Va bene, non lo mando.",

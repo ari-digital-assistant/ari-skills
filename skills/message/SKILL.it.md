@@ -12,7 +12,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.10"
+    version: "0.2.11"
     display_name: "Messaggi"
     starter: "scrivi alla mamma che arrivo"
     type: skill
@@ -21,7 +21,7 @@ metadata:
     license: MIT
     engine: ">=0.3"
     languages: [en, it]
-    capabilities: [send_message, contacts, http, reply]
+    capabilities: [send_message, contacts, http, reply, storage_kv]
     specificity: high
     matching:
       # `custom_score` è attivo, quindi il motore chiama la export `score`
@@ -84,6 +84,19 @@ metadata:
             label: Matrix
           - value: email
             label: Email
+      - key: remember_addresses
+        label: Ricorda gli indirizzi
+        type: select
+        default: never
+        help_text: "Conserva gli indirizzi email che scrivi ad Ari, per la prossima volta."
+        options:
+          - value: never
+            label: "No"
+          - value: always
+            label: "Sì"
+      - key: forget_addresses
+        label: Dimentica gli indirizzi
+        type: action
     # Il testo degli esempi è POST-NORMALIZZAZIONE: minuscolo, con le
     # elisioni sostituite da uno spazio ("di'" → "di", "l'incontro" →
     # "l incontro"). Gli accenti sopravvivono alla normalizzazione e vanno
@@ -470,6 +483,18 @@ inviare**.
 **Quando Ari lo prepara**, non chiede niente — stai per guardare il
 messaggio e premere invia, e quel tocco è la conferma.
 
+## Email
+
+`manda una mail a gail ricordati del latte` apre la tua app di posta con
+l'indirizzo di Gail e il testo già inseriti. Ari cerca l'indirizzo nei tuoi
+contatti, e te lo chiede quando non c'è. Puoi anche darlo nella richiesta,
+scritto (`gail@example.com`) o a voce (`gail chiocciola example punto com`).
+
+Attiva **Ricorda gli indirizzi** e Ari conserva quelli che gli scrivi, e la
+prossima volta parte da lì. Non conserva quelli ricavati dalla voce, perché i
+nomi vengono spesso fraintesi: controllali nell'app di posta. **Dimentica gli
+indirizzi** li cancella tutti.
+
 ## Matrix
 
 Matrix è l'unico servizio che Ari gestisce completamente da solo: non si
@@ -499,3 +524,7 @@ con la tua rubrica, quindi non c'è modo di capire chi sia "Gail" lì.
 
 Il messaggio va all'app che hai scelto, sul tuo dispositivo. Ari non ne
 tiene copia e non manda niente altrove.
+
+Con **Ricorda gli indirizzi** attivo, i nomi e gli indirizzi email che scrivi
+ad Ari restano sul tuo dispositivo finché non premi **Dimentica gli
+indirizzi** o rimuovi la skill.

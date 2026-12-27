@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- message 0.2.11: email asks for an address your contacts don't have, instead of giving
+  up. Remember addresses, off until you turn it on, keeps the ones you type for next
+  time, and Forget addresses clears them. An address can also go in the request: "email
+  gail@example.com …".
 - Linux screenshots for every skill that runs on Ari for Linux (all but message), under
   `screenshots/linux/`, so it shows its own instead of the phone's. Patch bumps: alarm
   0.1.5, chatgpt 0.6.2, claude 0.6.2, coin-flip 0.1.3, counter 0.1.3, gemini 0.6.2,
@@ -73,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- message 0.2.11: "send Gail an email", "a text" or "a WhatsApp" goes by the service you
+  named. It went by the one set under Send messages with.
 - message 0.2.10 sends on Matrix, Slack and Messenger once Ari may see your contacts. It
   looked the person up in the address book, which has no entry for those three, and
   answered "Gail isn't on slack." They go by the name you say, as they do without
