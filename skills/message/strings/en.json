@@ -1,6 +1,10 @@
 {
   "ask.body": "What do you want to say?",
   "ask.which": "I found more than one {recipient}: {names}. Which one?",
+  "ask.address": "I don't have an email address for {recipient}. What is it?",
+  "ask.address_again": "That doesn't look like an email address. What is {recipient}'s?",
+  "addresses.forgotten": "Addresses forgotten.",
+  "addresses.not_forgotten": "I couldn't forget them. Try again.",
   "send.confirm": "Your message to {recipient} says: {body}. Want me to send it?",
   "send.done": "Sent your message to {recipient}.",
   "send.cancelled": "OK, I won't send it.",

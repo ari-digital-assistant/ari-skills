@@ -27,6 +27,7 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 mod action;
+mod email;
 mod matrix;
 mod parse;
 mod transport;
@@ -49,6 +50,11 @@ const IN_CONTACTS: &[&str] = &["sms", "email", "whatsapp", "telegram", "signal"]
 /// what Siri and Google do; the setting exists because SMS is near-dead in
 /// much of Europe and normal in the US.
 const DEFAULT_SERVICE: &str = "sms";
+
+/// Where the addresses the user has given are kept, as JSON pairs of name
+/// and address.
+#[cfg(target_arch = "wasm32")]
+const REMEMBERED: &str = "email_addresses";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Plan {
@@ -90,6 +96,25 @@ pub extern "C" fn execute(ptr: i32, len: i32) -> i64 {
 }
 
 #[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn settings_action(ptr: i32, len: i32) -> i64 {
+    use ari::settings::{parse_action_input, SettingsResult};
+
+    let input = unsafe { ari::input(ptr, len) };
+    let result = match parse_action_input(input) {
+        Some(a) if a.action == "forget_addresses" => {
+            if ari::storage_set(REMEMBERED, "[]") {
+                SettingsResult::validated(&t("addresses.forgotten"))
+            } else {
+                SettingsResult::error(&t("addresses.not_forgotten"))
+            }
+        }
+        _ => SettingsResult::error("unknown action"),
+    };
+    ari::respond_action(&result.to_json())
+}
+
+#[cfg(target_arch = "wasm32")]
 fn dispatch(input: &str) -> String {
     if let Some(reply) = ari::parse_reply(input) {
         return handle_reply(&reply.context, &reply.text);
@@ -99,15 +124,17 @@ fn dispatch(input: &str) -> String {
     // actually said. Falling back to the normalised text keeps the skill
     // working on a host that predates `raw_input`, just less prettily.
     let raw = ari::raw_input().unwrap_or(input);
+    let remembered = remembered();
     // The address book decides where the name ends: "tell gail marie i'll be
     // late" can only be split by something that knows Gail Marie is one
     // person. `score()` deliberately does none of this.
     // The host's search is loose (it finds "Abigail" for "gail"), so a name
     // only counts here when it is a contact's name word for word.
     let Some(req) = parse::parse_with(input, raw, |name| {
-        ari::contacts_lookup(name)
-            .iter()
-            .any(|contact| parse::names_contact(name, &contact.display_name))
+        email::remembered_as(name, &remembered).is_some()
+            || ari::contacts_lookup(name)
+                .iter()
+                .any(|contact| parse::names_contact(name, &contact.display_name))
     }) else {
         return action::decline_json(&t("error.not_understood"));
     };
@@ -229,6 +256,9 @@ fn resolve_and_act(recipient: &str, service: &str, body: &str) -> String {
     if !in_contacts(service) {
         return act(recipient, None, service, body);
     }
+    if service == "email" {
+        return resolve_email(recipient, body);
+    }
     if !ari::contacts_permission_granted() {
         // Not the same as "nobody by that name", and it must not sound like
         // it — the user can fix this one.
@@ -283,6 +313,70 @@ fn resolve_and_act(recipient: &str, service: &str, body: &str) -> String {
             )
         }
     }
+}
+
+/// Email is the one service whose address the user may well know, so where
+/// the others give up, this asks.
+#[cfg(target_arch = "wasm32")]
+fn resolve_email(recipient: &str, body: &str) -> String {
+    if let Some(address) = email::address(recipient) {
+        return act(&address, Some(&address), "email", body);
+    }
+    let remembered = remembered();
+    if let Some((name, address)) = email::remembered_as(recipient, &remembered) {
+        return act(name, Some(address), "email", body);
+    }
+    let contacts = if ari::contacts_permission_granted() {
+        ari::contacts_lookup(recipient)
+    } else {
+        Vec::new()
+    };
+    let reachable = contacts
+        .iter()
+        .filter_map(|c| Some((c.display_name.clone(), channel_for(c, "email")?.to_string())))
+        .collect();
+    match email::people(recipient, &remembered, reachable).as_slice() {
+        [] => {
+            let who = match contacts.as_slice() {
+                [c] if parse::names_contact(recipient, &c.display_name) => &c.display_name,
+                _ => recipient,
+            };
+            ask_address("ask.address", who, body)
+        }
+        [(name, address)] => act(name, Some(address), "email", body),
+        several => {
+            let names = several.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>().join(", ");
+            action::ask_json(
+                &t_args("ask.which", &[("recipient", recipient), ("names", &names)]),
+                &action::pack_context("which", recipient, "", "email", body),
+            )
+        }
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+fn ask_address(question: &str, recipient: &str, body: &str) -> String {
+    action::ask_json(
+        &t_args(question, &[("recipient", recipient)]),
+        &action::pack_context("address", recipient, "", "email", body),
+    )
+}
+
+/// The addresses the user has given, or none unless they've asked for them
+/// to be remembered.
+#[cfg(target_arch = "wasm32")]
+fn remembered() -> Vec<email::Person> {
+    if !remembers() {
+        return Vec::new();
+    }
+    ari::storage_get(REMEMBERED)
+        .and_then(|list| serde_json::from_str(list).ok())
+        .unwrap_or_default()
+}
+
+#[cfg(target_arch = "wasm32")]
+fn remembers() -> bool {
+    setting("remember_addresses", "never") == "always"
 }
 
 fn in_contacts(service: &str) -> bool {
@@ -345,6 +439,23 @@ fn handle_reply(context: &str, text: &str) -> String {
         // resolution again against what they just said rather than trying to
         // index into a list they can't see.
         "which" => resolve_and_act(text.trim(), &service, &body),
+        "address" => {
+            let raw = ari::raw_input().unwrap_or(text);
+            let Some(address) = email::address(raw) else {
+                return ask_address("ask.address_again", &recipient, &body);
+            };
+            // Speech recognition misspells names too often to keep what it
+            // heard. The mail app shows it, to put right there.
+            if remembers() && email::typed(raw).is_some() {
+                let list = email::remember(remembered(), &recipient, &address);
+                let saved = serde_json::to_string(&list)
+                    .is_ok_and(|list| ari::storage_set(REMEMBERED, &list));
+                if !saved {
+                    ari::log(ari::LogLevel::Warn, "couldn't remember an address");
+                }
+            }
+            act(&recipient, Some(&address), &service, &body)
+        }
         "replyconfirm" => {
             if is_yes(text) {
                 action::reply_json(Some(recipient.as_str()).filter(|s| !s.is_empty()), &body)

@@ -226,6 +226,7 @@ pub fn parse_with(
     let (raw, _) = strip_trailing_service(raw.trim());
     let raw = raw.as_str();
     let norm = norm.as_str();
+    let is_contact = |name: &str| is_contact(name) || is_address(name, raw);
 
     // "reply to gail on my way" / "reply on my way". A bare reply names
     // nobody and means the newest live thread — the driving case, and the
@@ -270,10 +271,17 @@ pub fn parse_with(
 
     // "send gail a message saying i am late" — recipient is in the middle.
     if let Some(rest) = norm.strip_prefix("send ") {
-        for mid in [" a message", " a text", " an sms", " a whatsapp", " an email"] {
+        for (mid, service) in [
+            (" a message", None),
+            (" a text", Some("sms")),
+            (" an sms", Some("sms")),
+            (" a whatsapp", Some("whatsapp")),
+            (" an email", Some("email")),
+        ] {
             if let Some((recipient, tail)) = split_once_str(rest, mid) {
                 let anchor = mid.rsplit(' ').next().unwrap_or(mid);
-                return build(recipient, tail, anchor, service_from_suffix, raw, 0.95);
+                let service = service_from_suffix.or(service.map(str::to_string));
+                return build(recipient, tail, anchor, service, raw, 0.95);
             }
         }
     }
@@ -552,6 +560,13 @@ pub fn names_contact(name: &str, display_name: &str) -> bool {
     let contact = words(display_name);
     let said = words(name);
     !said.is_empty() && said.iter().all(|w| contact.contains(w))
+}
+
+/// Whether `candidate` is an email address the user typed: normalising
+/// splits "gail@example.com" into two words.
+fn is_address(candidate: &str, raw: &str) -> bool {
+    let letters = alnum_lower(candidate);
+    raw.split_whitespace().any(|token| token.contains('@') && alnum_lower(token) == letters)
 }
 
 fn spans_whole_words(candidate: &str, raw: &str) -> bool {
@@ -900,6 +915,34 @@ mod tests {
         assert_eq!(r.recipient, "O'Brien");
         let r = p("Tell Anne-Marie hello", "tell anne-marie hello").unwrap();
         assert_eq!(r.recipient, "Anne-Marie");
+    }
+
+    #[test]
+    fn send_someone_a_thing_names_its_service() {
+        for (raw, service) in [
+            ("send gail an email saying hello", Some("email")),
+            ("send gail a text saying hello", Some("sms")),
+            ("send gail an sms saying hello", Some("sms")),
+            ("send gail a whatsapp saying hello", Some("whatsapp")),
+            ("send gail a message saying hello", None),
+            ("send gail a message saying hello on signal", Some("signal")),
+        ] {
+            assert_eq!(p(raw, raw).unwrap().service.as_deref(), service, "{raw}");
+        }
+    }
+
+    #[test]
+    fn a_typed_address_is_the_recipient_whole() {
+        for (raw, normalized) in [
+            ("Email gail@example.com The invoice is attached", "email gail example.com the invoice is attached"),
+            ("Send an email to gail@example.com saying The invoice is attached", "send an email to gail example.com saying the invoice is attached"),
+            ("Send gail@example.com an email saying The invoice is attached", "send gail example.com an email saying the invoice is attached"),
+        ] {
+            let r = p(raw, normalized).unwrap();
+            assert_eq!(r.recipient, "gail@example.com", "{raw}");
+            assert_eq!(r.service.as_deref(), Some("email"), "{raw}");
+            assert_eq!(r.body.as_deref(), Some("The invoice is attached"), "{raw}");
+        }
     }
 
     #[test]
