@@ -7,7 +7,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.10"
+    version: "0.2.11"
     display_name: "Messages"
     starter: "send a message to mum"
     type: skill
@@ -16,7 +16,7 @@ metadata:
     license: MIT
     engine: ">=0.3"
     languages: [en, it]
-    capabilities: [send_message, contacts, http, reply]
+    capabilities: [send_message, contacts, http, reply, storage_kv]
     specificity: high
     matching:
       # custom_score is on, so the engine calls the module's `score` export
@@ -71,6 +71,19 @@ metadata:
             label: Matrix
           - value: email
             label: Email
+      - key: remember_addresses
+        label: Remember addresses
+        type: select
+        default: never
+        help_text: "Keeps the email addresses you type for Ari, for next time."
+        options:
+          - value: never
+            label: "No"
+          - value: always
+            label: "Yes"
+      - key: forget_addresses
+        label: Forget addresses
+        type: action
     # Phrases that clearly need this skill, so Ari can suggest it to someone
     # who hasn't installed it. Opt-in and deliberately narrow: an uninstalled
     # skill can't turn down a request, so these must not catch anything else.
@@ -437,6 +450,18 @@ default; turn it off under **Before sending**.
 **When Ari prepares it**, there's no question — you're about to look at the
 message and tap send, and that tap is the confirmation.
 
+## Email
+
+`email gail the invoice is attached` opens your mail app with Gail's address
+and your words filled in. Ari finds the address in your contacts, and asks you
+for it when they don't have one. You can also give it in the request, typed
+(`email gail@example.com …`) or spoken (`gail at example dot com`).
+
+Turn on **Remember addresses** and Ari keeps the addresses you type for it,
+and looks there first the next time. It doesn't keep one it had to piece
+together from speech, as names are often misheard: check that one in your mail
+app. **Forget addresses** clears them all.
+
 ## Matrix
 
 Matrix is the one service Ari sends entirely by itself — no other app opens,
@@ -463,3 +488,6 @@ address book, so there's no way to work out who "Gail" is there.
 
 The message goes to the app you chose, on your device. Ari doesn't keep a
 copy, and nothing is sent anywhere else.
+
+With **Remember addresses** on, the names and email addresses you type for Ari
+stay on your device until you press **Forget addresses** or remove the skill.
