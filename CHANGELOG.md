@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- message 0.2.12: on a computer with no phone paired, Ari says a text needs one before
+  asking what to say or whether to send it. A skill's question can carry `sends_by`, the
+  messaging service it leads to sending by; older engines ignore it.
 - message 0.2.11: email asks for an address your contacts don't have, instead of giving
   up. Remember addresses, off until you turn it on, keeps the ones you type for next
   time, and Forget addresses clears them. An address can also go in the request: "email
