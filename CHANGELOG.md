@@ -73,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- message 0.2.10 sends on Matrix, Slack and Messenger once Ari may see your contacts. It
+  looked the person up in the address book, which has no entry for those three, and
+  answered "Gail isn't on slack." They go by the name you say, as they do without
+  contacts.
 - message 0.2.9 no longer writes unencrypted text into an end-to-end encrypted Matrix
   chat. It counted on the homeserver refusing such a message, and Synapse stores it
   instead, so the skill now reads the room's encryption state before every send and
