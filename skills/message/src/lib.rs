@@ -41,6 +41,10 @@ use ari_skill_sdk as ari;
 /// Matrix and Slack join this list when they land; they need `http`.
 const TRUE_SEND: &[&str] = &["sms", "matrix"];
 
+/// Services an address book holds an address for. The rest go by name alone:
+/// looked up there, nobody would be reachable on them.
+const IN_CONTACTS: &[&str] = &["sms", "email", "whatsapp", "telegram", "signal"];
+
 /// Fallback when the user names no service and hasn't set one. SMS matches
 /// what Siri and Google do; the setting exists because SMS is near-dead in
 /// much of Europe and normal in the US.
@@ -222,6 +226,9 @@ fn candidates(reachable: &[bool]) -> Candidates {
 /// found one, found several, found nobody, or couldn't look at all.
 #[cfg(target_arch = "wasm32")]
 fn resolve_and_act(recipient: &str, service: &str, body: &str) -> String {
+    if !in_contacts(service) {
+        return act(recipient, None, service, body);
+    }
     if !ari::contacts_permission_granted() {
         // Not the same as "nobody by that name", and it must not sound like
         // it — the user can fix this one.
@@ -276,6 +283,10 @@ fn resolve_and_act(recipient: &str, service: &str, body: &str) -> String {
             )
         }
     }
+}
+
+fn in_contacts(service: &str) -> bool {
+    IN_CONTACTS.contains(&service)
 }
 
 /// The id this contact is reachable on for `service`, if any.
@@ -458,6 +469,16 @@ fn t_args(key: &str, args: &[(&str, &str)]) -> String {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_service_with_no_contact_entry_goes_by_name() {
+        for service in ["matrix", "messenger", "slack"] {
+            assert!(!in_contacts(service), "{service}");
+        }
+        for service in ["sms", "email", "whatsapp", "telegram", "signal"] {
+            assert!(in_contacts(service), "{service}");
+        }
+    }
 
     #[test]
     fn nobody_by_that_name() {
