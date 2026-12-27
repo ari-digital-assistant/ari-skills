@@ -10,11 +10,12 @@
 //! rather than through `contacts`.
 //!
 //! **Unencrypted rooms only.** Modern Matrix DMs are end-to-end encrypted by
-//! default, and doing that properly means Olm/Megolm — Curve25519, Ed25519,
-//! AES, HKDF — where the SDK ships `sha2` and nothing else. Sending plaintext
-//! into an encrypted room either gets refused by the server or shows up with a
-//! warning shield in the recipient's client, so this reports the refusal
-//! rather than pretending.
+//! default, and doing that properly means Olm/Megolm (Curve25519, Ed25519,
+//! AES, HKDF), where the SDK ships `sha2` and nothing else. A homeserver
+//! doesn't keep plain text out of an encrypted room: Synapse stores it as
+//! sent, and the recipient's client shows it with a warning shield. So the
+//! room's encryption state is read before every send, and an encrypted room
+//! is refused here.
 
 extern crate alloc;
 
@@ -124,6 +125,35 @@ pub fn is_encryption_refusal(body: &str) -> bool {
     b.contains("encrypt")
 }
 
+/// What the homeserver says about a room's `m.room.encryption` state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Encryption {
+    On,
+    Off,
+    /// The answer was neither. Nothing may be sent on the strength of it.
+    Unknown,
+}
+
+/// Read the answer to a request for a room's `m.room.encryption` state.
+///
+/// Only the spec's own "no such state" counts as unencrypted. A 404 from
+/// anything else (a proxy, a server without the endpoint) says nothing about
+/// the room, and taking it for "unencrypted" is how plain text ends up in an
+/// encrypted one.
+pub fn encryption(status: u16, body: &str) -> Encryption {
+    let no_such_state = || {
+        serde_json::from_str::<serde_json::Value>(body)
+            .ok()
+            .and_then(|v| v.get("errcode").and_then(|c| c.as_str()).map(|c| c == "M_NOT_FOUND"))
+            .unwrap_or(false)
+    };
+    match status {
+        200 => Encryption::On,
+        404 if no_such_state() => Encryption::Off,
+        _ => Encryption::Unknown,
+    }
+}
+
 #[cfg(target_arch = "wasm32")]
 pub fn send(homeserver: &str, token: &str, recipient: &str, body: &str) -> Outcome {
     let base = base_url(homeserver);
@@ -169,6 +199,10 @@ pub fn send(homeserver: &str, token: &str, recipient: &str, body: &str) -> Outco
         },
     };
 
+    if let Err(o) = unencrypted(&base, &auth, &room) {
+        return o;
+    }
+
     let txn = txn_id(ari::now_ms() as u64, ari::rand_u64());
     let url = format!("{base}/_matrix/client/v3/rooms/{room}/send/m.room.message/{txn}");
     let payload = serde_json::json!({ "msgtype": "m.text", "body": body }).to_string();
@@ -179,6 +213,26 @@ pub fn send(homeserver: &str, token: &str, recipient: &str, body: &str) -> Outco
         Some(&payload),
     );
     classify(&resp).unwrap_or(Outcome::Sent)
+}
+
+/// `Ok` only when the homeserver says `room` has no encryption. Asked before
+/// every send, a room this skill just made included: a homeserver can turn
+/// encryption on for new rooms by default.
+#[cfg(target_arch = "wasm32")]
+fn unencrypted(base: &str, auth: &str, room: &str) -> Result<(), Outcome> {
+    let resp = ari::http_request(
+        "GET",
+        &format!("{base}/_matrix/client/v3/rooms/{room}/state/m.room.encryption"),
+        &[("Authorization", auth)],
+        None,
+    );
+    match encryption(resp.status, resp.body.as_deref().unwrap_or("")) {
+        Encryption::Off => Ok(()),
+        Encryption::On => Err(Outcome::Encrypted),
+        Encryption::Unknown => Err(classify(&resp).unwrap_or_else(|| {
+            Outcome::Failed("homeserver did not say whether the room is encrypted".to_string())
+        })),
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -332,6 +386,29 @@ mod tests {
         // Matrix de-duplicates on this, so a repeat would silently vanish.
         assert_ne!(txn_id(1, 1), txn_id(1, 2));
         assert_ne!(txn_id(1, 1), txn_id(2, 1));
+    }
+
+    #[test]
+    fn a_room_with_encryption_state_is_encrypted() {
+        assert_eq!(encryption(200, r#"{"algorithm":"m.megolm.v1.aes-sha2"}"#), Encryption::On);
+    }
+
+    #[test]
+    fn only_the_specs_not_found_means_unencrypted() {
+        assert_eq!(
+            encryption(404, r#"{"errcode":"M_NOT_FOUND","error":"Event not found."}"#),
+            Encryption::Off
+        );
+        // A 404 that isn't about the state says nothing about the room.
+        assert_eq!(encryption(404, r#"{"errcode":"M_UNRECOGNIZED"}"#), Encryption::Unknown);
+        assert_eq!(encryption(404, "<html>Not Found</html>"), Encryption::Unknown);
+    }
+
+    #[test]
+    fn no_clear_answer_is_not_taken_for_unencrypted() {
+        assert_eq!(encryption(0, ""), Encryption::Unknown);
+        assert_eq!(encryption(403, r#"{"errcode":"M_FORBIDDEN"}"#), Encryption::Unknown);
+        assert_eq!(encryption(500, ""), Encryption::Unknown);
     }
 
     #[test]

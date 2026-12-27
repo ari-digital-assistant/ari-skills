@@ -68,6 +68,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- message 0.2.9 no longer writes unencrypted text into an end-to-end encrypted Matrix
+  chat. It counted on the homeserver refusing such a message, and Synapse stores it
+  instead, so the skill now reads the room's encryption state before every send and
+  says the chat is encrypted when it is.
 - music 0.3.3 asks for engine `">=0.6"`, the first skill API with the
   `media_service_details` import it calls, so an Ari without it no longer offers an
   update that can only fail
