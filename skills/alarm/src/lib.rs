@@ -91,7 +91,9 @@ fn handle_at(input: &str, now: Option<(u8, u8)>) -> String {
                 .unwrap_or_else(|| format!("Alarm set for {when}."));
             let card_title =
                 t("card_title", &[]).unwrap_or_else(|| "Alarm set".to_string());
-            let card = p::Card::new("alarm-confirm")
+            // A card with an id already on screen replaces the one there, so
+            // each time gets its own.
+            let card = p::Card::new(format!("alarm-{when}"))
                 .title(card_title)
                 .subtitle(when);
 
@@ -150,6 +152,14 @@ mod tests {
         assert_eq!(j["alarm"]["skip_ui"], true);
         assert_eq!(j["cards"][0]["title"], "Alarm set");
         assert!(j["speak"].as_str().unwrap().contains("7"));
+    }
+
+    #[test]
+    fn alarms_for_different_times_have_cards_of_their_own() {
+        let morning = v("set an alarm for 7 am");
+        let evening = v("set an alarm for 17 30");
+        assert_eq!(morning["cards"][0]["id"], "alarm-7:00");
+        assert_eq!(evening["cards"][0]["id"], "alarm-17:30");
     }
 
     #[test]

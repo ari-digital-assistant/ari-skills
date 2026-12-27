@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.weather
-    version: "0.2.4"
+    version: "0.2.5"
     display_name: "Weather"
     starter: "what's the weather like"
     author: Ari core team

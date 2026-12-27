@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.music
-    version: "0.3.3"
+    version: "0.3.4"
     display_name: "Musica"
     starter: "metti su qualcosa di rilassante"
     author: Ari core team

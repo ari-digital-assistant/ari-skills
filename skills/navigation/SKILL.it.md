@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.navigation
-    version: "0.2.1"
+    version: "0.2.2"
     display_name: "Navigazione"
     starter: "portami a casa"
     author: Ari core team

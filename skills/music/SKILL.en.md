@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.music
-    version: "0.3.3"
+    version: "0.3.4"
     display_name: "Music"
     starter: "play something relaxing"
     author: Ari core team

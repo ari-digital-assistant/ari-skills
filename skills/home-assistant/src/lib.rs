@@ -56,7 +56,12 @@ fn handle_settings_query(input: &str) -> String {
     // The form's `token` value is only relevant in manual mode. In oauth
     // mode the manual token field is empty by design — auth is proven by
     // the stored refresh token, validated by the early-return below.
-    let manual_token = q.value("token").filter(|s| !s.trim().is_empty());
+    // The agent list depends on the address alone, so that it can load after
+    // a sign-in, and its query brings no token: use the saved one.
+    let manual_token = q
+        .value("token")
+        .or_else(|| ari::setting_get("token"))
+        .filter(|s| !s.trim().is_empty());
     if !oauth && manual_token.is_none() {
         return SettingsResult::error(&t_or(
             "not_configured",
