@@ -7,7 +7,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.12"
+    version: "0.2.13"
     display_name: "Messages"
     starter: "send a message to mum"
     type: skill
@@ -426,6 +426,7 @@ send gail a message saying i'm running late
 text gail see you at 8
 let gail know i'm on the bus
 whatsapp mario happy birthday
+send gail a messenger message saying i'm outside
 tell mario i'm outside on telegram
 send an email to gail remember the milk
 email gail the invoice is attached
@@ -449,6 +450,19 @@ default; turn it off under **Before sending**.
 
 **When Ari prepares it**, there's no question — you're about to look at the
 message and tap send, and that tap is the confirmation.
+
+## Through an app on your computer
+
+On a computer with [Loft](https://github.com/keithvassallomt/loft) connected to
+Ari, WhatsApp, Telegram, Slack and Messenger messages go through it, and Ari
+sends them itself. It looks for the person among the chats you already have
+there, asks which one if several match, and reads the message back first.
+
+Turning off **Before sending** stops that question, except when Ari can't be
+sure of the chat, and for Slack channels, which reach everyone in them.
+
+If there's no such chat, the message goes to your paired phone, ready for you
+to send.
 
 ## Email
 
