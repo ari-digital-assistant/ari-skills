@@ -12,7 +12,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.12"
+    version: "0.2.13"
     display_name: "Messaggi"
     starter: "scrivi alla mamma che arrivo"
     type: skill
@@ -482,6 +482,18 @@ inviare**.
 
 **Quando Ari lo prepara**, non chiede niente — stai per guardare il
 messaggio e premere invia, e quel tocco è la conferma.
+
+## Da un'app sul computer
+
+Su un computer con [Loft](https://github.com/keithvassallomt/loft) collegato ad
+Ari, i messaggi WhatsApp, Telegram, Slack e Messenger passano da lì, ed è Ari a
+inviarli. Cerca la persona fra le chat che hai già, ti chiede quale se ne trova
+più di una, e prima ti rilegge il messaggio.
+
+Con **Prima di inviare** disattivato non te lo chiede più, tranne quando non è
+sicuro della chat e per i canali Slack, che arrivano a tutti i partecipanti.
+
+Se la chat non c'è, il messaggio va al telefono associato, pronto da inviare.
 
 ## Email
 

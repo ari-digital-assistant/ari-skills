@@ -444,6 +444,34 @@ On a computer with no phone paired, Ari then says the message needs one instead
 of asking. Leave it out for a message your skill sends itself. Engines that
 don't know the field ignore it.
 
+### Chats in an app on the computer
+
+A computer may have an app that's signed in to the user's messaging services and
+sends for Ari. To use it, add `find_chat` to the answer your skill gives anyway:
+
+```json
+{ "v": 1,
+  "message": { "service": "whatsapp", "recipient_label": "Gail", "text": "On my way" },
+  "find_chat": { "service": "whatsapp", "name": "Gail", "context": "…" } }
+```
+
+If an app sends by that service, your `execute` runs again with a reply to
+`context`, before the user hears anything. Its `text` is JSON:
+
+```json
+{ "chats": [{ "id": "…", "title": "Gail Borg", "kind": "person", "detail": "number ending 3456" }],
+  "complete": true }
+```
+
+`kind` is `person`, `group` or `unknown`. `detail` tells apart chats with the same
+title, and is null when there's nothing to say. `complete` is false when the app
+couldn't look through every chat. What you return then replaces your first answer.
+To send to a chat, put its `id` in the message's `chat`.
+
+Your first answer stands when no app sends by that service, when a paired phone may
+know who it is and the app doesn't, and on engines that don't know the field. This
+needs the `contacts` capability.
+
 On a voice frontend the microphone re-arms automatically after the question,
 so the user can just answer. Make sure you `speak` the question — a silent
 `await_reply` leaves the user staring at a live mic with no idea why.

@@ -27,6 +27,7 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 mod action;
+mod chats;
 mod email;
 mod matrix;
 mod parse;
@@ -50,6 +51,10 @@ const IN_CONTACTS: &[&str] = &["sms", "email", "whatsapp", "telegram", "signal"]
 /// what Siri and Google do; the setting exists because SMS is near-dead in
 /// much of Europe and normal in the US.
 const DEFAULT_SERVICE: &str = "sms";
+
+/// The most chats to name in a question.
+#[cfg(target_arch = "wasm32")]
+const MOST_NAMED: usize = 5;
 
 /// Where the addresses the user has given are kept, as JSON pairs of name
 /// and address.
@@ -170,7 +175,7 @@ fn dispatch(input: &str) -> String {
         return action::say_json(&t("error.no_live_thread"));
     }
 
-    resolve_and_act(&req.recipient, &service, &body)
+    resolve(&req.recipient, &service, &body, input)
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -245,6 +250,113 @@ fn candidates(reachable: &[bool]) -> Candidates {
         (_, None, _) => Candidates::Unreachable,
         (_, Some(i), None) => Candidates::One(i),
         (_, Some(_), Some(_)) => Candidates::Several,
+    }
+}
+
+/// Act on a message to `recipient`, through the user's own chat with them if
+/// an app on this device has it. `said` is the request, when that's where the
+/// name was split from the message.
+#[cfg(target_arch = "wasm32")]
+fn resolve(recipient: &str, service: &str, body: &str, said: &str) -> String {
+    let otherwise = resolve_and_act(recipient, service, body);
+    if !chats::may_have(service) {
+        return otherwise;
+    }
+    let context = action::pack_context("chats", recipient, said, service, body);
+    action::or_by_chat(&otherwise, service, recipient, &context)
+}
+
+/// Act on the chats the engine found for `recipient`.
+#[cfg(target_arch = "wasm32")]
+fn resolve_by_chat(recipient: &str, service: &str, body: &str, said: &str, found: &str) -> String {
+    let Some(found) = chats::from_json(found) else {
+        return action::say_json(&t("error.not_understood"));
+    };
+    // Their titles say where the name ends, as the address book does.
+    let known = |name: &str| found.chats.iter().any(|c| parse::names_contact(name, &c.title));
+    let again = Some(said)
+        .filter(|said| !said.is_empty())
+        .and_then(|said| parse::parse_with(said, ari::raw_input().unwrap_or(said), known));
+    let (recipient, body) = match again {
+        Some(req) => (req.recipient, req.body),
+        None => (recipient.to_string(), Some(body.to_string())),
+    };
+    let Some(body) = body else {
+        return action::ask_json(
+            &t("ask.body"),
+            &action::pack_context("body", &recipient, "", service, ""),
+        );
+    };
+    let only = found.complete && found.chats.len() == 1;
+    let choice = chats::choose(&recipient, &found.chats);
+    act_on_choice(choice, &found, &recipient, service, &body, only)
+}
+
+/// Send to the chat in `choice`, or ask or say what's in the way. `sure`:
+/// whether there's no doubt it's the one the user meant, so it may go straight
+/// away if they've turned the question off.
+#[cfg(target_arch = "wasm32")]
+fn act_on_choice(
+    choice: chats::Choice,
+    found: &chats::Found,
+    recipient: &str,
+    service: &str,
+    body: &str,
+    sure: bool,
+) -> String {
+    use chats::Choice;
+    let app = app_name(service);
+    match choice {
+        Choice::Nobody => {
+            let key = if found.complete { "error.no_chat" } else { "error.no_recent_chat" };
+            action::say_json(&t_args(key, &[("recipient", recipient), ("app", app)]))
+        }
+        Choice::Alike(chat) => action::say_json(&t_args(
+            "error.chats_alike",
+            &[("recipient", &chat.title), ("app", app)],
+        )),
+        // Too many to say, and there may be more: the answer is looked for
+        // afresh.
+        Choice::Several(several) if several.len() > MOST_NAMED => action::ask_json(
+            &t_args("ask.which_of_many", &[("recipient", recipient)]),
+            &action::pack_context("which", recipient, "", service, body),
+        ),
+        Choice::Several(several) => {
+            let names: Vec<String> =
+                several.iter().map(|chat| chats::label(chat, &found.chats)).collect();
+            action::ask_json(
+                &t_args("ask.which", &[("recipient", recipient), ("names", &names.join("; "))]),
+                &action::pack_context(
+                    "whichchat",
+                    recipient,
+                    &chats::to_json(&several),
+                    service,
+                    body,
+                ),
+            )
+        }
+        Choice::One(chat) => {
+            let straight_away = setting("confirm_before_sending", "always") == "never";
+            if straight_away && sure && !chats::always_confirmed(service, chat) {
+                return action::send_to_chat_json(&chat.title, &chat.id, service, body);
+            }
+            let key = if chat.group { "send.confirm_group" } else { "send.confirm" };
+            let who = chats::label(chat, &found.chats);
+            action::ask_json(
+                &t_args(key, &[("recipient", &who), ("body", body)]),
+                &action::pack_context("confirmchat", &chat.title, &chat.id, service, body),
+            )
+        }
+    }
+}
+
+fn app_name(service: &str) -> &str {
+    match service {
+        "whatsapp" => "WhatsApp",
+        "telegram" => "Telegram",
+        "slack" => "Slack",
+        "messenger" => "Messenger",
+        other => other,
     }
 }
 
@@ -446,12 +558,31 @@ fn handle_reply(context: &str, text: &str) -> String {
             if raw.trim().is_empty() {
                 return action::say_json(&t("error.no_body"));
             }
-            resolve_and_act(&recipient, &service, raw.trim())
+            resolve(&recipient, &service, raw.trim(), "")
         }
         // "which Gail?" — the answer narrows the lookup, so run the whole
         // resolution again against what they just said rather than trying to
         // index into a list they can't see.
-        "which" => resolve_and_act(text.trim(), &service, &body),
+        "which" => resolve(text.trim(), &service, &body, ""),
+        "chats" => resolve_by_chat(&recipient, &service, &body, &recipient_id, text),
+        "whichchat" => {
+            let Some(offered) = chats::from_json(&recipient_id) else {
+                return action::say_json(&t("error.not_understood"));
+            };
+            match chats::pick(text, &offered.chats) {
+                Some(choice) => {
+                    act_on_choice(choice, &offered, &recipient, &service, &body, true)
+                }
+                None => resolve(text.trim(), &service, &body, ""),
+            }
+        }
+        "confirmchat" => {
+            if is_yes(text) {
+                action::send_to_chat_json(&recipient, &recipient_id, &service, &body)
+            } else {
+                action::say_json(&t("send.cancelled"))
+            }
+        }
         "address" => {
             let raw = ari::raw_input().unwrap_or(text);
             let Some(address) = email::address(raw) else {
