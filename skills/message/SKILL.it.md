@@ -12,7 +12,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.13"
+    version: "0.2.14"
     display_name: "Messaggi"
     starter: "scrivi alla mamma che arrivo"
     type: skill
@@ -56,6 +56,16 @@ metadata:
             label: Rileggilo e chiedi
           - value: never
             label: Invia subito
+      - key: matrix_route
+        label: Invia i messaggi Matrix
+        type: select
+        default: skill
+        help_text: "Loft funziona sul computer. Lì Element può scrivere anche nelle chat cifrate."
+        options:
+          - value: skill
+            label: Con il server e il token qui sotto
+          - value: loft
+            label: Tramite Element in Loft
       - key: matrix_homeserver
         label: Server Matrix
         type: text
@@ -523,6 +533,12 @@ Due cose che non fa, di proposito:
 - **Scegliere fra due persone.** Se la directory restituisce più di una
   corrispondenza, Ari chiede un nome più completo invece di tirare a
   indovinare.
+
+Su un computer con [Loft](https://github.com/keithvassallomt/loft) collegato ad
+Ari, imposta invece **Invia i messaggi Matrix** su **Tramite Element in Loft**.
+Element può scrivere nelle chat cifrate, e non servono né server né token. Su
+Matrix ognuno sceglie il proprio nome, quindi Ari rilegge sempre questi
+messaggi, con il nome utente e il server della persona.
 
 ## Cosa non fa
 

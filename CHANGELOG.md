@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- message 0.2.14: Matrix messages can go through Element in Loft, on a computer, which can
+  write to encrypted chats. Choose it under Send Matrix messages; Ari always reads these
+  back, with the person's username and server.
 - message 0.2.13: on a computer, WhatsApp, Telegram, Slack and Messenger messages go
   through Loft's Connected Apps when it's connected to Ari. A skill's answer can carry
   `find_chat`, a person to look up in such an app, and gets the chats it has with them;

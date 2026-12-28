@@ -7,7 +7,7 @@ description: >
 metadata:
   ari:
     id: dev.heyari.message
-    version: "0.2.13"
+    version: "0.2.14"
     display_name: "Messages"
     starter: "send a message to mum"
     type: skill
@@ -43,6 +43,16 @@ metadata:
             label: Read it back and ask
           - value: never
             label: Send straight away
+      - key: matrix_route
+        label: Send Matrix messages
+        type: select
+        default: skill
+        help_text: "Loft runs on a computer. Element there can write to encrypted chats too."
+        options:
+          - value: skill
+            label: With the server and token below
+          - value: loft
+            label: Through Element in Loft
       - key: matrix_homeserver
         label: Matrix server
         type: text
@@ -489,6 +499,12 @@ Two things it won't do, deliberately:
   recipient's client flags as suspect.
 - **Guess between two people.** If the directory returns more than one match
   Ari asks for a fuller name instead of picking.
+
+On a computer with [Loft](https://github.com/keithvassallomt/loft) connected to
+Ari, set **Send Matrix messages** to **Through Element in Loft** instead.
+Element can write to encrypted chats, and there's no server or token to fill in.
+People on Matrix choose their own names, so Ari always reads these messages
+back, with the person's username and server.
 
 ## What it doesn't do
 

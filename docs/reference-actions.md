@@ -468,9 +468,10 @@ title, and is null when there's nothing to say. `complete` is false when the app
 couldn't look through every chat. What you return then replaces your first answer.
 To send to a chat, put its `id` in the message's `chat`.
 
-Your first answer stands when no app sends by that service, when a paired phone may
-know who it is and the app doesn't, and on engines that don't know the field. This
-needs the `contacts` capability.
+Your first answer stands when no app sends by that service, and on engines that don't
+know the field. It also stands when the app has no such chat, if the answer has a
+`message` or an `await_reply` and there's a paired phone to send it. This needs the
+`contacts` capability.
 
 On a voice frontend the microphone re-arms automatically after the question,
 so the user can just answer. Make sure you `speak` the question — a silent

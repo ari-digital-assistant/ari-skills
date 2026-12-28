@@ -258,10 +258,15 @@ fn candidates(reachable: &[bool]) -> Candidates {
 /// name was split from the message.
 #[cfg(target_arch = "wasm32")]
 fn resolve(recipient: &str, service: &str, body: &str, said: &str) -> String {
-    let otherwise = resolve_and_act(recipient, service, body);
-    if !chats::may_have(service) {
-        return otherwise;
+    let by_element = service == "matrix" && setting("matrix_route", "skill") == "loft";
+    if !by_element && !chats::may_have(service) {
+        return resolve_and_act(recipient, service, body);
     }
+    let otherwise = if by_element {
+        action::say_json(&t("error.no_element"))
+    } else {
+        resolve_and_act(recipient, service, body)
+    };
     let context = action::pack_context("chats", recipient, said, service, body);
     action::or_by_chat(&otherwise, service, recipient, &context)
 }
@@ -323,7 +328,7 @@ fn act_on_choice(
         ),
         Choice::Several(several) => {
             let names: Vec<String> =
-                several.iter().map(|chat| chats::label(chat, &found.chats)).collect();
+                several.iter().map(|chat| chats::label(service, chat, &found.chats)).collect();
             action::ask_json(
                 &t_args("ask.which", &[("recipient", recipient), ("names", &names.join("; "))]),
                 &action::pack_context(
@@ -341,7 +346,7 @@ fn act_on_choice(
                 return action::send_to_chat_json(&chat.title, &chat.id, service, body);
             }
             let key = if chat.group { "send.confirm_group" } else { "send.confirm" };
-            let who = chats::label(chat, &found.chats);
+            let who = chats::label(service, chat, &found.chats);
             action::ask_json(
                 &t_args(key, &[("recipient", &who), ("body", body)]),
                 &action::pack_context("confirmchat", &chat.title, &chat.id, service, body),
@@ -356,6 +361,7 @@ fn app_name(service: &str) -> &str {
         "telegram" => "Telegram",
         "slack" => "Slack",
         "messenger" => "Messenger",
+        "matrix" => "Element",
         other => other,
     }
 }
