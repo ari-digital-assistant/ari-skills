@@ -57,6 +57,35 @@ pub fn send_json(
     serde_json::json!({ "v": 1, "message": msg }).to_string()
 }
 
+/// Send to a chat in an app on the computer, which the engine found. `id` is
+/// the app's own. No `speak`, as for a send.
+pub fn send_to_chat_json(title: &str, id: &str, service: &str, body: &str) -> String {
+    serde_json::json!({
+        "v": 1,
+        "message": {
+            "service": service,
+            "recipient_label": title,
+            "text": body,
+            "delivery": "send",
+            "chat": id,
+        },
+    })
+    .to_string()
+}
+
+/// `answer`, or whatever this skill makes of the chats that go by `name` when
+/// an app on this device sends by `service`: they come as the reply to
+/// `context`. Where none does, and to an engine that can't look, it's just
+/// `answer`.
+pub fn or_by_chat(answer: &str, service: &str, name: &str, context: &str) -> String {
+    let Ok(mut envelope) = serde_json::from_str::<serde_json::Value>(answer) else {
+        return answer.to_string();
+    };
+    envelope["find_chat"] =
+        serde_json::json!({ "service": service, "name": name, "context": context });
+    envelope.to_string()
+}
+
 /// Answer a conversation that already has a live notification.
 ///
 /// **No `speak`** — the frontend knows whether the thread was still there when
@@ -153,6 +182,45 @@ mod tests {
             v.get("speak").is_none(),
             "the frontend phrases compose — it knows whether it targeted the app or had to \
              open the chooser, and the skill does not",
+        );
+    }
+
+    #[test]
+    fn an_answer_by_chat_leaves_the_other_answer_whole() {
+        let other = compose_json("Mario", None, "whatsapp", "on my way");
+        let v: serde_json::Value =
+            serde_json::from_str(&or_by_chat(&other, "whatsapp", "mario", "ctx")).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({
+                "v": 1,
+                "message": {
+                    "service": "whatsapp",
+                    "recipient_label": "Mario",
+                    "text": "on my way",
+                    "delivery": "compose",
+                },
+                "find_chat": { "service": "whatsapp", "name": "mario", "context": "ctx" },
+            })
+        );
+    }
+
+    #[test]
+    fn a_message_to_a_chat_names_it_and_no_address() {
+        let v: serde_json::Value =
+            serde_json::from_str(&send_to_chat_json("Mario Borg", "[\"whatsapp\",\"1\"]", "whatsapp", "hi")).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({
+                "v": 1,
+                "message": {
+                    "service": "whatsapp",
+                    "recipient_label": "Mario Borg",
+                    "text": "hi",
+                    "delivery": "send",
+                    "chat": "[\"whatsapp\",\"1\"]",
+                },
+            })
         );
     }
 

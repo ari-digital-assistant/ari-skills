@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- message 0.2.13: on a computer, WhatsApp, Telegram, Slack and Messenger messages go
+  through Loft's Connected Apps when it's connected to Ari. A skill's answer can carry
+  `find_chat`, a person to look up in such an app, and gets the chats it has with them;
+  older engines ignore it.
+- message 0.2.13: more ways to name the app: "messenger gail hello", "send gail a
+  messenger message saying hello", "send a whatsapp to gail saying hello". A message that
+  mentions a text or an email no longer loses who it's for.
 - message 0.2.12: on a computer with no phone paired, Ari says a text needs one before
   asking what to say or whether to send it. A skill's question can carry `sends_by`, the
   messaging service it leads to sending by; older engines ignore it.

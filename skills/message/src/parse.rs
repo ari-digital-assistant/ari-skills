@@ -104,10 +104,18 @@ const SERVICE_VERBS: &[(&str, &str)] = &[
     ("send an sms to ", "sms"),
     ("send a text to ", "sms"),
     ("send text to ", "sms"),
+    ("send a whatsapp to ", "whatsapp"),
+    ("send a whatsapp message to ", "whatsapp"),
+    ("send a telegram message to ", "telegram"),
+    ("send a signal message to ", "signal"),
+    ("send a messenger message to ", "messenger"),
+    ("send a slack message to ", "slack"),
+    ("send a matrix message to ", "matrix"),
     ("text ", "sms"),
     ("whatsapp ", "whatsapp"),
     ("telegram ", "telegram"),
     ("signal ", "signal"),
+    ("messenger ", "messenger"),
     ("slack ", "slack"),
     ("email ", "email"),
 ];
@@ -270,19 +278,30 @@ pub fn parse_with(
     }
 
     // "send gail a message saying i am late" — recipient is in the middle.
-    if let Some(rest) = norm.strip_prefix("send ") {
-        for (mid, service) in [
+    // "send a message to gail" isn't that shape, whatever its message mentions.
+    let to_someone = |rest: &&str| !rest.starts_with("a ") && !rest.starts_with("an ");
+    if let Some(rest) = norm.strip_prefix("send ").filter(to_someone) {
+        // The first one said, as the message may mention another.
+        let said = [
             (" a message", None),
             (" a text", Some("sms")),
             (" an sms", Some("sms")),
+            (" a whatsapp message", Some("whatsapp")),
             (" a whatsapp", Some("whatsapp")),
+            (" a telegram message", Some("telegram")),
+            (" a signal message", Some("signal")),
+            (" a messenger message", Some("messenger")),
+            (" a slack message", Some("slack")),
+            (" a matrix message", Some("matrix")),
             (" an email", Some("email")),
-        ] {
-            if let Some((recipient, tail)) = split_once_str(rest, mid) {
-                let anchor = mid.rsplit(' ').next().unwrap_or(mid);
-                let service = service_from_suffix.or(service.map(str::to_string));
-                return build(recipient, tail, anchor, service, raw, 0.95);
-            }
+        ]
+        .into_iter()
+        .filter_map(|(mid, service)| Some((split_once_str(rest, mid)?, mid, service)))
+        .min_by_key(|((recipient, _), _, _)| recipient.len());
+        if let Some(((recipient, tail), mid, service)) = said {
+            let anchor = mid.rsplit(' ').next().unwrap_or(mid);
+            let service = service_from_suffix.or(service.map(str::to_string));
+            return build(recipient, tail, anchor, service, raw, 0.95);
         }
     }
 
@@ -550,16 +569,18 @@ fn end_of_words(raw: &str, phrase: &str) -> Option<usize> {
 /// with a word starting "me" and another starting "a", and "tell me a joke"
 /// went to a list of five people instead of to the assistant.
 pub fn names_contact(name: &str, display_name: &str) -> bool {
-    let words = |s: &str| -> Vec<String> {
-        s.to_lowercase()
-            .split(|c: char| !c.is_alphanumeric())
-            .filter(|w| !w.is_empty())
-            .map(str::to_string)
-            .collect()
-    };
     let contact = words(display_name);
     let said = words(name);
     !said.is_empty() && said.iter().all(|w| contact.contains(w))
+}
+
+/// The words of `s`, in lower case.
+pub fn words(s: &str) -> Vec<String> {
+    s.to_lowercase()
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_string)
+        .collect()
 }
 
 /// Whether `candidate` is an email address the user typed: normalising
@@ -928,6 +949,37 @@ mod tests {
             ("send gail a message saying hello on signal", Some("signal")),
         ] {
             assert_eq!(p(raw, raw).unwrap().service.as_deref(), service, "{raw}");
+        }
+    }
+
+    #[test]
+    fn a_chat_app_is_named_the_ways_people_name_a_text() {
+        for (raw, service) in [
+            ("messenger gail hello", "messenger"),
+            ("send gail a messenger message saying hello", "messenger"),
+            ("send gail a whatsapp message saying hello", "whatsapp"),
+            ("send gail a slack message hello", "slack"),
+            ("send a whatsapp to gail saying hello", "whatsapp"),
+            ("send a whatsapp message to gail saying hello", "whatsapp"),
+            ("send a messenger message to gail hello", "messenger"),
+        ] {
+            let r = p(raw, raw).unwrap_or_else(|| panic!("{raw}"));
+            assert_eq!(r.recipient, "gail", "{raw}");
+            assert_eq!(r.service.as_deref(), Some(service), "{raw}");
+            assert_eq!(r.body.as_deref(), Some("hello"), "{raw}");
+        }
+    }
+
+    #[test]
+    fn a_message_about_a_message_keeps_its_recipient() {
+        for raw in [
+            "send a message to gail saying i got a text",
+            "send a whatsapp to gail saying i got a text",
+            "send gail an email saying i got a text",
+        ] {
+            let r = p(raw, raw).unwrap_or_else(|| panic!("{raw}"));
+            assert_eq!(r.recipient, "gail", "{raw}");
+            assert_eq!(r.body.as_deref(), Some("i got a text"), "{raw}");
         }
     }
 
