@@ -19,6 +19,7 @@
   "error.no_chat": "I couldn't find a chat with {recipient} on {app}.",
   "error.no_recent_chat": "I couldn't find a recent chat with {recipient} on {app}. It may be an older one.",
   "error.chats_alike": "There's more than one chat called {recipient}, and I can't tell them apart. You'll need to send it in {app}.",
+  "error.no_element": "I can't use Element in Loft from here. Connect Loft in Ari's settings and add Element to it, or change how Matrix messages are sent in the Messages skill's settings.",
   "error.no_channel": "{recipient} isn't on {service}.",
   "error.no_live_thread": "You don't have a conversation open for me to reply to.",
   "error.not_configured": "You'll need to set up {service} in Ari's settings first.",

@@ -7,7 +7,8 @@ use alloc::vec::Vec;
 
 use crate::parse::{names_contact, words};
 
-/// The services such an app may have.
+/// The services such an app may have. Matrix goes this way only if the user
+/// chooses it, as the skill can send that itself.
 const SERVICES: &[&str] = &["whatsapp", "telegram", "slack", "messenger"];
 
 pub fn may_have(service: &str) -> bool {
@@ -142,19 +143,22 @@ pub fn pick<'a>(answer: &str, offered: &'a [Chat]) -> Option<Choice<'a>> {
 }
 
 /// What to call `chat`: its title, with what tells it apart if another of
-/// `others` has the same one.
-pub fn label(chat: &Chat, others: &[Chat]) -> String {
+/// `others` has the same one. On Matrix people name themselves, and a
+/// stranger could be "Mum", so there it always says more.
+pub fn label(service: &str, chat: &Chat, others: &[Chat]) -> String {
     let shared = others.iter().any(|other| other.id != chat.id && other.title == chat.title);
+    let self_named = service == "matrix" && !chat.group;
     match &chat.detail {
-        Some(detail) if shared => alloc::format!("{}, {detail}", chat.title),
+        Some(detail) if shared || self_named => alloc::format!("{}, {detail}", chat.title),
         _ => chat.title.clone(),
     }
 }
 
 /// Whether a message to `chat` is read back first even for someone who has
-/// turned that off: a Slack channel reaches everybody in it.
+/// turned that off: a Slack channel reaches everybody in it, and on Matrix
+/// the name may not be who it says.
 pub fn always_confirmed(service: &str, chat: &Chat) -> bool {
-    service == "slack" && chat.group
+    service == "matrix" || (service == "slack" && chat.group)
 }
 
 #[cfg(test)]
@@ -234,15 +238,24 @@ mod tests {
             person("2", "Gail Borg", Some("number ending 7890")),
             person("3", "Gail Zahra", Some("number ending 1111")),
         ];
-        assert_eq!(label(&chats[0], &chats), "Gail Borg, number ending 3456");
-        assert_eq!(label(&chats[2], &chats), "Gail Zahra");
+        assert_eq!(label("whatsapp", &chats[0], &chats), "Gail Borg, number ending 3456");
+        assert_eq!(label("whatsapp", &chats[2], &chats), "Gail Zahra");
     }
 
     #[test]
-    fn only_a_slack_channel_is_always_read_back() {
+    fn on_matrix_a_person_is_always_said_with_their_username() {
+        let gail = [person("1", "Gail", Some("gail on example.org"))];
+        assert_eq!(label("matrix", &gail[0], &gail), "Gail, gail on example.org");
+        let room = [Chat { detail: Some("8 members".into()), ..group("2", "Book club") }];
+        assert_eq!(label("matrix", &room[0], &room), "Book club");
+    }
+
+    #[test]
+    fn a_slack_channel_and_anyone_on_matrix_are_always_read_back() {
         let (gail, general) = (person("1", "Gail", None), group("2", "general"));
         assert!(always_confirmed("slack", &general));
         assert!(!always_confirmed("slack", &gail));
         assert!(!always_confirmed("whatsapp", &general));
+        assert!(always_confirmed("matrix", &gail));
     }
 }
