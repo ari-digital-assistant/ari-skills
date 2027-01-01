@@ -97,6 +97,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- home-assistant 0.3.12: signed in with the button, Ari no longer asks you to sign in
+  again when it only can't reach Home Assistant, such as away from home or during a
+  restart. It says so, with the address it tried, and keeps your sign-in.
 - message 0.2.11: "send Gail an email", "a text" or "a WhatsApp" goes by the service you
   named. It went by the one set under Send messages with.
 - message 0.2.10 sends on Matrix, Slack and Messenger once Ari may see your contacts. It

@@ -890,9 +890,27 @@ pub fn parse_token_response(json: &str) -> Option<TokenResponse> {
     Some(TokenResponse { access_token, refresh_token, expires_in })
 }
 
+/// Whether `status`, from `/auth/token`, is Home Assistant turning the sign-in
+/// down: 400 for a token it no longer knows, 403 for a user who may not log
+/// in. After any other failure the sign-in is still good, as the server may
+/// only be out of reach or restarting.
+pub fn is_sign_in_rejected(status: u16) -> bool {
+    matches!(status, 400 | 401 | 403)
+}
+
 #[cfg(test)]
 mod token_tests {
     use super::*;
+
+    #[test]
+    fn only_a_refusal_ends_the_sign_in() {
+        for status in [400, 401, 403] {
+            assert!(is_sign_in_rejected(status), "{status}");
+        }
+        for status in [0, 200, 404, 429, 500, 502, 503, 504] {
+            assert!(!is_sign_in_rejected(status), "{status}");
+        }
+    }
 
     #[test]
     fn exchange_body_carries_redirect_uri_and_fields() {
