@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "generated_at": "2027-01-01T09:09:23Z",
+  "generated_at": "2027-01-01T09:17:10Z",
   "models": {
     "path": "models.json",
     "signature": "models.json.sig",
@@ -349,7 +349,7 @@
     },
     {
       "id": "dev.heyari.homeassistant",
-      "version": "0.3.11",
+      "version": "0.3.12",
       "engine": ">=0.4",
       "name": "home-assistant",
       "description": "Controls your Home Assistant smart home — turn devices on and off, set brightness or temperature, run scenes, check status, and ask where people are. Use for any smart-home or home-automation request.",
@@ -366,10 +366,10 @@
         "en",
         "it"
       ],
-      "bundle": "bundles/dev.heyari.homeassistant-0.3.11.tar.gz",
-      "signature": "bundles/dev.heyari.homeassistant-0.3.11.tar.gz.sig",
-      "sha256": "208fce3c82110523231275e04a19a55cbc8c4b4f16b9d490f1e4dc1d8b4cdc4d",
-      "manifest": "manifests/dev.heyari.homeassistant-0.3.11.md",
+      "bundle": "bundles/dev.heyari.homeassistant-0.3.12.tar.gz",
+      "signature": "bundles/dev.heyari.homeassistant-0.3.12.tar.gz.sig",
+      "sha256": "539be7d991d1e719c6aceedc9c6560854e56ec201ec71eb8d85c10290a2941d8",
+      "manifest": "manifests/dev.heyari.homeassistant-0.3.12.md",
       "localizations": {
         "it": {
           "name": "home-assistant",
@@ -401,16 +401,16 @@
       },
       "screenshots": {
         "android": [
-          "screenshots/dev.heyari.homeassistant-0.3.11/android/01-light-on.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/android/02-brightness-control.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/android/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/android/04-settings.webp"
+          "screenshots/dev.heyari.homeassistant-0.3.12/android/01-light-on.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/android/02-brightness-control.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/android/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/android/04-settings.webp"
         ],
         "linux": [
-          "screenshots/dev.heyari.homeassistant-0.3.11/linux/01-light-off.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/linux/02-brightness.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/linux/03-query.webp",
-          "screenshots/dev.heyari.homeassistant-0.3.11/linux/04-settings.webp"
+          "screenshots/dev.heyari.homeassistant-0.3.12/linux/01-light-off.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/linux/02-brightness.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/linux/03-query.webp",
+          "screenshots/dev.heyari.homeassistant-0.3.12/linux/04-settings.webp"
         ]
       },
       "display_name": "Home Assistant"
