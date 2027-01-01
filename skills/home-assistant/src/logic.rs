@@ -836,7 +836,9 @@ pub fn is_private_base_url(base_url: &str) -> bool {
         Ok(u) => match u.host() {
             Some(url::Host::Domain(d)) => {
                 let d = d.to_ascii_lowercase();
-                d == "localhost" || d.ends_with(".local") || d.ends_with(".lan")
+                // A name without a dot, `localhost` included, comes from the
+                // home network itself.
+                !d.contains('.') || d.ends_with(".local") || d.ends_with(".lan")
             }
             Some(url::Host::Ipv4(ip)) => ip.is_private() || ip.is_loopback(),
             Some(url::Host::Ipv6(ip)) => ip.is_loopback() || ip.is_unique_local(),
@@ -1074,7 +1076,7 @@ mod error_tests {
 
     #[test]
     fn a_home_address_without_a_scheme_tries_https_then_http() {
-        for address in ["homeassistant.local", "homeassistant.local:8123", "192.168.1.10:8123", "ha.lan", "[fd00::1]:8123"] {
+        for address in ["homeassistant", "homeassistant:8123", "homeassistant.local", "homeassistant.local:8123", "192.168.1.10:8123", "ha.lan", "[fd00::1]:8123"] {
             assert_eq!(
                 origins(address, "auto"),
                 [alloc::format!("https://{address}"), alloc::format!("http://{address}")],
@@ -1086,7 +1088,6 @@ mod error_tests {
     #[test]
     fn any_other_address_without_a_scheme_is_https_alone() {
         assert_eq!(origins("myhomeass.blabla.com", "auto"), ["https://myhomeass.blabla.com"]);
-        assert_eq!(origins("homeassistant:8123", "auto"), ["https://homeassistant:8123"]);
     }
 
     #[test]
@@ -1105,7 +1106,7 @@ mod error_tests {
     #[test]
     fn plain_http_is_refused_outside_the_home_network() {
         assert!(is_http_refused("http://myhomeass.blabla.com"));
-        assert!(is_http_refused("http://homeassistant:8123"));
+        assert!(!is_http_refused("http://homeassistant:8123"));
         assert!(!is_http_refused("http://homeassistant.local"));
         assert!(!is_http_refused("http://[fd00::1]:8123"));
         assert!(!is_http_refused("https://myhomeass.blabla.com"));

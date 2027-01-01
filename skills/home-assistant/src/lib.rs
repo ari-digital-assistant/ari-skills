@@ -111,7 +111,7 @@ fn handle_settings_query(input: &str) -> String {
         &[(&auth_k, &auth_v), ("Content-Type", "application/json")],
         Some(&req.body),
     );
-    if let Some(failure) = failure_of(resp.status, base_url) {
+    if let Some(failure) = failure_of(&resp, base_url) {
         return SettingsResult::error(&failure.in_full()).to_json();
     }
     match q.field.as_str() {
@@ -278,6 +278,10 @@ struct Failure {
 
 #[cfg(target_arch = "wasm32")]
 impl Failure {
+    fn refused() -> Self {
+        Self { message: t_or("http_refused", &[], "Ari only uses http on your home network."), tried: None }
+    }
+
     fn unreachable(origins: &[String]) -> Self {
         let private = origins.iter().any(|o| logic::is_private_base_url(o));
         let kind = if private { logic::ErrorKind::UnreachableLan } else { logic::ErrorKind::Unreachable };
@@ -304,10 +308,21 @@ impl Failure {
     }
 }
 
-/// What a response's `status` says went wrong, if anything did.
+/// Whether Ari wouldn't send the request at all. Up to 1.0.1 it doesn't know
+/// that a name without a dot, as in `http://homeassistant:8123`, is on the
+/// home network.
 #[cfg(target_arch = "wasm32")]
-fn failure_of(status: u16, origin: &str) -> Option<Failure> {
-    match logic::http_error_kind(status, logic::is_private_base_url(origin))? {
+fn was_refused(resp: &ari::HttpResponse) -> bool {
+    resp.error.as_deref().is_some_and(|e| e.starts_with("scheme/host not allowed"))
+}
+
+/// What a response says went wrong, if anything did.
+#[cfg(target_arch = "wasm32")]
+fn failure_of(resp: &ari::HttpResponse, origin: &str) -> Option<Failure> {
+    if was_refused(resp) {
+        return Some(Failure::refused());
+    }
+    match logic::http_error_kind(resp.status, logic::is_private_base_url(origin))? {
         logic::ErrorKind::Unauthorized => {
             Some(Failure { message: render_error(logic::ErrorKind::Unauthorized), tried: None })
         }
@@ -326,10 +341,7 @@ fn origin_for(base_url: &str, protocol: Option<&str>, check: bool) -> Result<Str
     let origins = logic::origins(base_url, protocol);
     if let [origin] = origins.as_slice() {
         if logic::is_http_refused(origin) {
-            return Err(Failure {
-                message: t_or("http_refused", &[], "Ari only uses http on your home network."),
-                tried: None,
-            });
+            return Err(Failure::refused());
         }
         return Ok(origin.clone());
     }
@@ -338,18 +350,18 @@ fn origin_for(base_url: &str, protocol: Option<&str>, check: bool) -> Result<Str
             return Ok(known.to_string());
         }
     }
-    // A page that needs no sign-in: an unauthenticated API call counts as a
-    // failed login, and enough of those can ban the phone's address.
-    let answers = |origin: &&String| {
-        ari::http_request("GET", &alloc::format!("{origin}/manifest.json"), &[], None).status == 200
-    };
-    match origins.iter().find(answers) {
-        Some(origin) => {
+    let mut refused = false;
+    for origin in &origins {
+        // A page that needs no sign-in: an unauthenticated API call counts as a
+        // failed login, and enough of those can ban the phone's address.
+        let resp = ari::http_request("GET", &alloc::format!("{origin}/manifest.json"), &[], None);
+        if resp.status == 200 {
             ari::storage_set("origin", origin);
-            Ok(origin.clone())
+            return Ok(origin.clone());
         }
-        None => Err(Failure::unreachable(&origins)),
+        refused |= was_refused(&resp);
     }
+    Err(if refused { Failure::refused() } else { Failure::unreachable(&origins) })
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -512,7 +524,7 @@ fn dispatch_wasm(input: &str) -> String {
 fn forward_flow(base_url: &str, token: &str, input: &str, language: &str, agent_id: Option<&str>) -> String {
     let req = logic::build_conversation_request(base_url, token, input, language, agent_id);
     let resp = send_with_retry(base_url, &req);
-    if let Some(failure) = failure_of(resp.status, base_url) {
+    if let Some(failure) = failure_of(&resp, base_url) {
         return failure.envelope();
     }
     match resp.body.as_deref().and_then(logic::parse_conversation_response) {
