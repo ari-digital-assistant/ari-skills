@@ -94,11 +94,8 @@ fn handle_settings_query(input: &str) -> String {
     // token — the stored `token` is a refresh token, not a Bearer.
     let bearer: alloc::string::String = if oauth {
         match resolve_bearer(base_url) {
-            Bearer::Token(t) => t,
-            Bearer::Reauth => {
-                return SettingsResult::error(&t_or("needs_reauth", &[],
-                    "I've lost my connection to Home Assistant — please sign in again in settings.")).to_json();
-            }
+            Ok(token) => token,
+            Err(failure) => return SettingsResult::error(&failure.in_full()).to_json(),
         }
     } else {
         manual_token.expect("manual_token checked non-None above").to_string()
@@ -282,6 +279,11 @@ impl Failure {
         Self { message: t_or("http_refused", &[], "Ari only uses http on your home network."), tried: None }
     }
 
+    fn signed_out() -> Self {
+        let fallback = "I've lost my connection to Home Assistant. Please sign in again in settings.";
+        Self { message: t_or("needs_reauth", &[], fallback), tried: None }
+    }
+
     fn unreachable(origins: &[String]) -> Self {
         let private = origins.iter().any(|o| logic::is_private_base_url(o));
         let kind = if private { logic::ErrorKind::UnreachableLan } else { logic::ErrorKind::Unreachable };
@@ -365,32 +367,24 @@ fn origin_for(base_url: &str, protocol: Option<&str>, check: bool) -> Result<Str
 }
 
 #[cfg(target_arch = "wasm32")]
-enum Bearer {
-    Token(String),
-    Reauth,
-}
-
-#[cfg(target_arch = "wasm32")]
-fn resolve_bearer(base_url: &str) -> Bearer {
+fn resolve_bearer(base_url: &str) -> Result<String, Failure> {
     let auth_mode = ari::storage_get("auth_mode");
     let cached_access = ari::storage_get("access_token");
     let cached_exp = ari::storage_get("access_expires_at").and_then(|s| s.parse::<i64>().ok());
     let manual_token = ari::setting_get("token");
     let refresh_token = ari::storage_get("refresh_token");
     match logic::plan_bearer(auth_mode, cached_access, cached_exp, ari::now_ms(), manual_token, refresh_token) {
-        logic::BearerPlan::UseDirect(t) | logic::BearerPlan::UseCached(t) => Bearer::Token(t),
-        logic::BearerPlan::NeedsReauth => Bearer::Reauth,
-        logic::BearerPlan::Refresh(refresh) => match refresh_access_token(base_url, &refresh) {
-            Some(access) => Bearer::Token(access),
-            None => Bearer::Reauth,
-        },
+        logic::BearerPlan::UseDirect(t) | logic::BearerPlan::UseCached(t) => Ok(t),
+        logic::BearerPlan::NeedsReauth => Err(Failure::signed_out()),
+        logic::BearerPlan::Refresh(refresh) => refresh_access_token(base_url, &refresh),
     }
 }
 
-/// POST the refresh grant; cache + return the new access token, or None on failure
-/// (also flags needs_reauth + clears the cache).
+/// POST the refresh grant; cache + return the new access token. The sign-in is
+/// only given up (flags needs_reauth + clears the cache) when Home Assistant
+/// turns it down.
 #[cfg(target_arch = "wasm32")]
-fn refresh_access_token(base_url: &str, refresh_token: &str) -> Option<String> {
+fn refresh_access_token(base_url: &str, refresh_token: &str) -> Result<String, Failure> {
     let body = logic::build_refresh_body(refresh_token, logic::OAUTH_CLIENT_ID);
     let resp = ari::http_request(
         "POST",
@@ -398,18 +392,17 @@ fn refresh_access_token(base_url: &str, refresh_token: &str) -> Option<String> {
         &[("Content-Type", "application/x-www-form-urlencoded")],
         Some(&body),
     );
-    if resp.status < 200 || resp.status >= 300 {
+    if logic::is_sign_in_rejected(resp.status) {
         ari::storage_set("access_token", "");
         ari::storage_set("needs_reauth", "1");
-        return None;
+        return Err(Failure::signed_out());
     }
-    let tokens = match resp.body.as_deref().and_then(logic::parse_token_response) {
-        Some(t) => t,
-        None => {
-            ari::storage_set("access_token", "");
-            ari::storage_set("needs_reauth", "1");
-            return None;
-        }
+    if let Some(failure) = failure_of(&resp, base_url) {
+        return Err(failure);
+    }
+    // Something else can answer in its place, such as a hotel's log-in page.
+    let Some(tokens) = resp.body.as_deref().and_then(logic::parse_token_response) else {
+        return Err(Failure::unreachable(&[base_url.to_string()]));
     };
     ari::storage_set("access_token", &tokens.access_token);
     ari::storage_set(
@@ -421,7 +414,7 @@ fn refresh_access_token(base_url: &str, refresh_token: &str) -> Option<String> {
     if let Some(new_refresh) = &tokens.refresh_token {
         ari::storage_set("refresh_token", new_refresh);
     }
-    Some(tokens.access_token)
+    Ok(tokens.access_token)
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -449,8 +442,8 @@ fn send_with_retry(base_url: &str, req: &logic::HaRequest) -> ari::HttpResponse 
         _ => return resp,
     };
     let access = match refresh_access_token(base_url, refresh) {
-        Some(a) => a,
-        None => return resp,
+        Ok(access) => access,
+        Err(_) => return resp,
     };
     let auth_v2 = alloc::format!("Bearer {}", access);
     ari::http_request(
@@ -497,15 +490,9 @@ fn dispatch_wasm(input: &str) -> String {
     };
     migrate_refresh_token();
     let token = match resolve_bearer(&base_url) {
-        Bearer::Token(t) => t,
-        Bearer::Reauth if lookup => return logic::decline_envelope(),
-        Bearer::Reauth => {
-            return logic::unavailable_envelope(&t_or(
-                "needs_reauth",
-                &[],
-                "I've lost my connection to Home Assistant — please sign in again in settings.",
-            ))
-        }
+        Ok(token) => token,
+        Err(_) if lookup => return logic::decline_envelope(),
+        Err(failure) => return failure.envelope(),
     };
     let language = ari::get_locale().to_string();
     // Optional: a specific HA conversation agent entity (e.g.
