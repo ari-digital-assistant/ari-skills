@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- home-assistant 0.3.11: a server with a bare name, such as `homeassistant:8123`, counts as
+  on your home network, so it works over http too. This needs an Ari newer than 1.0.1,
+  whose engine refuses it; on 1.0.1 the skill says to use an IP address, .local or .lan.
 - home-assistant 0.3.10: an address on your home network works without typing "http://",
   which a new Home Assistant needs and browsers hide. Connection chooses http or https
   yourself. When Ari can't connect it shows the address it tried, and says so when it
