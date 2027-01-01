@@ -217,6 +217,38 @@ fn base(base_url: &str) -> String {
     with_scheme.trim_end_matches('/').into()
 }
 
+/// The addresses to try, in order, for what the user typed and their
+/// `protocol` setting. Choosing http or https overrides a typed scheme; on
+/// automatic a typed scheme is kept.
+///
+/// Without one, a home network address gets both, because a stock Home
+/// Assistant speaks plain http there and browsers hide the "http://" people
+/// would otherwise copy. https goes first: whoever has it set up keeps it,
+/// and a plain http server turns it down at once. Anywhere else the access
+/// token would cross the internet unencrypted, so it is https alone.
+pub fn origins(base_url: &str, protocol: &str) -> Vec<String> {
+    let typed = base_url.trim();
+    let address = typed.split_once("://").map_or(typed, |(_, rest)| rest);
+    match protocol {
+        "http" | "https" => alloc::vec![base(&alloc::format!("{protocol}://{address}"))],
+        _ if typed.contains("://") => alloc::vec![base(typed)],
+        _ => {
+            let https = base(typed);
+            if is_private_base_url(&https) {
+                alloc::vec![https, base(&alloc::format!("http://{address}"))]
+            } else {
+                alloc::vec![https]
+            }
+        }
+    }
+}
+
+/// Whether Ari refuses to connect to `origin`: the host only allows plain
+/// http to the addresses [`is_private_base_url`] knows.
+pub fn is_http_refused(origin: &str) -> bool {
+    url::Url::parse(origin).is_ok_and(|u| u.scheme() == "http") && !is_private_base_url(origin)
+}
+
 /// OAuth/IndieAuth client identity. The shared Ari IndieAuth client; the
 /// redirect URI now comes from the host at runtime via `ari::oauth_redirect_uri()`.
 pub const OAUTH_CLIENT_ID: &str = "https://heyari.dev/oauth/client";
@@ -471,6 +503,18 @@ pub fn unavailable_envelope(speak: &str) -> String {
     serde_json::json!({ "v": 1, "speak": speak, "_ari_unavailable": true }).to_string()
 }
 
+/// [`unavailable_envelope`] for a server that didn't answer, with a card
+/// showing the address tried, which is no use read aloud.
+pub fn unreachable_envelope(speak: &str, tried: &str) -> String {
+    serde_json::json!({
+        "v": 1,
+        "speak": speak,
+        "_ari_unavailable": true,
+        "cards": [{ "id": "ha_unreachable", "title": "Home Assistant", "subtitle": tried, "accent": "warning" }]
+    })
+    .to_string()
+}
+
 /// Not this skill's to answer: the engine passes the question on.
 pub fn decline_envelope() -> String {
     serde_json::json!({ "v": 1, "_ari_no_match": true }).to_string()
@@ -531,6 +575,18 @@ mod envelope_tests {
         assert_eq!(v["speak"], "I couldn't reach Home Assistant.");
         assert_eq!(v["_ari_unavailable"], true);
         assert!(v.get("_ari_no_match").is_none());
+    }
+
+    #[test]
+    fn unreachable_shows_the_address_and_is_marked() {
+        let v: serde_json::Value = serde_json::from_str(&unreachable_envelope(
+            "I couldn't reach Home Assistant.",
+            "Tried http://192.168.1.10:8123.",
+        ))
+        .unwrap();
+        assert_eq!(v["speak"], "I couldn't reach Home Assistant.");
+        assert_eq!(v["cards"][0]["subtitle"], "Tried http://192.168.1.10:8123.");
+        assert_eq!(v["_ari_unavailable"], true);
     }
 
     #[test]
@@ -783,7 +839,7 @@ pub fn is_private_base_url(base_url: &str) -> bool {
                 d == "localhost" || d.ends_with(".local") || d.ends_with(".lan")
             }
             Some(url::Host::Ipv4(ip)) => ip.is_private() || ip.is_loopback(),
-            Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+            Some(url::Host::Ipv6(ip)) => ip.is_loopback() || ip.is_unique_local(),
             None => false,
         },
         Err(_) => false,
@@ -1014,6 +1070,45 @@ mod error_tests {
         assert_eq!(http_error_kind(403, false), Some(ErrorKind::Unauthorized));
         assert_eq!(http_error_kind(200, false), None);
         assert_eq!(http_error_kind(500, false), Some(ErrorKind::Unreachable));
+    }
+
+    #[test]
+    fn a_home_address_without_a_scheme_tries_https_then_http() {
+        for address in ["homeassistant.local", "homeassistant.local:8123", "192.168.1.10:8123", "ha.lan", "[fd00::1]:8123"] {
+            assert_eq!(
+                origins(address, "auto"),
+                [alloc::format!("https://{address}"), alloc::format!("http://{address}")],
+            );
+        }
+        assert_eq!(origins(" homeassistant.local/ ", "auto"), ["https://homeassistant.local", "http://homeassistant.local"]);
+    }
+
+    #[test]
+    fn any_other_address_without_a_scheme_is_https_alone() {
+        assert_eq!(origins("myhomeass.blabla.com", "auto"), ["https://myhomeass.blabla.com"]);
+        assert_eq!(origins("homeassistant:8123", "auto"), ["https://homeassistant:8123"]);
+    }
+
+    #[test]
+    fn automatic_keeps_a_typed_scheme() {
+        assert_eq!(origins("http://192.168.1.10:8123/", "auto"), ["http://192.168.1.10:8123"]);
+        assert_eq!(origins("https://homeassistant.local:8123", "auto"), ["https://homeassistant.local:8123"]);
+    }
+
+    #[test]
+    fn a_chosen_protocol_overrides_a_typed_scheme() {
+        assert_eq!(origins("https://homeassistant.local", "http"), ["http://homeassistant.local"]);
+        assert_eq!(origins("http://homeassistant.local", "https"), ["https://homeassistant.local"]);
+        assert_eq!(origins("homeassistant.local", "http"), ["http://homeassistant.local"]);
+    }
+
+    #[test]
+    fn plain_http_is_refused_outside_the_home_network() {
+        assert!(is_http_refused("http://myhomeass.blabla.com"));
+        assert!(is_http_refused("http://homeassistant:8123"));
+        assert!(!is_http_refused("http://homeassistant.local"));
+        assert!(!is_http_refused("http://[fd00::1]:8123"));
+        assert!(!is_http_refused("https://myhomeass.blabla.com"));
     }
 
     #[test]

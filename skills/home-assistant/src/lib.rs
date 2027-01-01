@@ -70,7 +70,6 @@ fn handle_settings_query(input: &str) -> String {
         ))
         .to_json();
     }
-    let private = logic::is_private_base_url(base_url);
 
     // Validate field in oauth mode: the stored `token` is a refresh token, not
     // a Bearer — don't round-trip it (it would 401). Sign-in already proved the
@@ -83,6 +82,12 @@ fn handle_settings_query(input: &str) -> String {
         ))
         .to_json();
     }
+
+    let origin = match origin_for(base_url, q.value("protocol"), true) {
+        Ok(origin) => origin,
+        Err(failure) => return SettingsResult::error(&failure.in_full()).to_json(),
+    };
+    let base_url = origin.as_str();
 
     // Bearer for the round-trip. Token mode: validate/use the form's token value
     // as-is. OAuth mode (only reached here for agent_id): resolve a real access
@@ -106,8 +111,8 @@ fn handle_settings_query(input: &str) -> String {
         &[(&auth_k, &auth_v), ("Content-Type", "application/json")],
         Some(&req.body),
     );
-    if let Some(kind) = logic::http_error_kind(resp.status, private) {
-        return SettingsResult::error(&render_error(kind)).to_json();
+    if let Some(failure) = failure_of(resp.status, base_url) {
+        return SettingsResult::error(&failure.in_full()).to_json();
     }
     match q.field.as_str() {
         "agent_id" => {
@@ -159,6 +164,10 @@ fn handle_settings_action(input: &str) -> String {
     let base_url = match a.value("base_url").filter(|s| !s.trim().is_empty()) {
         Some(s) => s.to_string(),
         None => return SettingsResult::error(&t_or("not_configured", &[], "Home Assistant isn't set up yet.")).to_json(),
+    };
+    let base_url = match origin_for(&base_url, a.value("protocol"), true) {
+        Ok(origin) => origin,
+        Err(failure) => return SettingsResult::error(&failure.in_full()).to_json(),
     };
     let private = logic::is_private_base_url(&base_url);
 
@@ -257,6 +266,90 @@ use alloc::string::{String, ToString};
 #[cfg(target_arch = "wasm32")]
 fn t_or(key: &str, args: &[(&str, &str)], fallback: &str) -> String {
     ari::t(key, args).unwrap_or(fallback).to_string()
+}
+
+/// Why Home Assistant couldn't be asked, and what was tried when the address
+/// may be at fault.
+#[cfg(target_arch = "wasm32")]
+struct Failure {
+    message: String,
+    tried: Option<String>,
+}
+
+#[cfg(target_arch = "wasm32")]
+impl Failure {
+    fn unreachable(origins: &[String]) -> Self {
+        let private = origins.iter().any(|o| logic::is_private_base_url(o));
+        let kind = if private { logic::ErrorKind::UnreachableLan } else { logic::ErrorKind::Unreachable };
+        let tried = match origins {
+            [first, second] => t_or("tried_both", &[("first", first), ("second", second)], "Tried both http and https."),
+            _ => t_or("tried", &[("address", &origins.join(", "))], "Check the address in settings."),
+        };
+        Self { message: render_error(kind), tried: Some(tried) }
+    }
+
+    /// For the settings page, which has no card to put the address on.
+    fn in_full(&self) -> String {
+        match &self.tried {
+            Some(tried) => alloc::format!("{} {tried}", self.message),
+            None => self.message.clone(),
+        }
+    }
+
+    fn envelope(&self) -> String {
+        match &self.tried {
+            Some(tried) => logic::unreachable_envelope(&self.message, tried),
+            None => logic::unavailable_envelope(&self.message),
+        }
+    }
+}
+
+/// What a response's `status` says went wrong, if anything did.
+#[cfg(target_arch = "wasm32")]
+fn failure_of(status: u16, origin: &str) -> Option<Failure> {
+    match logic::http_error_kind(status, logic::is_private_base_url(origin))? {
+        logic::ErrorKind::Unauthorized => {
+            Some(Failure { message: render_error(logic::ErrorKind::Unauthorized), tried: None })
+        }
+        _ => Some(Failure::unreachable(&[origin.to_string()])),
+    }
+}
+
+/// Where Home Assistant is, for what the user typed and their `protocol`
+/// setting. With two addresses to choose between, the one that answers is
+/// remembered, so a command away from home waits for one and not both.
+/// `check` asks again: the settings page does, as a server may have gained
+/// https since.
+#[cfg(target_arch = "wasm32")]
+fn origin_for(base_url: &str, protocol: Option<&str>, check: bool) -> Result<String, Failure> {
+    let protocol = protocol.or_else(|| ari::setting_get("protocol")).unwrap_or("auto");
+    let origins = logic::origins(base_url, protocol);
+    if let [origin] = origins.as_slice() {
+        if logic::is_http_refused(origin) {
+            return Err(Failure {
+                message: t_or("http_refused", &[], "Ari only uses http on your home network."),
+                tried: None,
+            });
+        }
+        return Ok(origin.clone());
+    }
+    if !check {
+        if let Some(known) = ari::storage_get("origin").filter(|k| origins.iter().any(|o| o == k)) {
+            return Ok(known.to_string());
+        }
+    }
+    // A page that needs no sign-in: an unauthenticated API call counts as a
+    // failed login, and enough of those can ban the phone's address.
+    let answers = |origin: &&String| {
+        ari::http_request("GET", &alloc::format!("{origin}/manifest.json"), &[], None).status == 200
+    };
+    match origins.iter().find(answers) {
+        Some(origin) => {
+            ari::storage_set("origin", origin);
+            Ok(origin.clone())
+        }
+        None => Err(Failure::unreachable(&origins)),
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -385,6 +478,11 @@ fn dispatch_wasm(input: &str) -> String {
         _ if lookup => return logic::decline_envelope(),
         _ => return logic::unavailable_envelope(&t_or("not_configured", &[], "Home Assistant isn't set up yet.")),
     };
+    let base_url = match origin_for(&base_url, None, false) {
+        Ok(origin) => origin,
+        Err(_) if lookup => return logic::decline_envelope(),
+        Err(failure) => return failure.envelope(),
+    };
     migrate_refresh_token();
     let token = match resolve_bearer(&base_url) {
         Bearer::Token(t) => t,
@@ -398,7 +496,6 @@ fn dispatch_wasm(input: &str) -> String {
         }
     };
     let language = ari::get_locale().to_string();
-    let private = logic::is_private_base_url(&base_url);
     // Optional: a specific HA conversation agent entity (e.g.
     // `conversation.openai_conversation`). Blank → HA's built-in default agent.
     let agent_id = ari::setting_get("agent_id")
@@ -407,16 +504,16 @@ fn dispatch_wasm(input: &str) -> String {
 
     match intent {
         logic::Intent::PersonLocation { name } => person_flow(&base_url, &token, &name),
-        logic::Intent::Forward => forward_flow(&base_url, &token, input, &language, agent_id, private),
+        logic::Intent::Forward => forward_flow(&base_url, &token, input, &language, agent_id),
     }
 }
 
 #[cfg(target_arch = "wasm32")]
-fn forward_flow(base_url: &str, token: &str, input: &str, language: &str, agent_id: Option<&str>, private: bool) -> String {
+fn forward_flow(base_url: &str, token: &str, input: &str, language: &str, agent_id: Option<&str>) -> String {
     let req = logic::build_conversation_request(base_url, token, input, language, agent_id);
     let resp = send_with_retry(base_url, &req);
-    if let Some(kind) = logic::http_error_kind(resp.status, private) {
-        return logic::unavailable_envelope(&render_error(kind));
+    if let Some(failure) = failure_of(resp.status, base_url) {
+        return failure.envelope();
     }
     match resp.body.as_deref().and_then(logic::parse_conversation_response) {
         Some(result) => {
