@@ -17,5 +17,8 @@
   "sign_in_unverified": "Non è stato possibile verificare l'accesso. Riprova.",
   "sign_in_no_internet": "Non è stato possibile completare l'accesso a Home Assistant — il server potrebbe non essere raggiungibile da Internet. Usa invece l'autenticazione con token.",
   "needs_reauth": "Ho perso la connessione a Home Assistant — accedi di nuovo dalle impostazioni.",
-  "invalid_url": "L'indirizzo non sembra quello di un Home Assistant. Controlla l'URL del server nelle impostazioni."
+  "invalid_url": "L'indirizzo non sembra quello di un Home Assistant. Controlla l'URL del server nelle impostazioni.",
+  "http_refused": "Ari usa http solo sulla rete di casa: un indirizzo IP, oppure un nome che finisce in .local o .lan. Usa uno di questi, oppure https.",
+  "tried": "Indirizzo provato: {address}.",
+  "tried_both": "Indirizzi provati: {first} e {second}."
 }

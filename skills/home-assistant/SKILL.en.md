@@ -5,7 +5,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.9"
+    version: "0.3.10"
     display_name: "Home Assistant"
     starter: "is anyone home"
     author: Ari core team
@@ -208,22 +208,35 @@ metadata:
         type: text
         required: true
         keyboard: url
+        help_text: "The address you open in your browser, such as homeassistant.local or homeassistant.local:8123."
+      - key: protocol
+        label: "Connection"
+        type: select
+        default: auto
+        options:
+          - value: auto
+            label: "Automatic"
+          - value: https
+            label: "https"
+          - value: http
+            label: "http (home network only)"
+        help_text: "Automatic uses https, or http if that's what your server has on your home network."
       - key: sign_in
         label: "Sign in with Home Assistant"
         type: action
-        depends_on: [base_url]
+        depends_on: [base_url, protocol]
       - key: agent_id
         label: "Conversation agent"
         type: dynamic_select
         required: false
-        depends_on: [base_url]
+        depends_on: [base_url, protocol]
         help_text: "The Home Assistant agent that answers. With none chosen, Home Assistant's default agent does."
       - key: token
         label: "Long-lived access token"
         type: secret
         required: false
         validate: true
-        depends_on: [base_url, token]
+        depends_on: [base_url, protocol, token]
         collapsed_group: "Use token authentication instead"
         help_text: "Create a long-lived access token in your Home Assistant profile (bottom of the page) and paste it here."
     wasm:
@@ -244,7 +257,10 @@ Only commands and questions about your home reach Home Assistant. Anything
 else, general questions included, goes to your assistant, even when Home
 Assistant's conversation agent is a language model that would answer it.
 
-**Setup:** enter your server URL (e.g. `http://homeassistant.local:8123` or your
-Nabu Casa URL) and a long-lived access token from your HA profile page.
-A `http://`/`.local`/LAN-IP URL only works when your device is on the home
+**Setup:** enter the address you open Home Assistant at in your browser (e.g.
+`homeassistant.local`, `homeassistant.local:8123` or your Nabu Casa URL), then
+sign in or paste a long-lived access token from your HA profile page. Ari works
+out whether a home network address needs `http` or `https`; set Connection to
+choose yourself. Plain `http` only ever goes to your home network.
+A `.local` or LAN-IP address only works when your device is on the home
 network; use a Nabu Casa or external HTTPS URL for control while away.

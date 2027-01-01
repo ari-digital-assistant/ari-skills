@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- home-assistant 0.3.10: an address on your home network works without typing "http://",
+  which a new Home Assistant needs and browsers hide. Connection chooses http or https
+  yourself. When Ari can't connect it shows the address it tried, and says so when it
+  won't use http because the address isn't on your home network.
 - message 0.2.14: Matrix messages can go through Element in Loft, on a computer, which can
   write to encrypted chats. Choose it under Send Matrix messages; Ari always reads these
   back, with the person's username and server.

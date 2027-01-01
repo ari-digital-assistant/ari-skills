@@ -9,7 +9,7 @@ license: MIT
 metadata:
   ari:
     id: dev.heyari.homeassistant
-    version: "0.3.9"
+    version: "0.3.10"
     display_name: "Home Assistant"
     starter: "è tutto spento in casa"
     author: Ari core team
@@ -205,22 +205,35 @@ metadata:
         type: text
         required: true
         keyboard: url
+        help_text: "L'indirizzo che apri nel browser, ad esempio homeassistant.local oppure homeassistant.local:8123."
+      - key: protocol
+        label: "Connessione"
+        type: select
+        default: auto
+        options:
+          - value: auto
+            label: "Automatica"
+          - value: https
+            label: "https"
+          - value: http
+            label: "http (solo rete di casa)"
+        help_text: "Automatica usa https, oppure http se è quello che usa il tuo server sulla rete di casa."
       - key: sign_in
         label: "Accedi con Home Assistant"
         type: action
-        depends_on: [base_url]
+        depends_on: [base_url, protocol]
       - key: agent_id
         label: "Agente di conversazione"
         type: dynamic_select
         required: false
-        depends_on: [base_url]
+        depends_on: [base_url, protocol]
         help_text: "L'agente di Home Assistant che risponde. Se non ne scegli uno, risponde l'agente predefinito di Home Assistant."
       - key: token
         label: "Token di accesso a lunga durata"
         type: secret
         required: false
         validate: true
-        depends_on: [base_url, token]
+        depends_on: [base_url, protocol, token]
         collapsed_group: "Usa invece l'autenticazione con token"
         help_text: "Crea un token di accesso a lunga durata nel tuo profilo di Home Assistant (in fondo alla pagina) e incollalo qui."
     wasm:
@@ -243,9 +256,11 @@ resto, domande generiche comprese, va al tuo assistente, anche quando
 l'agente di conversazione di Home Assistant è un modello linguistico che
 risponderebbe.
 
-**Configurazione:** inserisci l'URL del tuo server (ad es.
-`http://homeassistant.local:8123` oppure il tuo indirizzo Nabu Casa) e un
-token di accesso a lunga durata dalla pagina del tuo profilo HA. Un URL
-`http://`, `.local` o con IP di rete locale funziona solo quando il
-dispositivo è collegato alla rete di casa; per controllarla da fuori usa un
-indirizzo Nabu Casa o un URL HTTPS esterno.
+**Configurazione:** inserisci l'indirizzo con cui apri Home Assistant nel
+browser (ad es. `homeassistant.local`, `homeassistant.local:8123` oppure il tuo
+indirizzo Nabu Casa), poi accedi oppure incolla un token di accesso a lunga
+durata dalla pagina del tuo profilo HA. Ari capisce se un indirizzo della rete
+di casa usa `http` o `https`; per scegliere tu, usa Connessione. Le connessioni
+`http` restano sempre sulla rete di casa. Un indirizzo `.local` o con IP di rete
+locale funziona solo quando il dispositivo è collegato alla rete di casa; per
+controllarla da fuori usa un indirizzo Nabu Casa o un URL HTTPS esterno.
